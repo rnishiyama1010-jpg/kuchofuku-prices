@@ -2,7 +2,9 @@ name: 最安値の毎日更新
 
 on:
   schedule:
-    - cron: "0 21 * * *"    # 毎朝 6:00（日本時間）
+    # 1日4回（日本時間 6:00・12:00・18:00・0:00 予定。実際は数時間遅れることがある）
+    # Amazonのデータは24時間を超えて使えない規約のため、遅れても24時間以内に入れ替わるよう回数を増やしている
+    - cron: "0 21,3,9,15 * * *"
   workflow_dispatch: {}      # Actions 画面から手動でも実行できる
 
 permissions:
@@ -26,13 +28,16 @@ jobs:
           RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          AMAZON_CREDENTIAL_ID: ${{ secrets.AMAZON_CREDENTIAL_ID }}
+          AMAZON_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREDENTIAL_SECRET }}
+          AMAZON_CREDENTIAL_VERSION: ${{ secrets.AMAZON_CREDENTIAL_VERSION }}
         run: python fetch_prices.py
       - name: 変更があれば保存
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
           git add prices.json diagnostics.json
-          git diff --cached --quiet || git commit -m "最安値を更新 $(TZ=Asia/Tokyo date +%F)"
+          git diff --cached --quiet || git commit -m "最安値を更新 $(TZ=Asia/Tokyo date '+%F %H:%M')"
           git push
       - name: 値下がりのお知らせ（alerts.json の金額を切ったら Issue）
         env:

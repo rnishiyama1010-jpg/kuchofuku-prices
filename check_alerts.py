@@ -9,7 +9,7 @@ import os
 import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = {"rakuten": "楽天市場", "yahoo": "Yahoo!ショッピング"}
+SITE = {"amazon": "Amazon", "rakuten": "楽天市場", "yahoo": "Yahoo!ショッピング"}
 LABEL = "price-alert"
 
 
