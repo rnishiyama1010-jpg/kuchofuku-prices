@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T18:40:55+09:00",
+ "updated": "2026-12-03T01:31:34+09:00",
  "note": "楽天市場・Yahoo!ショッピングの税込価格（送料別の場合あり）。Amazonは掲載規約により未掲載。",
  "items": {
   "AC10": {
@@ -128,7 +128,7 @@
     "url": "https://item.rakuten.co.jp/ezaki-g/atbs-rd9590pj/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
     "shop": "EZAKI NET GOLF",
     "freeShipping": false,
-    "name": "【12/1 エントリー/抽選で最大100%ポイントバック】 アタックベース 正規品 空調風神服装着ファン対応 JAPAN LABEL 24V仕様 リチウムイオンバッテリーセットJL-1 「 2025モデル 日本製 RD9590PJ 」 【当店在庫品】"
+    "name": "アタックベース 正規品 空調風神服装着ファン対応 JAPAN LABEL 24V仕様 リチウムイオンバッテリーセットJL-1 「 2025モデル 日本製 RD9590PJ 」 【当店在庫品】"
    },
    "yahoo": {
     "price": 13200,
@@ -172,8 +172,8 @@
    },
    "yahoo": {
     "price": 11113,
-    "url": "https://store.shopping.yahoo.co.jp/2kanajin/bt25211.html",
-    "shop": "カナジン 2号店",
+    "url": "https://store.shopping.yahoo.co.jp/toolking/bt25211.html",
+    "shop": "ツールキング",
     "freeShipping": false,
     "name": "BT25211 バッテリー 25V 本体のみ バッテリー 8216025 空調服 小型便 在庫"
    },
@@ -192,8 +192,8 @@
    },
    "yahoo": {
     "price": 9552,
-    "url": "https://store.shopping.yahoo.co.jp/toolking/bt23211-xebec.html",
-    "shop": "ツールキング",
+    "url": "https://store.shopping.yahoo.co.jp/2kanajin/bt23211-xebec.html",
+    "shop": "カナジン 2号店",
     "freeShipping": false,
     "name": "ジーベック BT23211 バッテリー 本体 18V 999-888 空調服 XEBEC 小型便 在庫"
    },
@@ -566,8 +566,8 @@
    },
    "yahoo": {
     "price": 5870,
-    "url": "https://store.shopping.yahoo.co.jp/season-tk/xb-167.html",
-    "shop": "作業着 空調服&防寒着Season-TK",
+    "url": "https://store.shopping.yahoo.co.jp/worktk/xb-167.html",
+    "shop": "作業服・空調服・医療白衣のWorkTK",
     "freeShipping": true,
     "name": "ヒーター内蔵ベスト ヒートベスト 服単品 ジーベック ポリエステル 防風 保温 防寒 秋冬 XEBEC xb-167"
    },
