@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T08:02:37+09:00",
+ "updated": "2026-12-04T08:02:29+09:00",
  "note": "Amazon（カート価格・取得時刻 amazon.at）・楽天市場・Yahoo!ショッピングの税込価格（楽天・Yahoo!は送料別の場合あり）。",
  "amazon": "error",
  "items": {
@@ -55,11 +55,11 @@
     "name": "★ 空調風神服 24Vリチウムイオンバッテリーセット JL-2 RD9690PJ Bluetooth対応 ファン付きウェア対応 サンエス【北海道・沖縄・離島配送不可】"
    },
    "yahoo": {
-    "price": 17980,
-    "url": "https://store.shopping.yahoo.co.jp/pirates-shop/ss-bt-rd96-jp.html",
-    "shop": "作業着・空調服・安全靴のワークル",
+    "price": 16124,
+    "url": "https://store.shopping.yahoo.co.jp/hcvalor/vh-4537065722418.html",
+    "shop": "ホームセンターバローYahoo!店",
     "freeShipping": true,
-    "name": "サンエス 2026年 最新 日本製 バッテリー 単品 24V RD9690PJ RD9691NJ 国産 Bluetooth対応 デバイス バッテリー 空調ウェア 作業着 作業服"
+    "name": "空調風神服 RD9690PJ 24V リチウムイオンバッテリーセット JL-2 サイズ:F 雑貨 空調機器 バッテリー サンエス"
    },
    "lowest": {
     "site": "rakuten",
@@ -76,11 +76,11 @@
     "name": "国産24Vバッテリーセット RD9691NJ サンエス sun-s 日本製 空調風神服 空調作業服 2026年入荷 リチウムイオンバッテリー ACアダプター Japan Label 対応ファン：RD9610PH、RD9620PH、RD9410PH、RD9420PH、RD9330PC、RD9310PH、RD9320PH ビッグボーン ジャパンレーベル"
    },
    "yahoo": {
-    "price": 15700,
-    "url": "https://store.shopping.yahoo.co.jp/cocoterracemore/icn-acb-002461134.html",
-    "shop": "イチネンネットmore",
+    "price": 14834,
+    "url": "https://store.shopping.yahoo.co.jp/hcvalor/vh-4537065722425.html",
+    "shop": "ホームセンターバローYahoo!店",
     "freeShipping": true,
-    "name": "(あすつく) サンエス:２４Ｖリチウムイオンバッテリーセット（BN） RD9691NJ 熱中症対策 熱中症 サンエス  空調風神服??"
+    "name": "空調風神服 RD9691NJ 24V リチウムイオンバッテリーセット JL-2BN サイズ:F 雑貨 空調機器 バッテリー サンエス"
    },
    "lowest": {
     "site": "rakuten",
@@ -97,11 +97,11 @@
     "name": "1年保証 SUN-S サンエス RD9680G 空調風神服 GlobalLabel 30V リチウムイオンバッテリー 充電器セット PSE適合 メーカー保証1年付"
    },
    "yahoo": {
-    "price": 13700,
-    "url": "https://store.shopping.yahoo.co.jp/cocoterracemore/icn-acb-002461137.html",
-    "shop": "イチネンネットmore",
+    "price": 13042,
+    "url": "https://store.shopping.yahoo.co.jp/hcvalor/vh-4537065722401.html",
+    "shop": "ホームセンターバローYahoo!店",
     "freeShipping": true,
-    "name": "(あすつく) サンエス:３０Ｖバッテリーセット RD9680G 熱中症対策 熱中症 サンエス  空調風神服??  リチウムイオンバッテリー"
+    "name": "空調風神服 RD9680G 30Vバッテリーセット GL-2 サイズ:F 雑貨 空調機器 バッテリー サンエス"
    },
    "lowest": {
     "site": "rakuten",
@@ -118,15 +118,15 @@
     "name": "空調風神服 空調ウェア ファン 作業服 暑さ対策 RD9293NJ F [12V リチウムイオンバッテリーセットBN]"
    },
    "yahoo": {
-    "price": 12980,
-    "url": "https://store.shopping.yahoo.co.jp/gochi-shop/cocos-rd9293nj.html",
-    "shop": "ファーストギア",
+    "price": 11843,
+    "url": "https://store.shopping.yahoo.co.jp/hcvalor/vh-4537065722357.html",
+    "shop": "ホームセンターバローYahoo!店",
     "freeShipping": true,
-    "name": "サンエス 日本製 12Vバッテリー RD9293NJ 12V リチウムイオンバッテリーセット NB 空調風神服 コーコス"
+    "name": "空調風神服 RD9293NJ 12V リチウムイオンバッテリーセットBN サイズ:F 雑貨 空調機器 バッテリー サンエス"
    },
    "lowest": {
-    "site": "rakuten",
-    "price": 11980
+    "site": "yahoo",
+    "price": 11843
    }
   },
   "RD9590PJ": {
@@ -182,8 +182,8 @@
    },
    "yahoo": {
     "price": 11113,
-    "url": "https://store.shopping.yahoo.co.jp/toolking/bt25211.html",
-    "shop": "ツールキング",
+    "url": "https://store.shopping.yahoo.co.jp/2kanajin/bt25211.html",
+    "shop": "カナジン 2号店",
     "freeShipping": false,
     "name": "BT25211 バッテリー 25V 本体のみ バッテリー 8216025 空調服 小型便 在庫"
    },
@@ -203,8 +203,8 @@
    },
    "yahoo": {
     "price": 9552,
-    "url": "https://store.shopping.yahoo.co.jp/2kanajin/bt23211-xebec.html",
-    "shop": "カナジン 2号店",
+    "url": "https://store.shopping.yahoo.co.jp/toolking/bt23211-xebec.html",
+    "shop": "ツールキング",
     "freeShipping": false,
     "name": "ジーベック BT23211 バッテリー 本体 18V 999-888 空調服 XEBEC 小型便 在庫"
    },
@@ -224,8 +224,8 @@
    },
    "yahoo": {
     "price": 11132,
-    "url": "https://store.shopping.yahoo.co.jp/takahashihonsha/18302.html",
-    "shop": "高橋本社Yahoo!店",
+    "url": "https://store.shopping.yahoo.co.jp/total-homes/18302.html",
+    "shop": "Total Homes",
     "freeShipping": true,
     "name": "桑和 G.G. SOWA 18302 EFウェア 20V バッテリー(バッテリー+充電器) 20000mAh 2024年春夏新作"
    },
@@ -371,8 +371,8 @@
    },
    "yahoo": {
     "price": 5250,
-    "url": "https://store.shopping.yahoo.co.jp/darumashouten/jichoudo-fga20010b.html",
-    "shop": "作業服の専門店だるま商店",
+    "url": "https://store.shopping.yahoo.co.jp/azumanet2014/jichoudo-fga20010b.html",
+    "shop": "アズマクロージング",
     "freeShipping": true,
     "name": "電熱インナーベスト EL バッテリー付き 防寒ベスト 電熱ベスト 自重堂 FGA20010 保温性 暖かい 防寒服 防寒着 アウトドア 秋冬 作業服 作業着"
    },
@@ -392,10 +392,10 @@
    },
    "yahoo": {
     "price": 9990,
-    "url": "https://store.shopping.yahoo.co.jp/pirates-shop/b-3274tc501.html",
-    "shop": "作業着・空調服・安全靴のワークル",
+    "url": "https://store.shopping.yahoo.co.jp/gakuseifuku/3214tc500.html",
+    "shop": "学生服の専門店 学生王",
     "freeShipping": true,
-    "name": "バートル 新作 2026 2027 秋冬 防寒ベスト 3274 TC501 電熱パッド 2点セット ヒーター ベスト サーモクラフト 防寒 作業着 作業服"
+    "name": "【即日発送】バートル 防寒着 3274 TC501 サーモベスト 電熱パッドのセット (バッテリー別売り) BURTLE 防寒ベスト 電熱ベスト サーモクラフト"
    },
    "lowest": {
     "site": "rakuten",
@@ -455,8 +455,8 @@
    },
    "yahoo": {
     "price": 11368,
-    "url": "https://store.shopping.yahoo.co.jp/kucho100ka/099-bo32550-rd9570.html",
-    "shop": "武蔵野ユニフォーム 空調服・作業着取扱店",
+    "url": "https://store.shopping.yahoo.co.jp/uniform100ka/099-bo32550-rd9570.html",
+    "shop": "空調服・ファン付き作業着取扱店 ユニフォーム百科",
     "freeShipping": false,
     "name": "サンエス インナーベスト 発熱ユニットセット BO32550-RD9570 5層構造でしっかり防風 秋冬 ヒートアイテム 作業着 作業服 メンズ ユニセックス ※バッテリー別売"
    },
@@ -575,10 +575,10 @@
    },
    "yahoo": {
     "price": 15463,
-    "url": "https://store.shopping.yahoo.co.jp/kabutechno/cv202dzll.html",
+    "url": "https://store.shopping.yahoo.co.jp/kabutechno/cv202dzm.html",
     "shop": "kabutechno",
     "freeShipping": false,
-    "name": "マキタ CV202DZ(LLサイズ) (本体のみ) 10.8V/14.4V/18V充電式暖房ベスト バッテリ・ケーブルユニットB別売■安心の純正/新品■"
+    "name": "マキタ CV202DZ(Mサイズ) (本体のみ) 10.8V/14.4V/18V充電式暖房ベスト バッテリ・ケーブルユニットB別売■安心の純正/新品■"
    },
    "lowest": {
     "site": "yahoo",
@@ -596,8 +596,8 @@
    },
    "yahoo": {
     "price": 5870,
-    "url": "https://store.shopping.yahoo.co.jp/tk-netshop/xb-167.html",
-    "shop": "スポーツインナーSportsTK",
+    "url": "https://store.shopping.yahoo.co.jp/worktk/xb-167.html",
+    "shop": "作業服・空調服・医療白衣のWorkTK",
     "freeShipping": true,
     "name": "ヒーター内蔵ベスト ヒートベスト 服単品 ジーベック ポリエステル 防風 保温 防寒 秋冬 XEBEC xb-167"
    },
