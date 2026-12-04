@@ -235,11 +235,11 @@ const mkr=d=>`<span class="mk">${lg(d,"mlogo")}<span class="maker">${esc(d.mk)}<
 const yen=n=>"¥"+n.toLocaleString("ja-JP");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const amz=q=>"https://www.amazon.co.jp/s?k="+encodeURIComponent(q)+"&tag=stockmedia-22";
-const MSM_R="https://af.moshimo.com/af/c/click?a_id=5837116&p_id=54&pc_id=54&pl_id=616&url=";
+const MSM_R="https://af.moshimo.com/af/c/click?a_id=5938912&p_id=54&pc_id=54&pl_id=616&url=";
 const msmR=u=>MSM_R+encodeURIComponent(u);
 const rkt=q=>msmR("https://search.rakuten.co.jp/search/mall/"+encodeURIComponent(q)+"/");
 // Yahoo!ショッピングはバリューコマース（MyLink）経由
-const VC_Y="https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3783843&pid=892721954&vc_url=";
+const VC_Y="https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791011&pid=892765958&vc_url=";
 const vcY=u=>VC_Y+encodeURIComponent(u);
 const yhs=q=>vcY("https://shopping.yahoo.co.jp/search?p="+encodeURIComponent(q));
 const R='target="_blank" rel="nofollow sponsored noopener"';
