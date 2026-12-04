@@ -43,6 +43,7 @@
   td>a{white-space:nowrap}
   .bt small{font-weight:500;font-size:10.5px;opacity:.95}
   .bt .p{font-size:12.5px}
+  .bt .p small{display:block}
   .bt:hover{filter:brightness(1.08)}
   .pr{display:inline-block;margin-left:auto;font-size:11.5px;color:var(--sub)}
   @media (max-width:520px){body{line-height:1.5}.meta{font-size:10.5px;gap:0 8px;margin-bottom:4px}.legend span{margin-right:4px}.foot{font-size:10px;line-height:1.4}.foot p{margin:0}.pr{margin-left:0}.wrap{padding:4px 4px}}
@@ -160,7 +161,8 @@
   </table>
   </div>
   <div class="foot">
-    <p>※価格は楽天・Yahoo!の税込最安値（送料別あり）。Amazonは規約により価格非掲載。</p>
+    <p>※価格は楽天・Yahoo!の税込最安値（送料別あり）。<span class="amzn" hidden>Amazonはカートの新品価格。価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。</span></p>
+    <p class="amzn" hidden>※本サイト上で表示されるコンテンツの一部は、アマゾンジャパン合同会社またはその関連会社により提供されたものです。これらのコンテンツは「現状有姿」で提供されており、随時変更または削除される場合があります。</p>
     <p>※他社製品との組み合わせによる故障は、各社とも保証対象外です。</p>
   </div>
 </div>
@@ -171,6 +173,7 @@
   var VC="https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791011&pid=892765958&vc_url=";
   var rk=function(u){return MSM+encodeURIComponent(u)}, yh=function(u){return VC+encodeURIComponent(u)};
   var R='target="_blank" rel="nofollow sponsored noopener"';
+  var NOTE="価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。";
   var yen=function(n){return "¥"+Number(n).toLocaleString("ja-JP")};
   function draw(live){
     document.querySelectorAll(".buy").forEach(function(el){
@@ -179,14 +182,19 @@
       var ru=r&&/^https?:\/\/item\.rakuten\.co\.jp\//.test(r.url)?rk(r.url):rk("https://search.rakuten.co.jp/search/mall/"+encodeURIComponent(q)+"/");
       var yu=y&&/^https?:\/\/([a-z]+\.)?shopping\.yahoo\.co\.jp\//.test(y.url)?yh(y.url):yh("https://shopping.yahoo.co.jp/search?p="+encodeURIComponent(q));
       var lab=function(o,site){return o&&o.price?'<span class="p">'+yen(o.price)+(o.freeShipping?"":"<small>＋送料</small>")+(low===site?" 最安":"")+'</span>':'<small>価格を見る ›</small>'};
-      el.innerHTML='<a class="bt az" href="'+AMZ(q)+'" '+R+'>Amazon<small>価格を見る ›</small></a>'+
+      // Amazon（Creators API）：取得から24時間以内の値だけ、取得時刻つきで出す（規約）
+      var a=x.amazon, aok=a&&a.price&&a.url&&a.at&&(Date.now()-new Date(a.at).getTime()<864e5);
+      var t=aok?new Date(new Date(a.at).getTime()+324e5):null;
+      var at=aok?(t.getUTCMonth()+1)+"/"+t.getUTCDate()+" "+t.getUTCHours()+":"+("0"+t.getUTCMinutes()).slice(-2)+"時点":"";
+      if(low==="amazon"&&!aok)low=null;
+      el.innerHTML=(aok?'<a class="bt az" href="'+a.url.replace(/"/g,"&quot;")+'" '+R+' title="'+NOTE+'">Amazon<span class="p">'+yen(a.price)+(low==="amazon"?" 最安":"")+'<small>'+at+'</small></span></a>':'<a class="bt az" href="'+AMZ(q)+'" '+R+'>Amazon<small>価格を見る ›</small></a>')+
         '<a class="bt rk" href="'+ru+'" '+R+' referrerpolicy="no-referrer-when-downgrade">楽天'+lab(r,"rakuten")+'</a>'+
         '<a class="bt yh" href="'+yu+'" '+R+'>Yahoo!'+lab(y,"yahoo")+'</a>';
     });
   }
   draw(null);
   fetch("https://rnishiyama1010-jpg.github.io/kuchofuku-prices/prices.json",{cache:"no-store"})
-    .then(function(r){return r.json()}).then(function(d){draw(d.items);var u=document.getElementById("upd");if(u&&d.updated)u.textContent="価格 "+d.updated.slice(5,10).replace("-","/")+"更新（毎朝）"}).catch(function(){});
+    .then(function(r){return r.json()}).then(function(d){draw(d.items);var has=Object.keys(d.items||{}).some(function(k){var a=d.items[k]&&d.items[k].amazon;return a&&a.price&&a.at&&(Date.now()-new Date(a.at).getTime()<864e5)});document.querySelectorAll(".amzn").forEach(function(e){e.hidden=!has});var u=document.getElementById("upd");if(u&&d.updated)u.textContent="価格 "+d.updated.slice(5,10).replace("-","/")+"更新"}).catch(function(){});
 })();
 </script>
 </body>

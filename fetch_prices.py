@@ -1,9 +1,15 @@
-"""楽天市場・Yahoo!ショッピングの最安値を取得して prices.json に書き出す。
+"""Amazon・楽天市場・Yahoo!ショッピングの最安値を取得して prices.json に書き出す。
 
 キーは環境変数（GitHub Secrets）から読む。リポジトリには書かない。
   RAKUTEN_APP_ID / RAKUTEN_ACCESS_KEY / YAHOO_CLIENT_ID
+  AMAZON_CREDENTIAL_ID / AMAZON_CREDENTIAL_SECRET / AMAZON_CREDENTIAL_VERSION（Creators API）
 楽天市場・Yahoo!ショッピングとも商品URLは素のまま保存し、
 ページ側（table.html / shindan.html など）でアフィリエイトリンクに包む（楽天＝もしも、Yahoo!＝バリューコマース）。
+Amazonは Creators API が返す商品URL（stockmedia-22 入り）を手を加えずに保存する（規約で改変禁止）。
+
+Amazonの規約（Product Advertising API ライセンス契約 4(n)(o)）に合わせて：
+- 価格には取得時刻（amazon.at）を付け、ページ側で「〇月〇日 〇:〇〇時点」と注意書きを出す
+- 画像以外のデータも24時間を超えて使わない。取得に失敗したときは前回の値を残さず空にする
 """
 import json
 import os
@@ -11,6 +17,7 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -20,6 +27,11 @@ SITE = "https://stockmedia.biz/"
 UA = "kuchofuku-prices/1.0 (+https://stockmedia.biz/)"
 RAKUTEN_URL = "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701"
 YAHOO_URL = "https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch"
+AMZ_API = "https://creatorsapi.amazon/catalog/v1/searchItems"
+AMZ_TAG = "stockmedia-22"
+AMZ_MARKET = "www.amazon.co.jp"
+# Creators API の認証サーバーは Version ごとに違う（日本は 3.3 = FE）
+AMZ_TOKEN_URLS = {"3.1": "https://api.amazon.com/auth/o2/token", "3.2": "https://api.amazon.co.uk/auth/o2/token", "3.3": "https://api.amazon.co.jp/auth/o2/token"}
 # 参考価格からこの範囲を外れる結果は、付属品やウェア込みセットとみなして除外する
 FLOOR, CEIL = 0.6, 1.6
 COMMON_NG = ["中古", "新古", "未使用品", "【未使用】", "USED", "箱無し", "フルセット", "ブルゾン", "ジャケット", "ベスト付", "訳あり", "ジャンク", "互換", "保護フィルム", "交換用ケーブルのみ"]
@@ -69,6 +81,90 @@ def get_json(url, headers=None):
     req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
+
+
+def post_json(url, body, headers=None):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                 headers={"User-Agent": UA, "Content-Type": "application/json", **(headers or {})})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        # エラーの理由（AssociateNotEligible など）をログに出す。キーは出さない
+        detail = e.read().decode("utf-8", "replace")[:300]
+        raise RuntimeError(f"HTTP {e.code} {detail}") from None
+
+
+AMZ_TOKEN = {}
+
+
+def amazon_token():
+    """1時間有効のトークンを1回の実行で使い回す（毎回取ると認証サーバーに制限される）。"""
+    if AMZ_TOKEN.get("exp", 0) > time.time() + 60:
+        return AMZ_TOKEN["v"]
+    ver = os.environ.get("AMAZON_CREDENTIAL_VERSION", "3.3").strip()
+    data = post_json(AMZ_TOKEN_URLS.get(ver, AMZ_TOKEN_URLS["3.3"]), {
+        "grant_type": "client_credentials",
+        "client_id": os.environ["AMAZON_CREDENTIAL_ID"].strip(),
+        "client_secret": os.environ["AMAZON_CREDENTIAL_SECRET"].strip(),
+        "scope": "creatorsapi::default",
+    })
+    AMZ_TOKEN.update(v=data["access_token"], exp=time.time() + int(data.get("expires_in", 3600)))
+    return AMZ_TOKEN["v"]
+
+
+def amazon(p):
+    """Creators API の SearchItems で型番を検索し、新品・在庫ありのカート価格の最安を返す。
+    Creators API が返すのはカート（おすすめ出品）の価格だけで、全出品者の最安値ではない。"""
+    body = {
+        "keywords": p.get("amz_keyword") or p["keyword"],
+        "searchIndex": "All",
+        "itemCount": 10,
+        "partnerTag": AMZ_TAG,
+        "marketplace": AMZ_MARKET,
+        "condition": "New",
+        "minPrice": int(p["ref"] * FLOOR),
+        "maxPrice": int(p["ref"] * CEIL),
+        "resources": [
+            "itemInfo.title",
+            "offersV2.listings.price",
+            "offersV2.listings.availability",
+            "offersV2.listings.condition",
+            "offersV2.listings.isBuyBoxWinner",
+            "offersV2.listings.merchantInfo",
+        ],
+    }
+    data = post_json(AMZ_API, body, {"Authorization": "Bearer " + amazon_token(), "x-marketplace": AMZ_MARKET})
+    res = data.get("searchResult") or data.get("itemsResult") or data.get("itemResults") or {}
+    items = res.get("items") or []
+    RAW[(p["id"], "amazon")] = [(((i.get("itemInfo") or {}).get("title") or {}).get("displayValue", "")[:80],
+                                 [((l.get("price") or {}).get("money") or {}).get("amount") for l in ((i.get("offersV2") or {}).get("listings") or [])])
+                                for i in items]
+    best = None
+    for it in items:
+        title = ((it.get("itemInfo") or {}).get("title") or {}).get("displayValue", "")
+        if not matches(title, p):
+            continue
+        for l in ((it.get("offersV2") or {}).get("listings") or []):
+            money = (l.get("price") or {}).get("money") or {}
+            price = int(round(float(money.get("amount") or 0)))
+            cond = (l.get("condition") or {}).get("value", "New")
+            avail = (l.get("availability") or {}).get("type", "IN_STOCK")
+            if not price or cond != "New" or avail in ("OUT_OF_STOCK", "UNAVAILABLE"):
+                continue
+            if not (p["ref"] * FLOOR <= price <= p["ref"] * CEIL):
+                continue
+            if best is None or price < best["price"]:
+                best = {
+                    "price": price,
+                    "url": it.get("detailPageURL"),  # タグ入りURLをそのまま使う（改変しない）
+                    "shop": (l.get("merchantInfo") or {}).get("name"),
+                    "freeShipping": True,  # Creators API は送料を返さないため表示上は区別しない
+                    "name": title,
+                    "asin": it.get("asin"),
+                    "at": datetime.now(JST).strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+                }
+    return best
 
 
 def rakuten(p):
@@ -152,15 +248,29 @@ def main():
     except Exception:
         prev = {}
 
+    use_amazon = bool(os.environ.get("AMAZON_CREDENTIAL_ID") and os.environ.get("AMAZON_CREDENTIAL_SECRET"))
+    sites = (("amazon", amazon),) if use_amazon else ()
+    sites += (("rakuten", rakuten), ("yahoo", yahoo))
+    amz_dead = None  # 資格なし・認証エラーなら残りの製品では呼ばない
+
     items, errors = {}, []
     for p in products:
         row = {}
-        for site, fn in (("rakuten", rakuten), ("yahoo", yahoo)):
+        for site, fn in sites:
+            if site == "amazon" and amz_dead:
+                row[site] = None
+                continue
             try:
                 row[site] = fn(p)
             except Exception as e:  # 1サイトの失敗で全体を止めない
                 errors.append(f"{p['id']} {site}: {e}")
-                row[site] = (prev.get(p["id"]) or {}).get(site)
+                if site == "amazon":
+                    # Amazonは24時間を超えて古い値を出せないので、前回の値は残さない
+                    row[site] = None
+                    if any(k in str(e) for k in ("HTTP 401", "HTTP 403", "AssociateNotEligible", "invalid_client")):
+                        amz_dead = str(e)
+                else:
+                    row[site] = (prev.get(p["id"]) or {}).get(site)
             time.sleep(1.1)  # 各APIの1秒1回の制限を守る
         cands = [(v["price"], k) for k, v in row.items() if v]
         row["lowest"] = {"site": min(cands)[1], "price": min(cands)[0]} if cands else None
@@ -168,7 +278,8 @@ def main():
 
     out = {
         "updated": datetime.now(JST).strftime("%Y-%m-%dT%H:%M:%S+09:00"),
-        "note": "楽天市場・Yahoo!ショッピングの税込価格（送料別の場合あり）。Amazonは掲載規約により未掲載。",
+        "note": "Amazon（カート価格・取得時刻 amazon.at）・楽天市場・Yahoo!ショッピングの税込価格（楽天・Yahoo!は送料別の場合あり）。",
+        "amazon": "ok" if use_amazon and not amz_dead else ("error" if use_amazon else "off"),
         "items": items,
     }
     with open(out_path, "w", encoding="utf-8") as f:
@@ -179,6 +290,8 @@ def main():
         json.dump(diag, f, ensure_ascii=False, indent=1)
     found = sum(1 for v in items.values() if v["lowest"])
     print(f"updated {found}/{len(items)} items")
+    if use_amazon:
+        print(f"amazon {sum(1 for v in items.values() if v.get('amazon'))}/{len(items)} items" + (f" (stopped: {amz_dead[:200]})" if amz_dead else ""))
     for e in errors:
         print("ERROR", e, file=sys.stderr)
     # 全件失敗（キー誤りなど）のときはジョブを失敗させて気づけるようにする
