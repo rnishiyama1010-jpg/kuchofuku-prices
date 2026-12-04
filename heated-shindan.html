@@ -136,7 +136,7 @@ const FAN={ac10:{l:"バートル AC10",ids:["HV-3274"]},ac09:{l:"バートル AC
 const STY={outer:{l:"上着として着る",s:"作業服の上に羽織る",f:d=>!inner(d)},in:{l:"服の下に着る（インナー）",s:"薄手で着ぶくれしにくい",f:inner},any:{l:"どちらでもよい",s:"",f:()=>true}};
 const PRI={warm:{l:"とにかく暖かく",s:"最高温度・発熱か所が多い順",k:d=>-((d.t??0)*10+(d.z??0)),why:d=>[d.t?`最高 約${d.t}℃`:"最高温度は非公表",d.z?`発熱 ${d.z}か所`:""].filter(Boolean).join("・")},
  run:{l:"一日しっかりもつ",s:"最長の使用時間が長い順",k:d=>-(d.runH??-1),why:d=>d.runH?`最長 約${d.runH}時間（弱運転）`:"使用時間は非公表"},
- price:{l:"価格の安さ",s:"最安値が安い順",k:d=>price(d),why:d=>`${d.official?"公式価格":"${HAS_AMZ?"Amazon・":""}楽天・Yahoo!の最安"} ${yen(price(d))}${d.official||live(d).lowest?"":"〜（参考価格）"}${d.bat?"":"（バッテリー別）"}`},
+ price:{l:"価格の安さ",s:"最安値が安い順",k:d=>price(d),why:d=>`${d.official?"公式価格":`${HAS_AMZ?"Amazon・":""}楽天・Yahoo!の最安`} ${yen(price(d))}${d.official||live(d).lowest?"":"〜（参考価格）"}${d.bat?"":"（バッテリー別）"}`},
  wash:{l:"洗いやすさ",s:"洗濯できるものを優先",k:d=>d.wash==="—"?2:(/洗濯機|外して/.test(d.wash)?0:1),why:d=>d.wash==="—"?"洗濯方法は非公表":`洗濯：${d.wash}`}};
 const st={pw:null,fan:null,sty:null,pri:null};
 const seq=()=>{if(st.pw==="fan")return ["pw","fan"];if(st.pw==="tool")return ["pw"];return ["pw","sty","pri"];};
