@@ -161,8 +161,8 @@
   </table>
   </div>
   <div class="foot">
-    <p>※価格はAmazon（カートの新品価格）・楽天・Yahoo!の税込最安値（送料別あり）。価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。</p>
-    <p>※本サイト上で表示されるコンテンツの一部は、アマゾンジャパン合同会社またはその関連会社により提供されたものです。これらのコンテンツは「現状有姿」で提供されており、随時変更または削除される場合があります。</p>
+    <p>※価格は楽天・Yahoo!の税込最安値（送料別あり）。<span class="amzn" hidden>Amazonはカートの新品価格。価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。</span></p>
+    <p class="amzn" hidden>※本サイト上で表示されるコンテンツの一部は、アマゾンジャパン合同会社またはその関連会社により提供されたものです。これらのコンテンツは「現状有姿」で提供されており、随時変更または削除される場合があります。</p>
     <p>※他社製品との組み合わせによる故障は、各社とも保証対象外です。</p>
   </div>
 </div>
@@ -194,7 +194,7 @@
   }
   draw(null);
   fetch("https://rnishiyama1010-jpg.github.io/kuchofuku-prices/prices.json",{cache:"no-store"})
-    .then(function(r){return r.json()}).then(function(d){draw(d.items);var u=document.getElementById("upd");if(u&&d.updated)u.textContent="価格 "+d.updated.slice(5,10).replace("-","/")+"更新"}).catch(function(){});
+    .then(function(r){return r.json()}).then(function(d){draw(d.items);var has=Object.keys(d.items||{}).some(function(k){var a=d.items[k]&&d.items[k].amazon;return a&&a.price&&a.at&&(Date.now()-new Date(a.at).getTime()<864e5)});document.querySelectorAll(".amzn").forEach(function(e){e.hidden=!has});var u=document.getElementById("upd");if(u&&d.updated)u.textContent="価格 "+d.updated.slice(5,10).replace("-","/")+"更新"}).catch(function(){});
 })();
 </script>
 </body>

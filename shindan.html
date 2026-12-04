@@ -110,7 +110,8 @@ const live=d=>LIVE[d.md]||{};
 // Amazon（Creators API）の価格。規約で、取得から24時間を過ぎた値は使えない・価格の横に取得時刻と注意書きが要る。
 // 古い値は捨てて、残った店で最安を出し直す
 const AMZ_TTL=24*3600e3;
-function freshen(items){for(const k in items){const r=items[k];if(!r)continue;const a=r.amazon;if(a&&!(a.price&&a.url&&a.at&&Date.now()-new Date(a.at).getTime()<AMZ_TTL))r.amazon=null;const c=["amazon","rakuten","yahoo"].filter(s=>r[s]&&r[s].price).map(s=>[r[s].price,s]).sort((x,y)=>x[0]-y[0]);r.lowest=c.length?{site:c[0][1],price:c[0][0]}:null;}return items;}
+let HAS_AMZ=false; // 取得から24時間以内のAmazon価格が1つでもあるか。ないあいだはAmazonの注意書きも出さない
+function freshen(items){HAS_AMZ=false;for(const k in items){const r=items[k];if(!r)continue;const a=r.amazon;if(a&&!(a.price&&a.url&&a.at&&Date.now()-new Date(a.at).getTime()<AMZ_TTL))r.amazon=null;if(r.amazon)HAS_AMZ=true;const c=["amazon","rakuten","yahoo"].filter(s=>r[s]&&r[s].price).map(s=>[r[s].price,s]).sort((x,y)=>x[0]-y[0]);r.lowest=c.length?{site:c[0][1],price:c[0][0]}:null;}return items;}
 const jst=s=>{const t=new Date(new Date(s).getTime()+9*3600e3);return `${t.getUTCMonth()+1}/${t.getUTCDate()} ${t.getUTCHours()}:${String(t.getUTCMinutes()).padStart(2,"0")}`;};
 const AMZ_NOTE="価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。";
 const amzBtn=(d,q)=>{const a=live(d).amazon;return a&&a.price?`<a class="buy amazon" href="${esc(a.url)}" ${R} title="${AMZ_NOTE}">Amazon<span class="bp">${yen(a.price)}<small class="at">${jst(a.at)}時点</small></span></a>`:`<a class="buy amazon" href="${amz(q)}" ${R}>Amazon<span class="bp go">価格を見る</span></a>`;};
@@ -122,7 +123,7 @@ const ENV={hot:{l:"炎天下の屋外",f:d=>d.v>=24},shade:{l:"日陰や移動�
 const PRI={air:{l:"とにかく涼しく",k:d=>-(d.air??-1),why:d=>d.air?`最大風量 ${d.air}L/秒`:"風量は非公表"},
  run:{l:"一日しっかりもつ",k:d=>-(d.run??-1),why:d=>d.run?`最長 約${d.run}時間（${d.runN}）`:"稼働時間は非公表"},
  light:{l:"軽さ",k:d=>d.w??1e9,why:d=>d.w?`重さ 約${d.w}g`:"重さは非公表"},
- price:{l:"価格の安さ",k:d=>price(d),why:d=>`Amazon・楽天・Yahoo!の最安 ${yen(price(d))}${(live(d).lowest)?"":"〜（参考価格）"}`}};
+ price:{l:"価格の安さ",k:d=>price(d),why:d=>`${HAS_AMZ?"Amazon・":""}楽天・Yahoo!の最安 ${yen(price(d))}${(live(d).lowest)?"":"〜（参考価格）"}`}};
 const st={own:null,mk:null,env:null,pri:null};
 const seq=()=>["own",...(st.own==="have"?["mk"]:[]),"env","pri"];
 const cur=()=>seq().find(k=>st[k]===null)||"done";
@@ -165,7 +166,7 @@ function result(){
     </article>`}).join("");
   const more=CTX==="article"?`<a href="https://www.stockmedia.biz/battery" target="_top">ファン付きウェア用バッテリーの最安値ページ</a>で全14製品を比べられます。会社でまとめて購入する方は、作業服通販<a href="https://x.gd/0n7uS" target="_blank" rel="nofollow sponsored noopener">「フクくる」</a>（PR）もご検討ください。`:`全14製品は<a href="https://www.stockmedia.biz/battery" target="_top">ファン付きウェア用バッテリーの最安値ページ（一覧表）</a>で比べられます。`;
   const own=mk?"お手持ちのファンの品番が「対応」に含まれるか、購入前にご確認ください。":"";
-  return `<p class="q">あなたへの候補</p>${note?`<p class="note">${note}</p>`:""}<div class="res">${cards}</div><p class="note">${own}Amazon・楽天市場・Yahoo!ショッピングの税込価格（送料別の場合あり）で、1日数回更新しています。Amazonの価格は表示の時点のもので、購入時はAmazon.co.jpに表示される価格が適用されます。本サイト上で表示されるコンテンツの一部は、アマゾンジャパン合同会社またはその関連会社により提供されたものです。これらのコンテンツは「現状有姿」で提供されており、随時変更または削除される場合があります。${more}</p>`;
+  return `<p class="q">あなたへの候補</p>${note?`<p class="note">${note}</p>`:""}<div class="res">${cards}</div><p class="note">${own}${HAS_AMZ?"Amazon・":""}楽天市場・Yahoo!ショッピングの税込価格（送料別の場合あり）で、1日数回更新しています。${HAS_AMZ?"Amazonの価格は表示の時点のもので、購入時はAmazon.co.jpに表示される価格が適用されます。本サイト上で表示されるコンテンツの一部は、アマゾンジャパン合同会社またはその関連会社により提供されたものです。これらのコンテンツは「現状有姿」で提供されており、随時変更または削除される場合があります。":"Amazonの価格は販売ページでご確認ください。"}${more}</p>`;
 }
 render();
 fetch(PRICE_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){LIVE=freshen(j.items);if(cur()==="done")render();}}).catch(()=>{});

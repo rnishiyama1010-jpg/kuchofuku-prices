@@ -140,7 +140,7 @@ td .sub{display:block;font-family:var(--sans);font-size:11.5px;color:var(--mute)
 
   <section aria-labelledby="h-list">
     <h2 id="h-list">バッテリー一覧</h2>
-    <span class="meta" style="font-size:12.5px;color:var(--mute)">最安値：<span id="upd">Amazon・楽天市場・Yahoo!ショッピングから1日数回更新</span></span>
+    <span class="meta" style="font-size:12.5px;color:var(--mute)">最安値：<span id="upd">楽天市場・Yahoo!ショッピングから1日数回更新</span></span>
     <div class="controls">
       <div class="ctl"><span>メーカー</span><div class="chips" id="makerChips"></div></div>
       <div class="ctl"><span>電圧クラス</span><div class="chips" id="voltChips"></div></div>
@@ -174,8 +174,8 @@ td .sub{display:block;font-family:var(--sans);font-size:11.5px;color:var(--mute)
     <p>商品写真・ロゴ：各メーカー公式サイト・販売店サイトより。写真はイメージで、色や付属品が異なる場合があります。</p>
     <p>稼働時間・風量はメーカーまたは販売店の公称値です。気温や使い方で変わります。「—」は公表値が見つからなかった項目です。</p>
     <p>セット品はファンを含んだ価格です。楽天市場・Yahoo!ショッピングの価格は、それぞれの新品の税込最安値を1日数回取得したもので、送料は含みません（「＋送料」は送料別の店です）。最安値が取れなかった店は「価格を見る」と表示しています。</p>
-    <p>Amazonの価格はカートに表示される新品の税込価格で、1日数回取得しています（送料が別にかかる場合があります）。価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。</p>
-    <p>本サイト上で表示されるコンテンツの一部は、アマゾンジャパン合同会社またはその関連会社により提供されたものです。これらのコンテンツは「現状有姿」で提供されており、随時変更または削除される場合があります。</p>
+    <p class="amzn" hidden>Amazonの価格はカートに表示される新品の税込価格で、1日数回取得しています（送料が別にかかる場合があります）。価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。</p>
+    <p class="amzn" hidden>本サイト上で表示されるコンテンツの一部は、アマゾンジャパン合同会社またはその関連会社により提供されたものです。これらのコンテンツは「現状有姿」で提供されており、随時変更または削除される場合があります。</p>
   </div>
   <p class="nextread"><a href="https://www.stockmedia.biz/post/battery-compatibility" target="_top">次に読む：バッテリーの互換性まとめ</a></p>
   <nav class="related" aria-label="関連記事"><b>あわせて読みたい</b><a href="https://www.stockmedia.biz/battery-shindan" target="_top">30秒バッテリー診断</a><a href="https://www.stockmedia.biz/post/how-to-choose-battery" target="_top">空調服バッテリーの選び方</a><a href="https://www.stockmedia.biz/post/battery-compatibility" target="_top">メーカー別 互換性まとめ</a><a href="https://www.stockmedia.biz/post/battery-ac10-ac09" target="_top">バートル AC10とAC09の違い</a><a href="https://www.stockmedia.biz/post/battery-care" target="_top">長持ちさせる使い方と保管</a><a href="https://www.stockmedia.biz/post/heated-wear-battery" target="_top">電熱ウェアのバッテリー</a></nav>
@@ -228,7 +228,8 @@ const live=d=>LIVE[d.md]||{};
 // Amazon（Creators API）の価格。規約で、取得から24時間を過ぎた値は使えない・価格の横に取得時刻と注意書きが要る。
 // 古い値は捨てて、残った店で最安を出し直す
 const AMZ_TTL=24*3600e3;
-function freshen(items){for(const k in items){const r=items[k];if(!r)continue;const a=r.amazon;if(a&&!(a.price&&a.url&&a.at&&Date.now()-new Date(a.at).getTime()<AMZ_TTL))r.amazon=null;const c=["amazon","rakuten","yahoo"].filter(s=>r[s]&&r[s].price).map(s=>[r[s].price,s]).sort((x,y)=>x[0]-y[0]);r.lowest=c.length?{site:c[0][1],price:c[0][0]}:null;}return items;}
+let HAS_AMZ=false; // 取得から24時間以内のAmazon価格が1つでもあるか。ないあいだはAmazonの注意書きも出さない
+function freshen(items){HAS_AMZ=false;for(const k in items){const r=items[k];if(!r)continue;const a=r.amazon;if(a&&!(a.price&&a.url&&a.at&&Date.now()-new Date(a.at).getTime()<AMZ_TTL))r.amazon=null;if(r.amazon)HAS_AMZ=true;const c=["amazon","rakuten","yahoo"].filter(s=>r[s]&&r[s].price).map(s=>[r[s].price,s]).sort((x,y)=>x[0]-y[0]);r.lowest=c.length?{site:c[0][1],price:c[0][0]}:null;}return items;}
 const jst=s=>{const t=new Date(new Date(s).getTime()+9*3600e3);return `${t.getUTCMonth()+1}/${t.getUTCDate()} ${t.getUTCHours()}:${String(t.getUTCMinutes()).padStart(2,"0")}`;};
 const AMZ_NOTE="価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。";
 const amzBtn=(d,q)=>{const a=live(d).amazon;return a&&a.price?`<a class="buy amazon" href="${esc(a.url)}" ${R} title="${AMZ_NOTE}">Amazon<span class="bp">${yen(a.price)}<small class="at">${jst(a.at)}時点</small></span></a>`:`<a class="buy amazon" href="${amz(q)}" ${R}>Amazon<span class="bp go">価格を見る</span></a>`;};
@@ -300,7 +301,8 @@ render();
 fetch(PRICE_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.items) return;
   LIVE=freshen(j.items);
-  if(j.updated){const t=new Date(j.updated);document.getElementById("upd").textContent=`${t.getMonth()+1}月${t.getDate()}日 ${t.getHours()}:${String(t.getMinutes()).padStart(2,"0")} 更新（Amazon・楽天市場・Yahoo!ショッピング）`;}
+  if(j.updated){const t=new Date(j.updated);document.getElementById("upd").textContent=`${t.getMonth()+1}月${t.getDate()}日 ${t.getHours()}:${String(t.getMinutes()).padStart(2,"0")} 更新（${HAS_AMZ?"Amazon・":""}楽天市場・Yahoo!ショッピング）`;}
+  document.querySelectorAll(".amzn").forEach(e=>e.hidden=!HAS_AMZ);
   render();
 }).catch(()=>{});
 </script>
