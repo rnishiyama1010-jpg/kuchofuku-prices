@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T20:47:21+09:00",
+ "updated": "2026-12-16T16:15:39+09:00",
  "note": "Amazon（カート価格・取得時刻 amazon.at）・楽天市場・Yahoo!ショッピングの税込価格（楽天・Yahoo!は送料別の場合あり）。",
  "amazon": "error",
  "items": {
@@ -136,7 +136,7 @@
     "url": "https://item.rakuten.co.jp/ezaki-g/atbs-rd9590pj/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
     "shop": "EZAKI NET GOLF",
     "freeShipping": false,
-    "name": "【12/15 エントリー/抽選で最大100%ポイントバック】 アタックベース 正規品 空調風神服装着ファン対応 JAPAN LABEL 24V仕様 リチウムイオンバッテリーセットJL-1 「 2025モデル 日本製 RD9590PJ 」 【当店在庫品】"
+    "name": "アタックベース 正規品 空調風神服装着ファン対応 JAPAN LABEL 24V仕様 リチウムイオンバッテリーセットJL-1 「 2025モデル 日本製 RD9590PJ 」 【当店在庫品】"
    },
    "yahoo": {
     "price": 13200,
@@ -182,8 +182,8 @@
    },
    "yahoo": {
     "price": 11113,
-    "url": "https://store.shopping.yahoo.co.jp/2kanajin/bt25211.html",
-    "shop": "カナジン 2号店",
+    "url": "https://store.shopping.yahoo.co.jp/toolking/bt25211.html",
+    "shop": "ツールキング",
     "freeShipping": false,
     "name": "BT25211 バッテリー 25V 本体のみ バッテリー 8216025 空調服 小型便 在庫"
    },
@@ -203,8 +203,8 @@
    },
    "yahoo": {
     "price": 9552,
-    "url": "https://store.shopping.yahoo.co.jp/2kanajin/bt23211-xebec.html",
-    "shop": "カナジン 2号店",
+    "url": "https://store.shopping.yahoo.co.jp/toolking/bt23211-xebec.html",
+    "shop": "ツールキング",
     "freeShipping": false,
     "name": "ジーベック BT23211 バッテリー 本体 18V 999-888 空調服 XEBEC 小型便 在庫"
    },
@@ -328,15 +328,15 @@
     "name": "【FEVER GEAR ADVANCE】電熱ベスト FGA79010 SS〜LL （発熱体内臓型・専用バッテリー付）｜ 発熱 / 防寒 / 寒さ対策 / 作業着 / 自重堂 / Z-DRAGON"
    },
    "yahoo": {
-    "price": 4950,
-    "url": "https://store.shopping.yahoo.co.jp/uni-b/dsk-fga79010.html",
-    "shop": "作業服のユニバース",
-    "freeShipping": true,
-    "name": "＼P3倍／ 電熱ベスト 自重堂 FGA79010 ジィードラゴン アウター 防寒 モバイルバッテリーセット 電熱ウェア USB バッテリー付き FEVER GEAR 秋冬"
+    "price": 5140,
+    "url": "https://store.shopping.yahoo.co.jp/oosumi-marutake/fga79010.html",
+    "shop": "作業服 キノウェアショップ",
+    "freeShipping": false,
+    "name": "(バッテリー付) FEVER GEAR ADVANCE 自重堂 FGA79010 電熱ベスト SS〜5L ヒーターベスト ヒートベスト"
    },
    "lowest": {
-    "site": "yahoo",
-    "price": 4950
+    "site": "rakuten",
+    "price": 5089
    }
   },
   "HV-FGA20000": {
@@ -391,25 +391,25 @@
     "name": "【P5倍】 【一部即日出荷対応】 バートル 3274 サーモクラフトセット サーモベスト BURTLE 【軽防寒】 秋冬 3274＋TC501 ベスト＆電熱パッドセット THERMO CRAFT ヒーター ベスト ユニセックス 軽量 保温 お買い得セット 2026年製 ［バッテリー別売］"
    },
    "yahoo": {
-    "price": 9990,
-    "url": "https://store.shopping.yahoo.co.jp/gakuseifuku/3214tc500.html",
-    "shop": "学生服の専門店 学生王",
+    "price": 9989,
+    "url": "https://store.shopping.yahoo.co.jp/pirates-shop/b-3274tc501.html",
+    "shop": "作業着・空調服・安全靴のワークル",
     "freeShipping": true,
-    "name": "【即日発送】バートル 防寒ベスト 3274 TC501 サーモベスト 電熱パッドのセット (バッテリー別売り) BURTLE 防寒着 電熱ベスト サーモクラフト 送料無料"
+    "name": "バートル 新作 2026 2027 秋冬 防寒ベスト 3274 TC501 電熱パッド 2点セット ヒーター ベスト サーモクラフト 防寒 作業着 作業服"
    },
    "lowest": {
-    "site": "rakuten",
-    "price": 9990
+    "site": "yahoo",
+    "price": 9989
    }
   },
   "HV-3214": {
    "amazon": null,
    "rakuten": {
-    "price": 2481,
-    "url": "https://item.rakuten.co.jp/uniform-town/11_3214/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "作業服のユニフォームタウン",
+    "price": 1999,
+    "url": "https://item.rakuten.co.jp/w-shokai/burtle-3214vest/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "作業服の渡辺商会",
     "freeShipping": false,
-    "name": "バートル BURTLE 3214 秋冬用 ヒーターベスト サーモクラフト対応 男女兼用 全3色 S M L XL XXL ポリエステル100％ 防水 防風"
+    "name": "【P5倍★在庫処分価格★即日発送】現品のみ 防寒服 バートル サーモクラフト 軽防寒ベスト 3214 サイズL.XLのみ 単品 防寒 発熱 ヒーター 防寒着 暖かい ホット 作業服 作業着 ユニセックス メンズ レディース BURTLE 返品交換不可　特価"
    },
    "yahoo": {
     "price": 2400,
@@ -419,8 +419,8 @@
     "name": "バートル BURTLE 3214 サーモクラフト ヒーターベスト 2024秋冬2023 即日出荷 防風 防水 撥水 ストレッチ おしゃれ かっこいい"
    },
    "lowest": {
-    "site": "yahoo",
-    "price": 2400
+    "site": "rakuten",
+    "price": 1999
    }
   },
   "HV-EH32490": {
@@ -455,8 +455,8 @@
    },
    "yahoo": {
     "price": 11368,
-    "url": "https://store.shopping.yahoo.co.jp/kucho100ka/099-bo32550-rd9570.html",
-    "shop": "武蔵野ユニフォーム 空調服・作業着取扱店",
+    "url": "https://store.shopping.yahoo.co.jp/uniform100ka/099-bo32550-rd9570.html",
+    "shop": "空調服・ファン付き作業着取扱店 ユニフォーム百科",
     "freeShipping": false,
     "name": "サンエス インナーベスト 発熱ユニットセット BO32550-RD9570 5層構造でしっかり防風 秋冬 ヒートアイテム 作業着 作業服 メンズ ユニセックス ※バッテリー別売"
    },
@@ -488,18 +488,9 @@
   },
   "HV-17019": {
    "amazon": null,
-   "rakuten": {
-    "price": 7900,
-    "url": "https://item.rakuten.co.jp/b-side/sw-8979-06/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "B-SIDE",
-    "freeShipping": false,
-    "name": "桑和【SOWA】 ヒートベスト 17019 電熱ヒートで暖かい！最大45度で真冬でも暖かい（バッテリーセット） 電熱ヒート系　 新品番17019"
-   },
+   "rakuten": null,
    "yahoo": null,
-   "lowest": {
-    "site": "rakuten",
-    "price": 7900
-   }
+   "lowest": null
   },
   "HV-AZ8313": {
    "amazon": null,
