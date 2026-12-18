@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-18T09:01:05+09:00",
+ "updated": "2026-12-18T18:00:22+09:00",
  "note": "Amazon（カート価格・取得時刻 amazon.at）・楽天市場・Yahoo!ショッピングの税込価格（楽天・Yahoo!は送料別の場合あり）。",
- "amazon": "error",
+ "amazon": "ok",
  "items": {
   "AC10": {
    "amazon": null,
    "rakuten": {
-    "price": 11400,
-    "url": "https://item.rakuten.co.jp/tomidenlabo/burtle77/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "TomiDenlaboWORKSHOP",
+    "price": 10700,
+    "url": "https://item.rakuten.co.jp/worclo/burtle_ac10/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ワークウェア通販 WORCLO",
     "freeShipping": false,
-    "name": "BURTLE バートル NEW ITEM AC10 リチウムイオンバッテリー PSE認証"
+    "name": "【期間限定！63％OFF】 BURTLE AC10 リチウムイオンバッテリー"
    },
    "yahoo": {
     "price": 11869,
@@ -21,7 +21,7 @@
    },
    "lowest": {
     "site": "rakuten",
-    "price": 11400
+    "price": 10700
    }
   },
   "AC09": {
@@ -34,15 +34,15 @@
     "name": "バートル リチウムイオンバッテリー AC09（2025年モデル） マットブラック エアークラフト専用 BURTLE 683942 空調作業服"
    },
    "yahoo": {
-    "price": 12800,
-    "url": "https://store.shopping.yahoo.co.jp/funnyface-store/b0dy4p264r-01.html",
-    "shop": "funny face",
+    "price": 11200,
+    "url": "https://store.shopping.yahoo.co.jp/homeshop/8013-fjs-3602.html",
+    "shop": "ホームショッピング",
     "freeShipping": true,
-    "name": "バートル BURTLE エアークラフト AC09 24V リチウムイオンバッテリー 京セラ製 2025年モデル マットブラック 空調服"
+    "name": "バートル リチウムイオンバッテリー AC09 マットブラック 2025年モデル（レビュー特典あり）"
    },
    "lowest": {
-    "site": "rakuten",
-    "price": 11600
+    "site": "yahoo",
+    "price": 11200
    }
   },
   "RD9690PJ": {
@@ -136,7 +136,7 @@
     "url": "https://item.rakuten.co.jp/ezaki-g/atbs-rd9590pj/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
     "shop": "EZAKI NET GOLF",
     "freeShipping": false,
-    "name": "【12/18 エントリー/抽選で最大100%ポイントバック】 アタックベース 正規品 空調風神服装着ファン対応 JAPAN LABEL 24V仕様 リチウムイオンバッテリーセットJL-1 「 2025モデル 日本製 RD9590PJ 」 【当店在庫品】"
+    "name": "【12/20限定!エントリーで当店全品ポイント10倍!】 アタックベース 正規品 空調風神服装着ファン対応 JAPAN LABEL 24V仕様 リチウムイオンバッテリーセットJL-1 「 2025モデル 日本製 RD9590PJ 」 【当店在庫品】"
    },
    "yahoo": {
     "price": 13200,
@@ -182,8 +182,8 @@
    },
    "yahoo": {
     "price": 11113,
-    "url": "https://store.shopping.yahoo.co.jp/2kanajin/bt25211.html",
-    "shop": "カナジン 2号店",
+    "url": "https://store.shopping.yahoo.co.jp/toolking/bt25211.html",
+    "shop": "ツールキング",
     "freeShipping": false,
     "name": "BT25211 バッテリー 25V 本体のみ バッテリー 8216025 空調服 小型便 在庫"
    },
@@ -371,8 +371,8 @@
    },
    "yahoo": {
     "price": 5250,
-    "url": "https://store.shopping.yahoo.co.jp/darumashouten/jichoudo-fga20010b.html",
-    "shop": "作業服の専門店だるま商店",
+    "url": "https://store.shopping.yahoo.co.jp/azumanet2014/jichoudo-fga20010b.html",
+    "shop": "アズマクロージング",
     "freeShipping": true,
     "name": "電熱インナーベスト EL バッテリー付き 防寒ベスト 電熱ベスト 自重堂 FGA20010 保温性 暖かい 防寒服 防寒着 アウトドア 秋冬 作業服 作業着"
    },
@@ -388,7 +388,7 @@
     "url": "https://item.rakuten.co.jp/lion-ya/btl-3274-set1/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
     "shop": "ライオン屋",
     "freeShipping": false,
-    "name": "【P5倍】 【一部即日出荷対応】 バートル 3274 サーモクラフトセット サーモベスト BURTLE 【軽防寒】 秋冬 3274＋TC501 ベスト＆電熱パッドセット THERMO CRAFT ヒーター ベスト ユニセックス 軽量 保温 お買い得セット 2026年製 ［バッテリー別売］"
+    "name": "【P5倍】 【ご購入特典あり】 【一部即日出荷対応】 バートル 3274 サーモクラフトセット サーモベスト BURTLE 【軽防寒】 秋冬 3274＋TC501 ベスト＆電熱パッドセット THERMO CRAFT ヒーター ベスト ユニセックス 軽量 保温 お買い得セット 2026年製 ［バッテリー別売］"
    },
    "yahoo": {
     "price": 9989,
@@ -455,8 +455,8 @@
    },
    "yahoo": {
     "price": 11368,
-    "url": "https://store.shopping.yahoo.co.jp/kucho100ka/099-bo32550-rd9570.html",
-    "shop": "武蔵野ユニフォーム 空調服・作業着取扱店",
+    "url": "https://store.shopping.yahoo.co.jp/uniform100ka/099-bo32550-rd9570.html",
+    "shop": "空調服・ファン付き作業着取扱店 ユニフォーム百科",
     "freeShipping": false,
     "name": "サンエス インナーベスト 発熱ユニットセット BO32550-RD9570 5層構造でしっかり防風 秋冬 ヒートアイテム 作業着 作業服 メンズ ユニセックス ※バッテリー別売"
    },
@@ -499,10 +499,10 @@
     "url": "https://item.rakuten.co.jp/himaraya/0000001216025/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
     "shop": "ヒマラヤ楽天市場店",
     "freeShipping": false,
-    "name": "タルテックス TULTEX 電熱ベスト 防寒 メンズ レディース Vネックヒーターベスト インナー型 アイトス AITOZ AZ-8313 ‥"
+    "name": "【12月18日(金)0:00〜12月25日(金)23:59指定商品5%OFFクーポン発行中】タルテックス TULTEX 電熱ベスト 防寒 メンズ レディース Vネックヒーターベスト インナー型 アイトス AITOZ AZ-8313 ‥"
    },
    "yahoo": {
-    "price": 4390,
+    "price": 4170,
     "url": "https://store.shopping.yahoo.co.jp/himaraya/0000001216025.html",
     "shop": "ヒマラヤ Yahoo!店",
     "freeShipping": false,
@@ -510,7 +510,7 @@
    },
    "lowest": {
     "site": "yahoo",
-    "price": 4390
+    "price": 4170
    }
   },
   "HV-AZ8312": {
@@ -587,8 +587,8 @@
    },
    "yahoo": {
     "price": 5870,
-    "url": "https://store.shopping.yahoo.co.jp/season-tk/xb-167.html",
-    "shop": "作業着 空調服&防寒着Season-TK",
+    "url": "https://store.shopping.yahoo.co.jp/worktk/xb-167.html",
+    "shop": "作業服・空調服・医療白衣のWorkTK",
     "freeShipping": true,
     "name": "ヒーター内蔵ベスト ヒートベスト 服単品 ジーベック ポリエステル 防風 保温 防寒 秋冬 XEBEC xb-167"
    },
