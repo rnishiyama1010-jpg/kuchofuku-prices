@@ -100,8 +100,8 @@ const D=[
 const yen=n=>"¥"+n.toLocaleString("ja-JP");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const amz=q=>"https://www.amazon.co.jp/s?k="+encodeURIComponent(q)+"&tag=stockmedia-22";
-const MSM_R="https://af.moshimo.com/af/c/click?a_id=5938912&p_id=54&pc_id=54&pl_id=616&url=";
-const msmR=u=>MSM_R+encodeURIComponent(u);
+const RK_A="https://hb.afl.rakuten.co.jp/hgc/1f275f02.4e7ba978.1f275f03.e4d24174/?pc=",RK_B="&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9";
+const msmR=u=>RK_A+encodeURIComponent(u)+RK_B;
 const rkt=q=>msmR("https://search.rakuten.co.jp/search/mall/"+encodeURIComponent(q)+"/");
 // Yahoo!ショッピングはバリューコマース（MyLink）経由
 const VC_Y="https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791011&pid=892765958&vc_url=";

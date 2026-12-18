@@ -169,9 +169,9 @@
 <script>
 (function(){
   var AMZ=function(q){return "https://www.amazon.co.jp/s?k="+encodeURIComponent(q)+"&tag=stockmedia-22"};
-  var MSM="https://af.moshimo.com/af/c/click?a_id=5938912&p_id=54&pc_id=54&pl_id=616&url=";
+  var RK_A="https://hb.afl.rakuten.co.jp/hgc/1f275f02.4e7ba978.1f275f03.e4d24174/?pc=",RK_B="&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9";
   var VC="https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791011&pid=892765958&vc_url=";
-  var rk=function(u){return MSM+encodeURIComponent(u)}, yh=function(u){return VC+encodeURIComponent(u)};
+  var rk=function(u){return RK_A+encodeURIComponent(u)+RK_B}, yh=function(u){return VC+encodeURIComponent(u)};
   var R='target="_blank" rel="nofollow sponsored noopener"';
   var NOTE="価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。";
   var yen=function(n){return "¥"+Number(n).toLocaleString("ja-JP")};
