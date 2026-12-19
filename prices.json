@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T03:59:45+09:00",
+ "updated": "2026-12-20T08:40:15+09:00",
  "note": "Amazon（カート価格・取得時刻 amazon.at）・楽天市場・Yahoo!ショッピングの税込価格（楽天・Yahoo!は送料別の場合あり）。",
  "amazon": "ok",
  "items": {
@@ -566,10 +566,10 @@
    },
    "yahoo": {
     "price": 15463,
-    "url": "https://store.shopping.yahoo.co.jp/kabutechno/cv202dzl.html",
+    "url": "https://store.shopping.yahoo.co.jp/kabutechno/cv202dzm.html",
     "shop": "kabutechno",
     "freeShipping": false,
-    "name": "マキタ CV202DZ(Lサイズ) (本体のみ) 10.8V/14.4V/18V充電式暖房ベスト バッテリ・ケーブルユニットB別売■安心の純正/新品■"
+    "name": "マキタ CV202DZ(Mサイズ) (本体のみ) 10.8V/14.4V/18V充電式暖房ベスト バッテリ・ケーブルユニットB別売■安心の純正/新品■"
    },
    "lowest": {
     "site": "yahoo",
