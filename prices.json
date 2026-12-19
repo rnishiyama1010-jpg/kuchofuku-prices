@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T17:48:19+09:00",
+ "updated": "2026-12-19T23:49:40+09:00",
  "note": "Amazon（カート価格・取得時刻 amazon.at）・楽天市場・Yahoo!ショッピングの税込価格（楽天・Yahoo!は送料別の場合あり）。",
  "amazon": "ok",
  "items": {
@@ -111,7 +111,7 @@
   "RD9293NJ": {
    "amazon": null,
    "rakuten": {
-    "price": 11980,
+    "price": 9800,
     "url": "https://item.rakuten.co.jp/a-price/4537065722357/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
     "shop": "XPRICE楽天市場店",
     "freeShipping": false,
@@ -125,8 +125,8 @@
     "name": "空調風神服 RD9293NJ 12V リチウムイオンバッテリーセットBN サイズ:F 雑貨 空調機器 バッテリー サンエス"
    },
    "lowest": {
-    "site": "yahoo",
-    "price": 11843
+    "site": "rakuten",
+    "price": 9800
    }
   },
   "RD9590PJ": {
@@ -182,8 +182,8 @@
    },
    "yahoo": {
     "price": 11113,
-    "url": "https://store.shopping.yahoo.co.jp/2kanajin/bt25211.html",
-    "shop": "カナジン 2号店",
+    "url": "https://store.shopping.yahoo.co.jp/toolking/bt25211.html",
+    "shop": "ツールキング",
     "freeShipping": false,
     "name": "BT25211 バッテリー 25V 本体のみ バッテリー 8216025 空調服 小型便 在庫"
    },
@@ -203,8 +203,8 @@
    },
    "yahoo": {
     "price": 9552,
-    "url": "https://store.shopping.yahoo.co.jp/toolking/bt23211-xebec.html",
-    "shop": "ツールキング",
+    "url": "https://store.shopping.yahoo.co.jp/2kanajin/bt23211-xebec.html",
+    "shop": "カナジン 2号店",
     "freeShipping": false,
     "name": "ジーベック BT23211 バッテリー 本体 18V 999-888 空調服 XEBEC 小型便 在庫"
    },
@@ -300,11 +300,11 @@
   "HV-FGA79000": {
    "amazon": null,
    "rakuten": {
-    "price": 5089,
-    "url": "https://item.rakuten.co.jp/wakuwaku-sunrise/k1-fga79000/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "安全靴作業用品わくわくサンライズ",
+    "price": 5050,
+    "url": "https://item.rakuten.co.jp/lion-ya/dsk-fga79000/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ライオン屋",
     "freeShipping": false,
-    "name": "【FEVER GEAR ADVANCE】電熱ベスト FGA79000 SS〜LL （発熱体内臓型・専用バッテリー付）｜ 発熱 / 防寒 / 寒さ対策 / 作業着 / 自重堂 / Z-DRAGON"
+    "name": "【P5倍】 Z-DRAGON FEVER GEAR 電熱ベスト FGA79000 自重堂 【秋冬】 ジィードラゴン ワークウエア アウター 作業服 作業着 防寒 モバイルバッテリーセット 襟付き 電熱ウェア ジレ チョッキ ヒートベスト USB バッテリー付き フィーバーギア"
    },
    "yahoo": {
     "price": 5140,
@@ -315,17 +315,17 @@
    },
    "lowest": {
     "site": "rakuten",
-    "price": 5089
+    "price": 5050
    }
   },
   "HV-FGA79010": {
    "amazon": null,
    "rakuten": {
-    "price": 5089,
-    "url": "https://item.rakuten.co.jp/wakuwaku-sunrise/k1-fga79010/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "安全靴作業用品わくわくサンライズ",
+    "price": 5050,
+    "url": "https://item.rakuten.co.jp/lion-ya/dsk-fga79010/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ライオン屋",
     "freeShipping": false,
-    "name": "【FEVER GEAR ADVANCE】電熱ベスト FGA79010 SS〜LL （発熱体内臓型・専用バッテリー付）｜ 発熱 / 防寒 / 寒さ対策 / 作業着 / 自重堂 / Z-DRAGON"
+    "name": "【P5倍】 Z-DRAGON FEVER GEAR 電熱ベスト FGA79010 自重堂 【秋冬】 ジィードラゴン ワークウエア アウター 作業服 防寒 モバイルバッテリーセット 襟付き 電熱ウェア ジレ チョッキ ヒートベスト ホットベスト USB バッテリー付き フィーバーギア"
    },
    "yahoo": {
     "price": 5140,
@@ -336,7 +336,7 @@
    },
    "lowest": {
     "site": "rakuten",
-    "price": 5089
+    "price": 5050
    }
   },
   "HV-FGA20000": {
@@ -363,28 +363,28 @@
   "HV-FGA20010": {
    "amazon": null,
    "rakuten": {
-    "price": 5248,
-    "url": "https://item.rakuten.co.jp/wakuwaku-sunrise/k1-fga20010-3l/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "安全靴作業用品わくわくサンライズ",
+    "price": 5180,
+    "url": "https://item.rakuten.co.jp/lion-ya/dsk-fga20010/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ライオン屋",
     "freeShipping": false,
-    "name": "【FEVER GEAR ADVANCE】電熱インナーベスト FGA20010 EL（3L）（発熱体内臓型・専用バッテリー付）｜ 発熱 / 防寒 / 寒さ対策 / 作業着 / 自重堂 /"
+    "name": "【P5倍】 FEVER GEAR 電熱インナーベスト FGA20010 自重堂 【秋冬】 Jichodo ワークウエア 作業服 作業着 防寒 モバイルバッテリーセット Vネック Uネック 電熱ウェア インナー ジレ チョッキ ヒートベスト ホットベスト USB バッテリー付き フィーバーギア"
    },
    "yahoo": {
     "price": 5250,
-    "url": "https://store.shopping.yahoo.co.jp/darumashouten/jichoudo-fga20010b.html",
-    "shop": "作業服の専門店だるま商店",
+    "url": "https://store.shopping.yahoo.co.jp/azumanet2014/jichoudo-fga20010b.html",
+    "shop": "アズマクロージング",
     "freeShipping": true,
     "name": "電熱インナーベスト EL バッテリー付き 防寒ベスト 電熱ベスト 自重堂 FGA20010 保温性 暖かい 防寒服 防寒着 アウトドア 秋冬 作業服 作業着"
    },
    "lowest": {
     "site": "rakuten",
-    "price": 5248
+    "price": 5180
    }
   },
   "HV-3274": {
    "amazon": null,
    "rakuten": {
-    "price": 9990,
+    "price": 9890,
     "url": "https://item.rakuten.co.jp/lion-ya/btl-3274-set1/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
     "shop": "ライオン屋",
     "freeShipping": false,
@@ -398,8 +398,8 @@
     "name": "＼超P祭／ バートル 新作 2026 2027 秋冬 防寒ベスト 3274 TC501 電熱パッド 2点セット ヒーター ベスト サーモクラフト 防寒 作業着 作業服"
    },
    "lowest": {
-    "site": "yahoo",
-    "price": 9989
+    "site": "rakuten",
+    "price": 9890
    }
   },
   "HV-3214": {
@@ -566,10 +566,10 @@
    },
    "yahoo": {
     "price": 15463,
-    "url": "https://store.shopping.yahoo.co.jp/kabutechno/cv202dzs.html",
+    "url": "https://store.shopping.yahoo.co.jp/kabutechno/cv202dzl.html",
     "shop": "kabutechno",
     "freeShipping": false,
-    "name": "マキタ CV202DZ(Sサイズ) (本体のみ) 10.8V/14.4V/18V充電式暖房ベスト バッテリ・ケーブルユニットB別売■安心の純正/新品■"
+    "name": "マキタ CV202DZ(Lサイズ) (本体のみ) 10.8V/14.4V/18V充電式暖房ベスト バッテリ・ケーブルユニットB別売■安心の純正/新品■"
    },
    "lowest": {
     "site": "yahoo",
@@ -587,8 +587,8 @@
    },
    "yahoo": {
     "price": 5870,
-    "url": "https://store.shopping.yahoo.co.jp/tk-netshop/xb-167.html",
-    "shop": "スポーツインナーSportsTK",
+    "url": "https://store.shopping.yahoo.co.jp/season-tk/xb-167.html",
+    "shop": "作業着 空調服&防寒着Season-TK",
     "freeShipping": true,
     "name": "ヒーター内蔵ベスト ヒートベスト 服単品 ジーベック ポリエステル 防風 保温 防寒 秋冬 XEBEC xb-167"
    },
