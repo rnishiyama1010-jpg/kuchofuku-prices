@@ -30,6 +30,8 @@ YAHOO_URL = "https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch"
 AMZ_API = "https://creatorsapi.amazon/catalog/v1/searchItems"
 AMZ_TAG = "stockmedia-22"
 AMZ_MARKET = "www.amazon.co.jp"
+# 在庫切れに加え、予約（PREORDER）・入荷日待ち（AVAILABLE_DATE）も「在庫あり」とみなさない
+AMZ_NOT_IN_STOCK = ("OUT_OF_STOCK", "UNAVAILABLE", "PREORDER", "AVAILABLE_DATE")
 # Creators API の認証サーバーは Version ごとに違う（日本は 3.3 = FE）
 AMZ_TOKEN_URLS = {"3.1": "https://api.amazon.com/auth/o2/token", "3.2": "https://api.amazon.co.uk/auth/o2/token", "3.3": "https://api.amazon.co.jp/auth/o2/token"}
 # 参考価格からこの範囲を外れる結果は、付属品やウェア込みセットとみなして除外する
@@ -113,18 +115,43 @@ def amazon_token():
     return AMZ_TOKEN["v"]
 
 
+# ファン込みのセットが正しい製品（比較表の kind が「ファン付きセット」）。電熱ベスト（HV-）はファンと無関係
+AMZ_FAN_SETS = ("SK25012K90", "16108", "SV900")
+
+
+def amz_fan_set(title, p):
+    """バッテリー単体の製品に、ファンとのセット品が紛れているか。
+    「ファン付き作業服用」「ファン取付可能な」などの用途の説明は除いてから、ファンの語が残るかで見る。"""
+    if p["id"] in AMZ_FAN_SETS or p["id"].startswith("HV-"):
+        return False
+    t = re.sub(r"ファン(付|取付|取り付|対応)", "", unicodedata.normalize("NFKC", title or ""))
+    return "ファン" in t
+
+
 def amazon(p):
     """Creators API の SearchItems で型番を検索し、新品・在庫ありのカート価格の最安を返す。
     Creators API が返すのはカート（おすすめ出品）の価格だけで、全出品者の最安値ではない。"""
+    found = [b for b in (amazon_page(p, 1), amazon_page(p, 2)) if b]
+    return min(found, key=lambda b: b["price"]) if found else None
+
+
+def amazon_page(p, page):
+    """検索結果の1ページ（10件）分。安い出品が2ページ目に出ることがあるので2ページ見る。"""
+    if page > 1:
+        if len(RAW.get((p["id"], "amazon"), [])) < 10 * (page - 1):
+            return None  # 前のページが10件に満たなければ続きはない
+        time.sleep(1.1)
     body = {
         "keywords": p.get("amz_keyword") or p["keyword"],
         "searchIndex": "All",
         "itemCount": 10,
+        "itemPage": page,
         "partnerTag": AMZ_TAG,
         "marketplace": AMZ_MARKET,
         "condition": "New",
-        "minPrice": int(p["ref"] * FLOOR),
-        "maxPrice": int(p["ref"] * CEIL),
+        # 日本でも円の100分の1の単位で渡す（円のまま渡すと範囲が1/100になり0件になる。2026-12-22 実測）
+        "minPrice": int(p["ref"] * FLOOR) * 100,
+        "maxPrice": int(p["ref"] * CEIL) * 100,
         "resources": [
             "itemInfo.title",
             "offersV2.listings.price",
@@ -135,22 +162,25 @@ def amazon(p):
         ],
     }
     data = post_json(AMZ_API, body, {"Authorization": "Bearer " + amazon_token(), "x-marketplace": AMZ_MARKET})
+    # 0件などの理由は HTTP 200 の本文に入ってくるので、ログに残す
+    for e in data.get("errors") or []:
+        print(f"amazon {p['id']}: {e.get('code')} {str(e.get('message'))[:120]}", file=sys.stderr)
     res = data.get("searchResult") or data.get("itemsResult") or data.get("itemResults") or {}
     items = res.get("items") or []
-    RAW[(p["id"], "amazon")] = [(((i.get("itemInfo") or {}).get("title") or {}).get("displayValue", "")[:80],
+    RAW[(p["id"], "amazon")] = RAW.get((p["id"], "amazon"), []) + [(((i.get("itemInfo") or {}).get("title") or {}).get("displayValue", "")[:80],
                                  [((l.get("price") or {}).get("money") or {}).get("amount") for l in ((i.get("offersV2") or {}).get("listings") or [])])
                                 for i in items]
     best = None
     for it in items:
         title = ((it.get("itemInfo") or {}).get("title") or {}).get("displayValue", "")
-        if not matches(title, p):
+        if not matches(title, p) or amz_fan_set(title, p):
             continue
         for l in ((it.get("offersV2") or {}).get("listings") or []):
             money = (l.get("price") or {}).get("money") or {}
             price = int(round(float(money.get("amount") or 0)))
             cond = (l.get("condition") or {}).get("value", "New")
             avail = (l.get("availability") or {}).get("type", "IN_STOCK")
-            if not price or cond != "New" or avail in ("OUT_OF_STOCK", "UNAVAILABLE"):
+            if not price or cond != "New" or avail in AMZ_NOT_IN_STOCK:
                 continue
             if not (p["ref"] * FLOOR <= price <= p["ref"] * CEIL):
                 continue
