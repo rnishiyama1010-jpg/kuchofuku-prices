@@ -1,10 +1,18 @@
 {
- "updated": "2026-12-22T07:19:55+09:00",
+ "updated": "2026-12-22T08:36:47+09:00",
  "note": "Amazon（カート価格・取得時刻 amazon.at）・楽天市場・Yahoo!ショッピングの税込価格（楽天・Yahoo!は送料別の場合あり）。",
  "amazon": "ok",
  "items": {
   "AC10": {
-   "amazon": null,
+   "amazon": {
+    "price": 11360,
+    "url": "https://www.amazon.co.jp/dp/B0G62H2ZBG?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "DDTWORKS",
+    "freeShipping": true,
+    "name": "BURTLE バートル エアークラフト2026年モデル 30Vリチウムイオンバッテリー メタリックレッド AC10 96 F",
+    "asin": "B0G62H2ZBG",
+    "at": "2026-12-22T08:33:56+09:00"
+   },
    "rakuten": {
     "price": 10700,
     "url": "https://item.rakuten.co.jp/worclo/burtle_ac10/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -25,7 +33,15 @@
    }
   },
   "AC09": {
-   "amazon": null,
+   "amazon": {
+    "price": 10450,
+    "url": "https://www.amazon.co.jp/dp/B0DY4P264R?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "N.G.R  アマゾン店(詐欺すり替え対策店)",
+    "freeShipping": true,
+    "name": "[バートル] 24Vリチウムイオンバッテリー AC09 エアークラフト AIRCRAFT 京セラ製 2025年モデル 78マットブラック",
+    "asin": "B0DY4P264R",
+    "at": "2026-12-22T08:34:02+09:00"
+   },
    "rakuten": {
     "price": 11600,
     "url": "https://item.rakuten.co.jp/kadenshop/8013-fjs-3602/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -41,12 +57,20 @@
     "name": "バートル リチウムイオンバッテリー AC09 マットブラック 2025年モデル（レビュー特典あり）"
    },
    "lowest": {
-    "site": "yahoo",
-    "price": 11200
+    "site": "amazon",
+    "price": 10450
    }
   },
   "RD9690PJ": {
-   "amazon": null,
+   "amazon": {
+    "price": 19500,
+    "url": "https://www.amazon.co.jp/dp/B0H4TT2ZNF?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "WORK SUPPLY",
+    "freeShipping": true,
+    "name": "【24Vバッテリー・充電器】 サンエス24Vバッテリーリチウムイオン 空調風神服 RD9690PJ 日本製 USBポート搭載 Bluetooth対応 難燃 PSE取得済",
+    "asin": "B0H4TT2ZNF",
+    "at": "2026-12-22T08:34:10+09:00"
+   },
    "rakuten": {
     "price": 13580,
     "url": "https://item.rakuten.co.jp/teradaya2nd/kjm-4g-204-6/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -67,7 +91,15 @@
    }
   },
   "RD9691NJ": {
-   "amazon": null,
+   "amazon": {
+    "price": 14000,
+    "url": "https://www.amazon.co.jp/dp/B0GV97X9HK?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "ユニフォームショップにしみ",
+    "freeShipping": true,
+    "name": "[サンエス] 空調風神服 24V バッテリーセット RD9691NJ JL-2BN 日本製 Japan Label",
+    "asin": "B0GV97X9HK",
+    "at": "2026-12-22T08:34:15+09:00"
+   },
    "rakuten": {
     "price": 12800,
     "url": "https://item.rakuten.co.jp/telaffy/rd9691nj/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -88,7 +120,15 @@
    }
   },
   "RD9680G": {
-   "amazon": null,
+   "amazon": {
+    "price": 12000,
+    "url": "https://www.amazon.co.jp/dp/B0GV8FYF9H?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "ユニフォームショップにしみ",
+    "freeShipping": true,
+    "name": "[サンエス] 空調風神服 30V バッテリーセット RD9680G グローバルレーベル",
+    "asin": "B0GV8FYF9H",
+    "at": "2026-12-22T08:34:22+09:00"
+   },
    "rakuten": {
     "price": 9900,
     "url": "https://item.rakuten.co.jp/kaitekimizu/rd9680g/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -109,7 +149,15 @@
    }
   },
   "RD9293NJ": {
-   "amazon": null,
+   "amazon": {
+    "price": 13900,
+    "url": "https://www.amazon.co.jp/dp/B0GYDY1CRM?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "ユニフォームさかした",
+    "freeShipping": true,
+    "name": "【RD9293NJ】 サンエス 空調風神服 12Vリチウムイオンバッテリーセット／Bluetooth 非対応モデル／日本製／オリジナルステッカー付",
+    "asin": "B0GYDY1CRM",
+    "at": "2026-12-22T08:34:29+09:00"
+   },
    "rakuten": {
     "price": 9800,
     "url": "https://item.rakuten.co.jp/a-price/4537065722357/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -130,7 +178,15 @@
    }
   },
   "RD9590PJ": {
-   "amazon": null,
+   "amazon": {
+    "price": 14942,
+    "url": "https://www.amazon.co.jp/dp/B0DW2TJ179?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "YSJAPAN",
+    "freeShipping": true,
+    "name": "SUN-S(サンエス) 24V仕様リチウムイオンバッテリーセットJL-1 RD9590PJ",
+    "asin": "B0DW2TJ179",
+    "at": "2026-12-22T08:34:38+09:00"
+   },
    "rakuten": {
     "price": 13200,
     "url": "https://item.rakuten.co.jp/ezaki-g/atbs-rd9590pj/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -172,7 +228,15 @@
    }
   },
   "BT25211": {
-   "amazon": null,
+   "amazon": {
+    "price": 12580,
+    "url": "https://www.amazon.co.jp/dp/B0DZFTT9YN?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "スターク",
+    "freeShipping": true,
+    "name": "[株式会社空調服] 空調服 バッテリー 25V (本体のみ) BT25211 小物",
+    "asin": "B0DZFTT9YN",
+    "at": "2026-12-22T08:34:48+09:00"
+   },
    "rakuten": {
     "price": 11223,
     "url": "https://item.rakuten.co.jp/kanajin/bt25211/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -182,8 +246,8 @@
    },
    "yahoo": {
     "price": 11113,
-    "url": "https://store.shopping.yahoo.co.jp/2kanajin/bt25211.html",
-    "shop": "カナジン 2号店",
+    "url": "https://store.shopping.yahoo.co.jp/toolking/bt25211.html",
+    "shop": "ツールキング",
     "freeShipping": false,
     "name": "BT25211 バッテリー 25V 本体のみ バッテリー 8216025 空調服 小型便 在庫"
    },
@@ -193,7 +257,15 @@
    }
   },
   "BT23211": {
-   "amazon": null,
+   "amazon": {
+    "price": 9458,
+    "url": "https://www.amazon.co.jp/dp/B0CS3M9MGB?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "Amazon.co.jp",
+    "freeShipping": true,
+    "name": "ジーベック 空調服１８Ｖバッテリー単品ＢＴ２３２１１－９９９－８８８ BT23211-999-888",
+    "asin": "B0CS3M9MGB",
+    "at": "2026-12-22T08:34:55+09:00"
+   },
    "rakuten": {
     "price": 9647,
     "url": "https://item.rakuten.co.jp/kanajin/bt23211-xebec/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -209,8 +281,8 @@
     "name": "ジーベック BT23211 バッテリー 本体 18V 999-888 空調服 XEBEC 小型便 在庫"
    },
    "lowest": {
-    "site": "yahoo",
-    "price": 9552
+    "site": "amazon",
+    "price": 9458
    }
   },
   "18302": {
@@ -235,7 +307,15 @@
    }
   },
   "16108": {
-   "amazon": null,
+   "amazon": {
+    "price": 12937,
+    "url": "https://www.amazon.co.jp/dp/B0F1JLTF34?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "コロマルショウテン",
+    "freeShipping": true,
+    "name": "[ソーワ] [桑和] ファン+15V バッテリーセット 16108 G.GROUND",
+    "asin": "B0F1JLTF34",
+    "at": "2026-12-22T08:35:05+09:00"
+   },
    "rakuten": {
     "price": 11429,
     "url": "https://item.rakuten.co.jp/jyusetsupro/1777002467/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -298,7 +378,15 @@
    }
   },
   "HV-FGA79000": {
-   "amazon": null,
+   "amazon": {
+    "price": 6156,
+    "url": "https://www.amazon.co.jp/dp/B0B7WPBPVC?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "住設プロ",
+    "freeShipping": true,
+    "name": "FGA79000 電熱ベスト ブラックカモフラ L",
+    "asin": "B0B7WPBPVC",
+    "at": "2026-12-22T08:35:20+09:00"
+   },
    "rakuten": {
     "price": 5050,
     "url": "https://item.rakuten.co.jp/lion-ya/dsk-fga79000/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -319,7 +407,15 @@
    }
   },
   "HV-FGA79010": {
-   "amazon": null,
+   "amazon": {
+    "price": 6180,
+    "url": "https://www.amazon.co.jp/dp/B0HJWBZYWR?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "Stock 合同会社",
+    "freeShipping": true,
+    "name": "[自重堂] Z-DRAGON 防寒着 FEVER GEAR FGA79010 ヒーター内蔵電熱ベスト EL 40アーミーグリーン",
+    "asin": "B0HJWBZYWR",
+    "at": "2026-12-22T08:35:25+09:00"
+   },
    "rakuten": {
     "price": 5050,
     "url": "https://item.rakuten.co.jp/lion-ya/dsk-fga79010/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -340,7 +436,15 @@
    }
   },
   "HV-FGA20000": {
-   "amazon": null,
+   "amazon": {
+    "price": 5423,
+    "url": "https://www.amazon.co.jp/dp/B0B7WRFNVD?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "WORK SUPPLY",
+    "freeShipping": true,
+    "name": "自重堂 FGA20000 電熱ベスト ブラックカモフラ M",
+    "asin": "B0B7WRFNVD",
+    "at": "2026-12-22T08:35:31+09:00"
+   },
    "rakuten": {
     "price": 4950,
     "url": "https://item.rakuten.co.jp/crospo/001-fga20000/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -361,7 +465,15 @@
    }
   },
   "HV-FGA20010": {
-   "amazon": null,
+   "amazon": {
+    "price": 5570,
+    "url": "https://www.amazon.co.jp/dp/B0B7WPW7RT?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "作業服のだるま商店",
+    "freeShipping": true,
+    "name": "ＦＥＶＥＲＧＥＡＲ 電熱インナーベスト ネ－ビ－ Ｍ FGA20010-011-M",
+    "asin": "B0B7WPW7RT",
+    "at": "2026-12-22T08:35:38+09:00"
+   },
    "rakuten": {
     "price": 5180,
     "url": "https://item.rakuten.co.jp/lion-ya/dsk-fga20010/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -371,8 +483,8 @@
    },
    "yahoo": {
     "price": 5250,
-    "url": "https://store.shopping.yahoo.co.jp/azumanet2014/jichoudo-fga20010b.html",
-    "shop": "アズマクロージング",
+    "url": "https://store.shopping.yahoo.co.jp/darumashouten/jichoudo-fga20010b.html",
+    "shop": "作業服の専門店だるま商店",
     "freeShipping": true,
     "name": "電熱インナーベスト EL バッテリー付き 防寒ベスト 電熱ベスト 自重堂 FGA20010 保温性 暖かい 防寒服 防寒着 アウトドア 秋冬 作業服 作業着"
    },
@@ -382,7 +494,15 @@
    }
   },
   "HV-3274": {
-   "amazon": null,
+   "amazon": {
+    "price": 9980,
+    "url": "https://www.amazon.co.jp/dp/B0HJ4PB8JX?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "ワークル",
+    "freeShipping": true,
+    "name": "[ワークル] BURTLE バートル 2026年 秋冬 サーモクラフト電熱パッド ＆ サーモベスト セット 防水 防風 撥水 防寒 ヒーター 発熱 暖かい 作業着 作業服 3274 TC501 (75.レスキューオレンジ, XL)",
+    "asin": "B0HJ4PB8JX",
+    "at": "2026-12-22T08:35:44+09:00"
+   },
    "rakuten": {
     "price": 9890,
     "url": "https://item.rakuten.co.jp/lion-ya/btl-3274-set1/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -403,7 +523,15 @@
    }
   },
   "HV-3214": {
-   "amazon": null,
+   "amazon": {
+    "price": 2481,
+    "url": "https://www.amazon.co.jp/dp/B0CDPSCM3M?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "ユニフォームタウン公式",
+    "freeShipping": true,
+    "name": "BURTLE バートル ヒーターベスト(ユニセックス) 秋冬用 グレイカモ 3214 77 L",
+    "asin": "B0CDPSCM3M",
+    "at": "2026-12-22T08:35:50+09:00"
+   },
    "rakuten": {
     "price": 1999,
     "url": "https://item.rakuten.co.jp/w-shokai/burtle-3214vest/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -424,7 +552,15 @@
    }
   },
   "HV-EH32490": {
-   "amazon": null,
+   "amazon": {
+    "price": 10726,
+    "url": "https://www.amazon.co.jp/dp/B0DJQHH9YC?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "ワークフィット",
+    "freeShipping": true,
+    "name": "サンエス SUN-S 防寒 EH32490 EXHEAT エクスヒート カーボンヒート ベスト 3：ネイビー M",
+    "asin": "B0DJQHH9YC",
+    "at": "2026-12-22T08:35:57+09:00"
+   },
    "rakuten": {
     "price": 9900,
     "url": "https://item.rakuten.co.jp/work-fujin-suns/8838036324608/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -455,8 +591,8 @@
    },
    "yahoo": {
     "price": 11368,
-    "url": "https://store.shopping.yahoo.co.jp/uniform100ka/099-bo32550-rd9570.html",
-    "shop": "空調服・ファン付き作業着取扱店 ユニフォーム百科",
+    "url": "https://store.shopping.yahoo.co.jp/kucho100ka/099-bo32550-rd9570.html",
+    "shop": "武蔵野ユニフォーム 空調服・作業着取扱店",
     "freeShipping": false,
     "name": "サンエス インナーベスト 発熱ユニットセット BO32550-RD9570 5層構造でしっかり防風 秋冬 ヒートアイテム 作業着 作業服 メンズ ユニセックス ※バッテリー別売"
    },
@@ -535,7 +671,15 @@
    }
   },
   "HV-1077": {
-   "amazon": null,
+   "amazon": {
+    "price": 3386,
+    "url": "https://www.amazon.co.jp/dp/B09LXJVVM9?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "武蔵野ユニフォーム",
+    "freeShipping": true,
+    "name": "[武蔵野ユニフォーム] 村上被服 インナーヒートベスト 単品 作業服 作業着 秋冬 軽量 防風 電熱 保温 防寒 メンズ 鳳皇 HOOH エコバッグ付〈025-1077-エコ〉(20-ブラック, LL)",
+    "asin": "B09LXJVVM9",
+    "at": "2026-12-22T08:36:28+09:00"
+   },
    "rakuten": {
     "price": 2475,
     "url": "https://item.rakuten.co.jp/uniform100ka2/025-1077/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -556,7 +700,15 @@
    }
   },
   "HV-CV202D": {
-   "amazon": null,
+   "amazon": {
+    "price": 17455,
+    "url": "https://www.amazon.co.jp/dp/B0814VRBG3?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "Amazon.co.jp",
+    "freeShipping": true,
+    "name": "マキタ 暖房ベスト2019-2020モデル サイズM バッテリ・充電器別売 CV202DZ",
+    "asin": "B0814VRBG3",
+    "at": "2026-12-22T08:36:34+09:00"
+   },
    "rakuten": {
     "price": 15730,
     "url": "https://item.rakuten.co.jp/daikichi-ya/mk_cv202dzl/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -566,10 +718,10 @@
    },
    "yahoo": {
     "price": 15463,
-    "url": "https://store.shopping.yahoo.co.jp/kabutechno/cv202dzm.html",
+    "url": "https://store.shopping.yahoo.co.jp/kabutechno/cv202dzll.html",
     "shop": "kabutechno",
     "freeShipping": false,
-    "name": "マキタ CV202DZ(Mサイズ) (本体のみ) 10.8V/14.4V/18V充電式暖房ベスト バッテリ・ケーブルユニットB別売■安心の純正/新品■"
+    "name": "マキタ CV202DZ(LLサイズ) (本体のみ) 10.8V/14.4V/18V充電式暖房ベスト バッテリ・ケーブルユニットB別売■安心の純正/新品■"
    },
    "lowest": {
     "site": "yahoo",
@@ -577,7 +729,15 @@
    }
   },
   "HV-XE167": {
-   "amazon": null,
+   "amazon": {
+    "price": 5366,
+    "url": "https://www.amazon.co.jp/dp/B09HMCYHFW?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "コロマルショウテン",
+    "freeShipping": true,
+    "name": "[ジーベック] 防寒服 ヒーター内蔵ベスト(単品) 167 電熱 作業服 M 90クロ",
+    "asin": "B09HMCYHFW",
+    "at": "2026-12-22T08:36:41+09:00"
+   },
    "rakuten": {
     "price": 5406,
     "url": "https://item.rakuten.co.jp/dairyu21/167xe/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -587,14 +747,14 @@
    },
    "yahoo": {
     "price": 5870,
-    "url": "https://store.shopping.yahoo.co.jp/tk-netshop/xb-167.html",
-    "shop": "スポーツインナーSportsTK",
+    "url": "https://store.shopping.yahoo.co.jp/worktk/xb-167.html",
+    "shop": "作業服・空調服・医療白衣のWorkTK",
     "freeShipping": true,
     "name": "ヒーター内蔵ベスト ヒートベスト 服単品 ジーベック ポリエステル 防風 保温 防寒 秋冬 XEBEC xb-167"
    },
    "lowest": {
-    "site": "rakuten",
-    "price": 5406
+    "site": "amazon",
+    "price": 5366
    }
   }
  }
