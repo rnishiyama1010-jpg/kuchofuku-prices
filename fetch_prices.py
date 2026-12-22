@@ -30,8 +30,8 @@ YAHOO_URL = "https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch"
 AMZ_API = "https://creatorsapi.amazon/catalog/v1/searchItems"
 AMZ_TAG = "stockmedia-22"
 AMZ_MARKET = "www.amazon.co.jp"
-# 在庫切れに加え、予約（PREORDER）・入荷日待ち（AVAILABLE_DATE）も「在庫あり」とみなさない
-AMZ_NOT_IN_STOCK = ("OUT_OF_STOCK", "UNAVAILABLE", "PREORDER", "AVAILABLE_DATE")
+# 在庫切れと予約（PREORDER）は対象外。AVAILABLE_DATE は注文できるカート価格にも付くので対象に含める（2026-12-22 AC10黒で確認）
+AMZ_NOT_IN_STOCK = ("OUT_OF_STOCK", "UNAVAILABLE", "PREORDER")
 # Creators API の認証サーバーは Version ごとに違う（日本は 3.3 = FE）
 AMZ_TOKEN_URLS = {"3.1": "https://api.amazon.com/auth/o2/token", "3.2": "https://api.amazon.co.uk/auth/o2/token", "3.3": "https://api.amazon.co.jp/auth/o2/token"}
 # 参考価格からこの範囲を外れる結果は、付属品やウェア込みセットとみなして除外する
