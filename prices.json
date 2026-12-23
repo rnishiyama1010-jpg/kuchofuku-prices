@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:24:33+09:00",
+ "updated": "2026-12-23T16:32:01+09:00",
  "note": "Amazon（カート価格・取得時刻 amazon.at）・楽天市場・Yahoo!ショッピングの税込価格（楽天・Yahoo!は送料別の場合あり）。",
  "amazon": "ok",
  "items": {
@@ -11,7 +11,7 @@
     "freeShipping": true,
     "name": "BURTLE バートル エアークラフト2026年モデル 30Vリチウムイオンバッテリー マットブラック AC10 78 F | 現場で使いやすい実用的な着用感",
     "asin": "B0G62WHKDF",
-    "at": "2026-12-23T16:18:25+09:00"
+    "at": "2026-12-23T16:25:57+09:00"
    },
    "rakuten": {
     "price": 10700,
@@ -40,7 +40,7 @@
     "freeShipping": true,
     "name": "[バートル] 24Vリチウムイオンバッテリー AC09 エアークラフト AIRCRAFT 京セラ製 2025年モデル 78マットブラック",
     "asin": "B0DY4P264R",
-    "at": "2026-12-23T16:18:32+09:00"
+    "at": "2026-12-23T16:26:05+09:00"
    },
    "rakuten": {
     "price": 11600,
@@ -69,7 +69,7 @@
     "freeShipping": true,
     "name": "【24Vバッテリー・充電器】 サンエス24Vバッテリーリチウムイオン 空調風神服 RD9690PJ 日本製 USBポート搭載 Bluetooth対応 難燃 PSE取得済",
     "asin": "B0H4TT2ZNF",
-    "at": "2026-12-23T16:18:40+09:00"
+    "at": "2026-12-23T16:26:13+09:00"
    },
    "rakuten": {
     "price": 13580,
@@ -98,7 +98,7 @@
     "freeShipping": true,
     "name": "[サンエス] 空調風神服 24V バッテリーセット RD9691NJ JL-2BN 日本製 Japan Label",
     "asin": "B0GV97X9HK",
-    "at": "2026-12-23T16:18:45+09:00"
+    "at": "2026-12-23T16:26:18+09:00"
    },
    "rakuten": {
     "price": 12800,
@@ -127,7 +127,7 @@
     "freeShipping": true,
     "name": "[サンエス] 空調風神服 30V バッテリーセット RD9680G グローバルレーベル",
     "asin": "B0GV8FYF9H",
-    "at": "2026-12-23T16:18:51+09:00"
+    "at": "2026-12-23T16:26:25+09:00"
    },
    "rakuten": {
     "price": 9900,
@@ -156,7 +156,7 @@
     "freeShipping": true,
     "name": "【RD9293NJ】 サンエス 空調風神服 12Vリチウムイオンバッテリーセット／Bluetooth 非対応モデル／日本製／オリジナルステッカー付",
     "asin": "B0GYDY1CRM",
-    "at": "2026-12-23T16:18:58+09:00"
+    "at": "2026-12-23T16:26:32+09:00"
    },
    "rakuten": {
     "price": 9800,
@@ -185,7 +185,7 @@
     "freeShipping": true,
     "name": "SUN-S(サンエス) 24V仕様リチウムイオンバッテリーセットJL-1 RD9590PJ",
     "asin": "B0DW2TJ179",
-    "at": "2026-12-23T16:19:06+09:00"
+    "at": "2026-12-23T16:26:40+09:00"
    },
    "rakuten": {
     "price": 13200,
@@ -235,7 +235,7 @@
     "freeShipping": true,
     "name": "[株式会社空調服] 空調服 バッテリー 25V (本体のみ) BT25211 小物",
     "asin": "B0DZFTT9YN",
-    "at": "2026-12-23T16:19:16+09:00"
+    "at": "2026-12-23T16:26:50+09:00"
    },
    "rakuten": {
     "price": 11223,
@@ -264,7 +264,7 @@
     "freeShipping": true,
     "name": "ジーベック 空調服１８Ｖバッテリー単品ＢＴ２３２１１－９９９－８８８ BT23211-999-888",
     "asin": "B0CS3M9MGB",
-    "at": "2026-12-23T16:19:24+09:00"
+    "at": "2026-12-23T16:26:56+09:00"
    },
    "rakuten": {
     "price": 9647,
@@ -314,7 +314,7 @@
     "freeShipping": true,
     "name": "[ソーワ] [桑和] ファン+15V バッテリーセット 16108 G.GROUND",
     "asin": "B0F1JLTF34",
-    "at": "2026-12-23T16:19:34+09:00"
+    "at": "2026-12-23T16:27:07+09:00"
    },
    "rakuten": {
     "price": 11429,
@@ -343,7 +343,7 @@
     "freeShipping": true,
     "name": "[村上被服] HOOH 快適ウェア 新型30Vバッテリーセット V3001 V30シリーズ 2026年型",
     "asin": "B0GRVB1RB7",
-    "at": "2026-12-23T16:19:39+09:00"
+    "at": "2026-12-23T16:27:12+09:00"
    },
    "rakuten": {
     "price": 12448,
@@ -372,7 +372,7 @@
     "freeShipping": true,
     "name": "[村上被服] HOOH 快適ウェア ファン+19Vバッテリーセット SV900 コンプリートセット 2026年型 21メタリックネイビー",
     "asin": "B0GRVLCDWB",
-    "at": "2026-12-23T16:19:45+09:00"
+    "at": "2026-12-23T16:27:18+09:00"
    },
    "rakuten": {
     "price": 9999,
@@ -401,7 +401,7 @@
     "freeShipping": true,
     "name": "FGA79000 電熱ベスト ブラックカモフラ L",
     "asin": "B0B7WPBPVC",
-    "at": "2026-12-23T16:19:51+09:00"
+    "at": "2026-12-23T16:27:25+09:00"
    },
    "rakuten": {
     "price": 5050,
@@ -430,7 +430,7 @@
     "freeShipping": true,
     "name": "[自重堂] Z-DRAGON 防寒着 FEVER GEAR FGA79010 ヒーター内蔵電熱ベスト EL 43レッド",
     "asin": "B0HKCZXB3Z",
-    "at": "2026-12-23T16:19:56+09:00"
+    "at": "2026-12-23T16:27:30+09:00"
    },
    "rakuten": {
     "price": 5050,
@@ -459,7 +459,7 @@
     "freeShipping": true,
     "name": "自重堂 FGA20000 電熱ベスト ブラックカモフラ M",
     "asin": "B0B7WRFNVD",
-    "at": "2026-12-23T16:20:03+09:00"
+    "at": "2026-12-23T16:27:36+09:00"
    },
    "rakuten": {
     "price": 4950,
@@ -488,7 +488,7 @@
     "freeShipping": true,
     "name": "ＦＥＶＥＲＧＥＡＲ 電熱インナーベスト ネ－ビ－ Ｍ FGA20010-011-M",
     "asin": "B0B7WPW7RT",
-    "at": "2026-12-23T16:20:09+09:00"
+    "at": "2026-12-23T16:27:43+09:00"
    },
    "rakuten": {
     "price": 5180,
@@ -517,7 +517,7 @@
     "freeShipping": true,
     "name": "[ワークル] BURTLE バートル 2026年 秋冬 サーモクラフト電熱パッド ＆ サーモベスト セット 防水 防風 撥水 防寒 ヒーター 発熱 暖かい 作業着 作業服 3274 TC501 (75.レスキューオレンジ, XL)",
     "asin": "B0HJ4PB8JX",
-    "at": "2026-12-23T16:20:15+09:00"
+    "at": "2026-12-23T16:27:49+09:00"
    },
    "rakuten": {
     "price": 9890,
@@ -546,7 +546,7 @@
     "freeShipping": true,
     "name": "BURTLE バートル ヒーターベスト(ユニセックス) 秋冬用 グレイカモ 3214 77 L",
     "asin": "B0CDPSCM3M",
-    "at": "2026-12-23T16:20:21+09:00"
+    "at": "2026-12-23T16:27:55+09:00"
    },
    "rakuten": {
     "price": 1999,
@@ -575,7 +575,7 @@
     "freeShipping": true,
     "name": "サンエス SUN-S 防寒 EH32490 EXHEAT エクスヒート カーボンヒート ベスト 3：ネイビー M",
     "asin": "B0DJQHH9YC",
-    "at": "2026-12-23T16:20:28+09:00"
+    "at": "2026-12-23T16:28:02+09:00"
    },
    "rakuten": {
     "price": 9900,
@@ -694,7 +694,7 @@
     "freeShipping": true,
     "name": "[武蔵野ユニフォーム] 村上被服 インナーヒートベスト 単品 作業服 作業着 秋冬 軽量 防風 電熱 保温 防寒 メンズ 鳳皇 HOOH エコバッグ付〈025-1077-エコ〉(20-ブラック, LL)",
     "asin": "B09LXJVVM9",
-    "at": "2026-12-23T16:20:57+09:00"
+    "at": "2026-12-23T16:28:31+09:00"
    },
    "rakuten": {
     "price": 2475,
@@ -723,7 +723,7 @@
     "freeShipping": true,
     "name": "マキタ 暖房ベスト2019-2020モデル サイズM バッテリ・充電器別売 CV202DZ",
     "asin": "B0814VRBG3",
-    "at": "2026-12-23T16:21:04+09:00"
+    "at": "2026-12-23T16:28:38+09:00"
    },
    "rakuten": {
     "price": 15730,
@@ -752,7 +752,7 @@
     "freeShipping": true,
     "name": "[ジーベック] 防寒服 ヒーター内蔵ベスト(単品) 167 電熱 作業服 M 90クロ",
     "asin": "B09HMCYHFW",
-    "at": "2026-12-23T16:21:10+09:00"
+    "at": "2026-12-23T16:28:44+09:00"
    },
    "rakuten": {
     "price": 5406,
@@ -775,24 +775,24 @@
   },
   "F-AC11-1": {
    "amazon": null,
-   "rakuten": {
-    "price": 9880,
-    "url": "https://item.rakuten.co.jp/workle/workle-b-ac10-1-2/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "ワークル",
-    "freeShipping": true,
-    "name": "＼大感謝祭中はP2倍／★最新作予約★【バートル 2027 春夏 最新 ワークルオリジナル デバイス 独自カスタム ファン単品 AC11-1 】BURTLE エアークラフト ファン 個性 オリジナルカラー 空調ウェア 京セラ製 作業着 作業服 ワーク 熱中症対策 数量限定【キャンセル不可】"
-   },
+   "rakuten": null,
    "yahoo": null,
-   "lowest": {
-    "site": "rakuten",
-    "price": 9880
-   }
+   "lowest": null
   },
   "F-AC11-2": {
    "amazon": null,
    "rakuten": null,
-   "yahoo": null,
-   "lowest": null
+   "yahoo": {
+    "price": 7083,
+    "url": "https://store.shopping.yahoo.co.jp/uuhu/bt-fan-unit.html",
+    "shop": "UUHU Yahoo!店",
+    "freeShipping": true,
+    "name": "BURTLE 2027 ファンユニット AC11-2 バートル エアークラフト AIRCRAFT"
+   },
+   "lowest": {
+    "site": "yahoo",
+    "price": 7083
+   }
   },
   "F-AC10-1": {
    "amazon": {
@@ -802,7 +802,7 @@
     "freeShipping": true,
     "name": "バートル ファンユニット AC10-1-35-F ブラック AC10-1-35-F",
     "asin": "B0H6J7P2NS",
-    "at": "2026-12-23T16:21:31+09:00"
+    "at": "2026-12-23T16:29:05+09:00"
    },
    "rakuten": {
     "price": 7975,
@@ -825,146 +825,176 @@
   },
   "F-AC10-2-70": {
    "amazon": {
-    "price": 18880,
-    "url": "https://www.amazon.co.jp/dp/B0H71CZNBJ?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
-    "shop": "ユニフォームさかした",
+    "price": 6103,
+    "url": "https://www.amazon.co.jp/dp/B0G62C7JR8?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "Amazon.co.jp",
     "freeShipping": true,
-    "name": "【バートル】BURTLE エアークラフト 30Vリチウムイオンバッテリー 2026年型【AC10】(96.メタリックレッド)＋30V用ファンセット 2026年型【AC10-2】(70.スパイダーレッド）",
-    "asin": "B0H71CZNBJ",
-    "at": "2026-12-23T16:21:36+09:00"
+    "name": "BURTLE バートル エアークラフト2026年モデル ファンユニット スパイダーレッド AC10-2 70 F (※電池・バッテリーは含まれていません)",
+    "asin": "B0G62C7JR8",
+    "at": "2026-12-23T16:29:10+09:00"
    },
    "rakuten": {
-    "price": 9560,
-    "url": "https://item.rakuten.co.jp/gramsky2nd/2nd0gnmbskxp/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "グラムスキー薬局 2号店",
+    "price": 6182,
+    "url": "https://item.rakuten.co.jp/kougushop/ac10-2/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "工具ショップ",
     "freeShipping": false,
-    "name": "[BURTLE] [バートル] ファンユニット AC10-2 エアークラフト AIRCRAFT 京セラ製 2026年モデル 70スパイダーレッド"
+    "name": "☆BURTLE/バートル　AC10-2　AIR CRAFT　30Vファンユニット　ファンケーブル付き　アーバンブラック(64)・メタリックゴールド(72)・スパイダーレッド(70)・ハニーピンク(90)・マーリン(67)・オーシャンブルー(99)　2026年モデル　100φファンのみ　2個組"
    },
-   "yahoo": null,
+   "yahoo": {
+    "price": 6097,
+    "url": "https://store.shopping.yahoo.co.jp/takahashihonsha/4571648699827.html",
+    "shop": "高橋本社Yahoo!店",
+    "freeShipping": true,
+    "name": "バートル エアークラフト カラーファンユニット スパイダーレッド 70 AC10-2 30V対応 F ファン2個 ケーブル フィルター付 空調作業服用"
+   },
    "lowest": {
-    "site": "rakuten",
-    "price": 9560
+    "site": "yahoo",
+    "price": 6097
    }
   },
   "F-AC10-2-90": {
    "amazon": {
-    "price": 18880,
-    "url": "https://www.amazon.co.jp/dp/B0H71B972M?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
-    "shop": "ユニフォームさかした",
+    "price": 6212,
+    "url": "https://www.amazon.co.jp/dp/B0G62TX29Q?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "FIVES WORKWEAR",
     "freeShipping": true,
-    "name": "【バートル】BURTLE エアークラフト 30Vリチウムイオンバッテリー 2026年型【AC1】(96.メタリックレッド)＋30V用ファンセット 2026年型【AC10-2】(90.ハニーピンク）",
-    "asin": "B0H71B972M",
-    "at": "2026-12-23T16:21:43+09:00"
+    "name": "BURTLE バートル エアークラフト2026年モデル ファンユニット ハニーピンク AC10-2 90 F (※電池・バッテリーは含まれていません)",
+    "asin": "B0G62TX29Q",
+    "at": "2026-12-23T16:29:17+09:00"
    },
    "rakuten": {
-    "price": 9260,
-    "url": "https://item.rakuten.co.jp/gramsky2nd/2nd0g62tx29q/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "グラムスキー薬局 2号店",
-    "freeShipping": false,
-    "name": "BURTLE バートル エアークラフト2026年モデル ファンユニット ハニーピンク AC10-2 90 F (※電池・バッテリーは含まれていません)"
+    "price": 5939,
+    "url": "https://item.rakuten.co.jp/takahashihonsha/4571648699834/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "高橋本社 楽天市場店",
+    "freeShipping": true,
+    "name": "バートル エアークラフト カラーファンユニット ハニーピンク 90 AC10-2 30V対応 F ファン2個 ケーブル フィルター付 空調作業服用"
    },
-   "yahoo": null,
+   "yahoo": {
+    "price": 6312,
+    "url": "https://store.shopping.yahoo.co.jp/takahashihonsha/4571648699834.html",
+    "shop": "高橋本社Yahoo!店",
+    "freeShipping": true,
+    "name": "バートル エアークラフト カラーファンユニット ハニーピンク 90 AC10-2 30V対応 F ファン2個 ケーブル フィルター付 空調作業服用"
+   },
    "lowest": {
     "site": "rakuten",
-    "price": 9260
+    "price": 5939
    }
   },
   "F-AC10-2-67": {
    "amazon": {
-    "price": 18880,
-    "url": "https://www.amazon.co.jp/dp/B0H71DF8V9?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "price": 6380,
+    "url": "https://www.amazon.co.jp/dp/B0GVZ178P3?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
     "shop": "ユニフォームさかした",
     "freeShipping": true,
-    "name": "【バートル】BURTLE エアークラフト 30Vリチウムイオンバッテリー 2026年型【AC10】(67.マーリン)＋30V用ファンセット 2026年型【AC10-2】(67.マーリン）",
-    "asin": "B0H71DF8V9",
-    "at": "2026-12-23T16:21:49+09:00"
+    "name": "【バートル】BURTLE エアークラフト 30V用ファンユニット 2026年型【AC10-2】(マーリン)",
+    "asin": "B0GVZ178P3",
+    "at": "2026-12-23T16:29:24+09:00"
    },
    "rakuten": {
-    "price": 8972,
-    "url": "https://item.rakuten.co.jp/raspberrymarket/gr-e9d7ojja4k/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "Raspberry Market",
+    "price": 6182,
+    "url": "https://item.rakuten.co.jp/kougushop/ac10-2/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "工具ショップ",
     "freeShipping": false,
-    "name": "[BURTLE] [バートル] ファンユニット AC10-2 エアークラフト AIRCRAFT 京セラ製 2026年モデル 67マーリン"
+    "name": "☆BURTLE/バートル　AC10-2　AIR CRAFT　30Vファンユニット　ファンケーブル付き　アーバンブラック(64)・メタリックゴールド(72)・スパイダーレッド(70)・ハニーピンク(90)・マーリン(67)・オーシャンブルー(99)　2026年モデル　100φファンのみ　2個組"
    },
    "yahoo": {
-    "price": 19494,
-    "url": "https://store.shopping.yahoo.co.jp/edenki/ed6067698.html",
-    "shop": "測定器・工具のイーデンキ",
+    "price": 6223,
+    "url": "https://store.shopping.yahoo.co.jp/takahashihonsha/4571648699810.html",
+    "shop": "高橋本社Yahoo!店",
     "freeShipping": true,
-    "name": "バートル AC10-67+AC10-2-72 バートル 30VバッテリーAC10 マーリン+BURTLE エアークラフト AC10-2 カラーファンユ"
+    "name": "バートル エアークラフト カラーファンユニット マーリン 67 AC10-2 30V対応 F ファン2個 ケーブル フィルター付 空調作業服用"
    },
    "lowest": {
     "site": "rakuten",
-    "price": 8972
+    "price": 6182
    }
   },
   "F-AC10-2-99": {
    "amazon": {
-    "price": 18880,
-    "url": "https://www.amazon.co.jp/dp/B0HJCM72N3?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "price": 6380,
+    "url": "https://www.amazon.co.jp/dp/B0GVYV2J8K?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
     "shop": "ユニフォームさかした",
     "freeShipping": true,
-    "name": "【バートル】BURTLE エアークラフト 30Vリチウムイオンバッテリー 2026年型【AC10】(78.マットブラック)＋30V用ファンセット 2026年型【AC10-2】（99.オーシャンブルー）",
-    "asin": "B0HJCM72N3",
-    "at": "2026-12-23T16:21:54+09:00"
+    "name": "【バートル】BURTLE エアークラフト 30V用ファンユニット 2026年型【AC10-2】(オーシャンブルー)",
+    "asin": "B0GVYV2J8K",
+    "at": "2026-12-23T16:29:29+09:00"
    },
    "rakuten": {
-    "price": 19993,
-    "url": "https://item.rakuten.co.jp/shimadougu/10017446/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "島道具",
+    "price": 6182,
+    "url": "https://item.rakuten.co.jp/kougushop/ac10-2/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "工具ショップ",
     "freeShipping": false,
-    "name": "【2点セット】 BURTLE(バートル) [2026年]AC10 バッテリ ブラック AC10-2 ファンユニット オーシャンブルー セット ◆"
+    "name": "☆BURTLE/バートル　AC10-2　AIR CRAFT　30Vファンユニット　ファンケーブル付き　アーバンブラック(64)・メタリックゴールド(72)・スパイダーレッド(70)・ハニーピンク(90)・マーリン(67)・オーシャンブルー(99)　2026年モデル　100φファンのみ　2個組"
    },
-   "yahoo": null,
+   "yahoo": {
+    "price": 6312,
+    "url": "https://store.shopping.yahoo.co.jp/takahashihonsha/4571648699841.html",
+    "shop": "高橋本社Yahoo!店",
+    "freeShipping": true,
+    "name": "バートル エアークラフト カラーファンユニット オーシャンブルー 99 AC10-2 30V対応 F ファン2個 ケーブル フィルター付 空調作業服用"
+   },
    "lowest": {
-    "site": "amazon",
-    "price": 18880
+    "site": "rakuten",
+    "price": 6182
    }
   },
   "F-AC10-2-64": {
    "amazon": {
-    "price": 18880,
-    "url": "https://www.amazon.co.jp/dp/B0HNV6DLF1?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
-    "shop": "ユニフォームさかした",
+    "price": 6200,
+    "url": "https://www.amazon.co.jp/dp/B0G62KG14M?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "プラスワーカー ネット店",
     "freeShipping": true,
-    "name": "【バートル】BURTLE エアークラフト 30Vリチウムイオンバッテリー 2026年型【AC10】(78.マットブラック)＋30V用ファンセット 2026年型【AC10-2】（64.アーバンブラック）",
-    "asin": "B0HNV6DLF1",
-    "at": "2026-12-23T16:22:03+09:00"
+    "name": "BURTLE バートル エアークラフト2026年モデル ファンユニット アーバンブラック AC10-2 64 F (※電池・バッテリーは含まれていません)",
+    "asin": "B0G62KG14M",
+    "at": "2026-12-23T16:29:34+09:00"
    },
    "rakuten": {
-    "price": 8680,
-    "url": "https://item.rakuten.co.jp/one-derfulshop/s-b0gnmvtddn-20260804/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "OnederfulShop",
-    "freeShipping": true,
-    "name": "[バートル] ファンユニット AC10-2 エアークラフト AIRCRAFT 京セラ製 2026年モデル 64アーバンブラック"
+    "price": 6182,
+    "url": "https://item.rakuten.co.jp/kougushop/ac10-2/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "工具ショップ",
+    "freeShipping": false,
+    "name": "☆BURTLE/バートル　AC10-2　AIR CRAFT　30Vファンユニット　ファンケーブル付き　アーバンブラック(64)・メタリックゴールド(72)・スパイダーレッド(70)・ハニーピンク(90)・マーリン(67)・オーシャンブルー(99)　2026年モデル　100φファンのみ　2個組"
    },
-   "yahoo": null,
+   "yahoo": {
+    "price": 5938,
+    "url": "https://store.shopping.yahoo.co.jp/bikeman/brtl-ac10-2-64-f-au.html",
+    "shop": "バイクマン",
+    "freeShipping": false,
+    "name": "バートル AC10-2 ファンユニット エアークラフト用 AC10用 AC09用 AC08用 AC360用 AC300用 アーバンブラック 作業服 空調 ファン"
+   },
    "lowest": {
-    "site": "rakuten",
-    "price": 8680
+    "site": "yahoo",
+    "price": 5938
    }
   },
   "F-AC10-2-72": {
    "amazon": {
-    "price": 18880,
-    "url": "https://www.amazon.co.jp/dp/B0H71BZDTF?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
-    "shop": "ユニフォームさかした",
+    "price": 5887,
+    "url": "https://www.amazon.co.jp/dp/B0G62ZZWX6?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "FIVES WORKWEAR",
     "freeShipping": true,
-    "name": "【バートル】BURTLE エアークラフト 30Vリチウムイオンバッテリー 2026年型【AC10】(96.メタリックレッド)＋30V用ファンセット 2026年型【AC10-2】(72.メタリックゴールド)",
-    "asin": "B0H71BZDTF",
-    "at": "2026-12-23T16:22:08+09:00"
+    "name": "BURTLE バートル エアークラフト2026年モデル ファンユニット メタリックゴールド AC10-2 72 F (※電池・バッテリーは含まれていません)",
+    "asin": "B0G62ZZWX6",
+    "at": "2026-12-23T16:29:41+09:00"
    },
    "rakuten": {
-    "price": 8707,
-    "url": "https://item.rakuten.co.jp/one-derfulshop/s-b0gnmbn5z5-20260804/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
-    "shop": "OnederfulShop",
-    "freeShipping": true,
-    "name": "[バートル] ファンユニット AC10-2 エアークラフト AIRCRAFT 京セラ製 2026年モデル 72メタリックゴールド"
+    "price": 6182,
+    "url": "https://item.rakuten.co.jp/kougushop/ac10-2/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "工具ショップ",
+    "freeShipping": false,
+    "name": "☆BURTLE/バートル　AC10-2　AIR CRAFT　30Vファンユニット　ファンケーブル付き　アーバンブラック(64)・メタリックゴールド(72)・スパイダーレッド(70)・ハニーピンク(90)・マーリン(67)・オーシャンブルー(99)　2026年モデル　100φファンのみ　2個組"
    },
-   "yahoo": null,
+   "yahoo": {
+    "price": 5938,
+    "url": "https://store.shopping.yahoo.co.jp/bikeman2/brtl-ac10-2-72-f-au.html",
+    "shop": "バイクマン 2号店",
+    "freeShipping": false,
+    "name": "バートル AC10-2 ファンユニット エアークラフト用 AC10用 AC09用 AC08用 AC360用 AC300用 メタリックゴールド 作業服 空調 ファン"
+   },
    "lowest": {
-    "site": "rakuten",
-    "price": 8707
+    "site": "amazon",
+    "price": 5887
    }
   },
   "F-IC10-1": {
@@ -996,7 +1026,7 @@
     "freeShipping": true,
     "name": "[株式会社空調服] 空調服 ワンタッチ ファン 25V 専用 (2個セット) FA25112 小物 N50ブルー",
     "asin": "B0DZG545FK",
-    "at": "2026-12-23T16:22:21+09:00"
+    "at": "2026-12-23T16:29:54+09:00"
    },
    "rakuten": {
     "price": 6325,
@@ -1025,7 +1055,7 @@
     "freeShipping": true,
     "name": "空調服 R ワンタッチファン ブラック(2個) FA23112K90",
     "asin": "B0D5CYTKFH",
-    "at": "2026-12-23T16:22:28+09:00"
+    "at": "2026-12-23T16:30:00+09:00"
    },
    "rakuten": {
     "price": 4950,
@@ -1054,7 +1084,7 @@
     "freeShipping": true,
     "name": "空調服 FA01012 ワンタッチ薄型ファン ブラック (2個入) 14.4V 8212981",
     "asin": "B095HP5SRY",
-    "at": "2026-12-23T16:22:34+09:00"
+    "at": "2026-12-23T16:30:07+09:00"
    },
    "rakuten": {
     "price": 4050,
@@ -1083,7 +1113,7 @@
     "freeShipping": true,
     "name": "空調服製 ワンタッチパワーファン FAN2400SPBB ブラック×ブルー（2個入）",
     "asin": "B087TL89JL",
-    "at": "2026-12-23T16:22:41+09:00"
+    "at": "2026-12-23T16:30:13+09:00"
    },
    "rakuten": {
     "price": 3687,
@@ -1112,7 +1142,7 @@
     "freeShipping": true,
     "name": "FAN2200B 空調服 ﾜﾝﾀｯﾁﾌｧﾝ ﾌﾞﾗｯｸ(2個入)",
     "asin": "B0794TZH8Z",
-    "at": "2026-12-23T16:22:46+09:00"
+    "at": "2026-12-23T16:30:18+09:00"
    },
    "rakuten": {
     "price": 3087,
@@ -1141,7 +1171,7 @@
     "freeShipping": true,
     "name": "サンエス 空調風神服 ファン ななめタイプ 24V 日本製 RD9610PH JapanLabel",
     "asin": "B0H5PSBCP2",
-    "at": "2026-12-23T16:22:53+09:00"
+    "at": "2026-12-23T16:30:25+09:00"
    },
    "rakuten": {
     "price": 4870,
@@ -1170,7 +1200,7 @@
     "freeShipping": true,
     "name": "[サンエス] 空調風神服 24V仕様ファンセット(フラットタイプ) RD9620PH (ブラック フリー)",
     "asin": "B0H4LJVTV5",
-    "at": "2026-12-23T16:22:59+09:00"
+    "at": "2026-12-23T16:30:31+09:00"
    },
    "rakuten": {
     "price": 4600,
@@ -1199,7 +1229,7 @@
     "freeShipping": true,
     "name": "[サンエス] 空調風神服 30Vファンセット RD9630H グローバルレーベル",
     "asin": "B0GV8S2PHH",
-    "at": "2026-12-23T16:23:06+09:00"
+    "at": "2026-12-23T16:30:39+09:00"
    },
    "rakuten": {
     "price": 4980,
@@ -1228,7 +1258,7 @@
     "freeShipping": true,
     "name": "SUN-S(サンエス) 空調風神服用 2025年専用モデル RD9530H 24V仕様 ファンセットGL-1(海外製)",
     "asin": "B0DW2G1JQN",
-    "at": "2026-12-23T16:23:13+09:00"
+    "at": "2026-12-23T16:30:45+09:00"
    },
    "rakuten": {
     "price": 5280,
@@ -1257,7 +1287,7 @@
     "freeShipping": true,
     "name": "[サンエス] 空調風神服 12V仕様ファンセット(斜めタイプ) RD9211H (ブラック フリー)",
     "asin": "B0H4L9RYBS",
-    "at": "2026-12-23T16:23:20+09:00"
+    "at": "2026-12-23T16:30:51+09:00"
    },
    "rakuten": {
     "price": 5943,
@@ -1286,7 +1316,7 @@
     "freeShipping": true,
     "name": "[サンエス] 空調風神服 12V仕様ファンセット(フラットタイプ) RD9221H (ブラック フリー)",
     "asin": "B0H4LG2Y23",
-    "at": "2026-12-23T16:23:26+09:00"
+    "at": "2026-12-23T16:30:57+09:00"
    },
    "rakuten": {
     "price": 5943,
@@ -1315,7 +1345,7 @@
     "freeShipping": true,
     "name": "サンエス(SUN-S) 24V仕様ファンセット(ななめタイプ) ハイパワーファン2個＋ケーブル1本 RD9410PH",
     "asin": "B0CW2TZWDR",
-    "at": "2026-12-23T16:23:35+09:00"
+    "at": "2026-12-23T16:31:03+09:00"
    },
    "rakuten": {
     "price": 6490,
@@ -1344,7 +1374,7 @@
     "freeShipping": true,
     "name": "サンエス(SUN-S) 24V仕様ファンセット(フラットタイプ) ハイパワーファン2個＋ケーブル1本 RD9420PH",
     "asin": "B0CW2VMVSG",
-    "at": "2026-12-23T16:23:40+09:00"
+    "at": "2026-12-23T16:31:10+09:00"
    },
    "rakuten": {
     "price": 5715,
@@ -1373,7 +1403,7 @@
     "freeShipping": true,
     "name": "[まもる君] 村上被服 鳳皇 HOOH 快適ウェア用ファンセット ブラック V3002 V30シリーズ 2026年モデル 洗えるファン 強力 扇風機 EFウェア 作業着 熱中症対策",
     "asin": "B0GVD5VGL5",
-    "at": "2026-12-23T16:23:46+09:00"
+    "at": "2026-12-23T16:31:16+09:00"
    },
    "rakuten": {
     "price": 5979,
@@ -1402,7 +1432,7 @@
     "freeShipping": true,
     "name": "[村上被服] HOOH 快適ウェア用 ファン単体（1個） V3012 V30シリーズ 2026年型 20ブラック",
     "asin": "B0GRV5Y4KB",
-    "at": "2026-12-23T16:23:51+09:00"
+    "at": "2026-12-23T16:31:21+09:00"
    },
    "rakuten": {
     "price": 3471,
@@ -1452,7 +1482,7 @@
     "freeShipping": true,
     "name": "[桑和] ファンセット 18301 G.GROUND 2024年型",
     "asin": "B0CY4XZ8BZ",
-    "at": "2026-12-23T16:24:01+09:00"
+    "at": "2026-12-23T16:31:30+09:00"
    },
    "rakuten": {
     "price": 5159,
@@ -1523,7 +1553,7 @@
     "freeShipping": true,
     "name": "[武蔵野ユニフォーム] アイズフロンティア I'z 2026年 ファンセット 90022 単品 32V対応最大風量約1051L/秒 AIR CYCLONE I'ZFRONTIER <016-90022>",
     "asin": "B0H5VN6DPG",
-    "at": "2026-12-23T16:24:16+09:00"
+    "at": "2026-12-23T16:31:44+09:00"
    },
    "rakuten": {
     "price": 5673,
@@ -1552,7 +1582,7 @@
     "freeShipping": true,
     "name": "アイズフロンティア 2026年 春夏 32V対応 ファンセット 空調 デバイス 作業着 作業服 熱中症対策 ファン 単品 90022 90022C (05.ブラック, F)",
     "asin": "B0GHXSVD5R",
-    "at": "2026-12-23T16:24:22+09:00"
+    "at": "2026-12-23T16:31:51+09:00"
    },
    "rakuten": {
     "price": 6160,
@@ -1581,7 +1611,7 @@
     "freeShipping": true,
     "name": "[ミドリ安全] クールファン用 ハイパワー ファン単体 WE20-HP ファン",
     "asin": "B0B86V9SS5",
-    "at": "2026-12-23T16:24:29+09:00"
+    "at": "2026-12-23T16:31:57+09:00"
    },
    "rakuten": {
     "price": 10054,
