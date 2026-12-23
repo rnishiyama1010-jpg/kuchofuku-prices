@@ -60,3 +60,21 @@
 | products/167.jpg | https://store.shopping.yahoo.co.jp/worktk/xb-167.html | 2色 |
 
 写真なし（メーカーロゴで代用表示）：ワークマン W9200A（公式オンラインストアに商品ページあり。写真はまだ載せていない）
+
+## えらべるグラフ（graph.html）用 `img/graph/`（2026-12-23）
+
+バッテリー本体だけが写るように切り出し、240×240に縮小。掲載はメーカーの許可済み。
+
+| ファイル | 掲載ページ | 備考 |
+|---|---|---|
+| graph/AC10.jpg | バートル公式写真（動画用に保存していたもの。取得ページは未記録） | バッテリー本体を切り出し |
+| graph/RD9680G.jpg | サンエス公式写真（同上） |  |
+| graph/BT25211.jpg | 空調服公式写真（同上） |  |
+| graph/18302.jpg | 桑和公式写真（同上） |  |
+| graph/V3001.jpg | img/p/V3001.jpg と同じ（村上被服 公式） |  |
+| graph/90023.jpg | https://izfr.co.jp/wp-content/uploads/2026/02/90023-1-80-1024x1024.jpg | アイズフロンティア公式 |
+| graph/KS-304.jpg | https://img01.ebook5.net/kurodaruma/2026SS/contents/image/book/large/image-000030.jpg | クロダルマ公式 2026春夏電子カタログ p29 から切り出し（黒背景） |
+| graph/TYPE-PRO.jpg | https://ec.midori-anzen.com/img/goods/S/31895164.jpg | ミドリ安全公式通販（ファン2個とケーブル込みのセット） |
+| graph/A-72132.jpg | https://www.makita.co.jp/app/img_product/A-72132.jpg | マキタ公式 FV213D ページの別販売品。ファン2個とケーブル（バッテリーは工具用） |
+
+写真なし：ワークマン WZ4690（公式オンラインストアの商品ページが販売終了表示で写真が見られない、2026-12-23）

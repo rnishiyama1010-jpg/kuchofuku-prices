@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, indexifembedded">
+<title>ファン付ウェアのバッテリー 選べるグラフ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+.viz-root{color-scheme:light;--bg:#ffffff;--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#5f6368;--grid:#e6e8eb;--axis:#b9bdc3;--auto:#f47230;--keep:#257de0;--unk:#8a9097}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic","Meiryo","WenQuanYi Zen Hei",sans-serif;color:var(--text-primary)}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:22px;margin:0 0 4px}
+.lead{color:var(--text-secondary);font-size:14px;margin:0 0 14px;line-height:1.6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;font-size:14px;padding:9px 15px;border-radius:999px;border:1px solid #c9cdd2;background:#fff;color:var(--text-primary);cursor:pointer;min-height:40px}
+.tabs button[aria-pressed="true"]{background:#1f2a37;color:#fff;border-color:#1f2a37}
+.opts{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--text-secondary);margin-bottom:10px}
+.opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.card{background:var(--surface-1);border-radius:14px;padding:14px 10px 8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.q{font-size:17px;font-weight:700;margin:2px 8px 2px}
+.qs{font-size:13px;color:var(--text-secondary);margin:0 8px 6px;line-height:1.5}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:8px 8px 2px;color:var(--text-primary)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;border:3px solid}
+.notes{font-size:12px;color:var(--text-secondary);line-height:1.7;margin:12px 4px 0;padding-left:18px}
+.notes li{margin-bottom:2px}
+#tip{position:fixed;pointer-events:none;background:#1f2a37;color:#fff;font-size:12.5px;line-height:1.6;padding:8px 10px;border-radius:8px;max-width:270px;opacity:0;transition:opacity .1s;z-index:9}
+.mk{font-size:var(--mf,10.5px);fill:var(--text-secondary);font-weight:600}
+.md{font-size:var(--lf,12px);fill:var(--text-primary);font-weight:700}
+.zone{font-size:var(--zf,12px);fill:#8a9097}
+.pt{cursor:pointer}
+.pt:focus{outline:none}.pt:focus .frame{stroke-width:4}
+details{margin-top:12px;font-size:13px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:6px;background:#fff;min-width:560px}
+th,td{border-bottom:1px solid var(--grid);padding:5px 6px;text-align:left;white-space:nowrap}
+th{color:var(--text-secondary);font-weight:600}
+td.main{font-weight:700}
+</style>
+</head>
+<body class="viz-root">
+<div class="wrap">
+  <h1>ファン付ウェアのバッテリー、どれにする？</h1>
+  <p class="lead">10メーカーの代表のバッテリーを1つずつ、写真で並べました（そのメーカーのファンと使ったときの数字）。写真にさわると中身が出ます。</p>
+  <div class="tabs" role="group" aria-label="グラフの切りかえ">
+    <button data-v="last" aria-pressed="true">いちばん強い風が何分つづく？</button>
+    <button data-v="price" aria-pressed="false">値段のわりに風は強い？</button>
+  </div>
+  <div class="opts">
+    <span id="setsw" hidden><label><input type="radio" name="pk" value="bat" checked> バッテリーだけ</label> <label><input type="radio" name="pk" value="set"> ファン付きセット</label></span>
+  </div>
+  <div class="card">
+    <div class="q" id="q"></div>
+    <div class="qs" id="qs"></div>
+    <svg id="chart" viewBox="0 0 900 560" role="img" aria-labelledby="q"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+  <ul class="notes" id="notes"></ul>
+  <details><summary>表で見る（グラフにないほかの品番も）</summary><div class="scroll"><table id="tbl"></table></div></details>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+{
+// 数字の出どころ：kuchofuku-prices の table.html（各社公式 2026-10-09 確認）、全メーカー比較たたき台（11-21・12-01 公式で確認）、12-23 に5社を公式などで確認
+// main: グラフに出す代表（1社1品番、12-23 涼さん決定）。mx: いちばん強い風で動ける時間（分）
+// price: 2026-12-23 9:54 の楽天・Yahoo!の最安値（税込）。サイトでは prices.json から読み直す。pS がある品番は1店で確かめた値段
+const D=[
+ {mk:"バートル",md:"AC10",main:1,y:2026,vT:"30V",air:120,mx:60,auto:true,mxT:"30Vで約1時間→自動で23V",w:405,price:10700},
+ {mk:"バートル",md:"AC09",y:2025,vT:"24V",air:105,mx:60,auto:true,mxT:"24Vで約1時間→自動で18V",w:394,price:11200},
+ {mk:"サンエス",md:"RD9680G",main:1,y:2026,vT:"30V",air:108,mx:15,auto:true,mxT:"30Vで約15分→24V約5分→自動で15V",w:380,price:9900},
+ {mk:"サンエス",md:"RD9690PJ",y:2026,vT:"24V（ターボ）",air:100,mx:5,auto:true,mxT:"24V（ターボ）は約5分、ふだんの最大は19V",w:345,price:13580},
+ {mk:"サンエス",md:"RD9691NJ",y:2026,vT:"24V（ターボ）",air:100,mx:5,auto:true,mxT:"24V（ターボ）は約5分、ふだんの最大は19V",w:345,price:12800},
+ {mk:"サンエス",md:"RD9293NJ",y:2026,vT:"12V",air:68.3,mx:null,mxT:"公式の数字なし",w:300,price:9800},
+ {mk:"サンエス",md:"RD9590PJ",y:2025,vT:"24V（ターボ）",air:100,mx:5,auto:true,mxT:"24V（ターボ）は約5分、ふだんの最大は15V",w:340,price:13200},
+ {mk:"空調服",md:"BT25211",main:1,y:2025,vT:"25V",air:103,mx:120,auto:false,mxT:"25Vで約2時間（自動で下がるとは書かれていない）",w:402,price:11113},
+ {mk:"空調服",md:"SK25012K90",y:2025,vT:"25V",air:103,mx:120,auto:false,mxT:"25Vで約2時間（自動で下がるとは書かれていない）",w:402,price:21300,set:true},
+ {mk:"空調服",md:"BT23211",y:2023,vT:"18V",air:106,mx:1/3,auto:true,mxT:"18Vは20秒→16Vで4分40秒→自動で12V",w:353,price:9552},
+ {mk:"桑和",md:"18302",main:1,y:2024,vT:"20V",air:97,mx:2,auto:true,mxT:"20Vで約2分→自動で15V",w:350,price:10712},
+ {mk:"桑和",md:"16108",y:2025,vT:"15V",air:80,mx:null,mxT:"公式の数字なし",w:340,price:11429,set:true},
+ {mk:"村上被服",md:"V3001",main:1,y:2026,vT:"30V",air:120,mx:150,auto:false,mxT:"30Vのまま約2時間30分（公式「全モード連続出力」）",w:470,price:12208},
+ {mk:"村上被服",md:"SV900",y:2026,vT:"19V",air:82,mx:30,auto:true,mxT:"19Vで約30分→自動で12V",w:330,price:9999,set:true},
+ {mk:"アイズ",md:"90023",main:1,y:2026,vT:"32V",air:105,mx:15,auto:true,mxT:"32Vで約15分→18V（公式の出力表）",w:525,price:13827,pS:"イワキユニフォーム"},
+ {mk:"クロダルマ",md:"KS-304",main:1,y:2026,vT:"36V",air:150,mx:30,auto:true,mxT:"36Vで約30分→自動で21V（ファンとのセットは KS-300）",w:433,price:12000,pS:"ミチオショップ"},
+ {mk:"ミドリ安全",md:"TYPE-PRO",main:1,y:2026,vT:"急冷",air:109,mx:1,auto:true,mxT:"急冷は60秒→標準へ（そのあと11分は急冷できない）",w:630,wN:"ファン2個とケーブル込み",price:28831,pS:"ミドリ安全公式通販（フルセット WE20FS7PRO）",set:true},
+ {mk:"ワークマン",md:"WZ4690",main:1,y:2026,vT:"30V",air:150,mx:144,auto:false,mxT:"30Vで約2.4時間（自動で下がるかは書かれていない）",w:378,price:20800,pS:"ワークマン",set:true,ref:true},
+ {mk:"マキタ",md:"A-72132",main:1,y:null,vT:"18V（工具の電池）",air:45,mx:600,auto:false,mxT:"いちばん強い風で約10時間（18V 6.0Ahの電池のとき。公式「最大風量が持続」）",w:null,price:null,tool:true}
+];
+// 写真があるもの（photos/品番.jpg）。ワークマン WZ4690 は公式の商品ページが今見られず写真なし
+const PH=new Set(["AC10","RD9680G","BT25211","18302","V3001","90023","TYPE-PRO","KS-304","A-72132"]);
+const KC={auto:["var(--auto)","途中で自動で弱くなる"],keep:["var(--keep)","自動で弱くなるとは書かれていない"],unk:["var(--unk)","公式の数字なし"]};
+const kind=d=>d.mx==null?"unk":d.auto?"auto":"keep";
+const yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtMin=m=>m<1?Math.round(m*60)+"秒":m<60?m+"分":(m%60?Math.floor(m/60)+"時間"+Math.round(m%60)+"分":(m/60)+"時間");
+const V={
+ last:{q:"いちばん強い風が、何分つづく？",qs:"右に行くほど長くつづく。上に行くほど風が強い。右上ほど「強い風が長くつづく」。",
+  x:{k:"mx",log:true,min:0.6,max:900,ticks:[[1,"1分"],[5,"5分"],[15,"15分"],[30,"30分",1],[60,"1時間"],[150,"2時間半",1],[600,"10時間"]],lab:"いちばん強い風で動ける時間（右ほど長い）"},
+  y:{k:"air",min:30,max:170,ticks:[40,60,80,100,120,140,160],lab:"いちばん強い風の風量（L/秒）"},
+  zones:[[0.99,0.03,"end","強い風が長くつづく ↗"],[0.01,0.985,"start","↙ 風は弱め・すぐ下がる"]]},
+ price:{q:"値段のわりに、風は強い？",qs:"左に行くほど安い。上に行くほど風が強い。左上ほど「安くて風が強い」。",
+  x:{k:"price",auto:true,lab:"値段（税込）"},
+  y:{k:"air",min:85,max:165,ticks:[90,100,110,120,130,140,150,160],lab:"いちばん強い風の風量（L/秒）"},
+  zones:[[0.01,0.03,"start","↖ 安くて風が強い"]]}
+};
+const SL=window.SLIDE||null,K=SL?SL.k:1;
+let W=900,H=560,PAT="12/23 9:54時点";
+const P=SL?{l:130,r:30,t:20,b:110}:{l:66,r:14,t:14,b:60};
+let view=location.hash.startsWith("#price")?"price":"last";
+const svg=document.getElementById("chart"),tip=document.getElementById("tip");
+const NS="http://www.w3.org/2000/svg";
+function sc(ax,len,inv){const f=ax.log?Math.log:(x=>x);const a=f(ax.min),b=f(ax.max);return v=>{const t=(f(v)-a)/(b-a);return inv?len*(1-t):len*t;};}
+function draw(){
+ const c=V[view];
+ document.getElementById("q").textContent=c.q;document.getElementById("qs").textContent=c.qs;
+ if(SL){W=SL.W;H=SL.H;}else{W=Math.max(340,Math.min(980,svg.parentNode.clientWidth-20));H=W<600?560:580;}
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ const nar=W<600,fs=SL?SL.fs:12,fs2=SL?SL.fs+2:13;
+ svg.style.setProperty("--lf",(SL?SL.lf:nar?11:12)+"px");svg.style.setProperty("--mf",(SL?SL.lf-4:nar?9.5:10.5)+"px");svg.style.setProperty("--zf",fs+"px");
+ const pk=SL&&SL.pk?SL.pk:(document.querySelector("input[name=pk]:checked")||{}).value||"bat";
+ document.getElementById("setsw").hidden=view!=="price";
+ const rows=D.filter(d=>d.main&&d[c.x.k]!=null&&d[c.y.k]!=null&&(view!=="price"||(pk==="set")===!!d.set));
+ if(c.x.auto){const v=rows.map(d=>d[c.x.k]),lo=Math.min(...v),hi=Math.max(...v),span=Math.max(hi-lo,2000),st=span>12000?4000:span>5000?1000:500;
+  c.x.min=Math.floor((lo-span*0.12)/st)*st;c.x.max=Math.ceil((hi+span*0.12)/st)*st;c.x.ticks=[];
+  for(let t=c.x.min;t<c.x.max;t+=st)c.x.ticks.push([t,yen(t),((t-c.x.min)/st)%2===1,(t/10000)+"万円"]);}
+ const iw=W-P.l-P.r,ih=H-P.t-P.b,sx=sc(c.x,iw),sy=sc(c.y,ih,true);
+ let s=`<g transform="translate(${P.l},${P.t})">`;
+ for(const [t,l0,hideN,sl] of c.x.ticks){if(nar&&hideN)continue;const l=nar&&sl?sl:l0,x=sx(t);s+=`<line x1="${x}" x2="${x}" y1="0" y2="${ih}" stroke="var(--grid)"/><text x="${x}" y="${ih+20*K}" text-anchor="middle" font-size="${fs}" fill="var(--text-secondary)">${l}</text>`;}
+ for(const t of c.y.ticks){const y=sy(t);s+=`<line x1="0" x2="${iw}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${-8*K}" y="${y+4*K}" text-anchor="end" font-size="${fs}" fill="var(--text-secondary)">${t}</text>`;}
+ s+=`<line x1="0" x2="${iw}" y1="${ih}" y2="${ih}" stroke="var(--axis)"/><line x1="0" x2="0" y1="0" y2="${ih}" stroke="var(--axis)"/>`;
+ s+=`<text x="${iw/2}" y="${ih+48*K}" text-anchor="middle" font-size="${fs2}" fill="var(--text-primary)">${c.x.lab}</text>`;
+ s+=`<text transform="translate(${-50*K},${ih/2}) rotate(-90)" text-anchor="middle" font-size="${fs2}" fill="var(--text-primary)">${c.y.lab}</text>`;
+ for(const [zx,zy,an,t] of c.zones)s+=`<text class="zone" x="${zx*iw}" y="${zy*ih+4*K}" text-anchor="${an}">${t}</text>`;
+ s+=`<g id="lines"></g><g id="dots"></g><g id="cards"></g></g>`;svg.innerHTML=s;
+ const gl=svg.querySelector("#lines"),gd=svg.querySelector("#dots"),gc=svg.querySelector("#cards");
+ // 写真のカード：本当の位置に小さな点、そのそばに写真＋メーカー名＋品番。重ならない場所を順にためす
+ const S=SL?SL.ph:nar?36:58,LH=SL?SL.lf+6:nar?13:15,MH=SL?SL.lf+2:nar?11:12;
+ const pts=rows.map(d=>({d,x:sx(d[c.x.k]),y:sy(d[c.y.k])}));
+ const segs=[],boxes=[],ov=(a,b)=>a.x1<b.x2&&b.x1<a.x2&&a.y1<b.y2&&b.y1<a.y2;
+ for(const p of pts)boxes.push({x1:p.x-5*K,y1:p.y-5*K,x2:p.x+5*K,y2:p.y+5*K});
+ svg.querySelectorAll(".zone").forEach(z=>{const r=z.getBBox();boxes.push({x1:r.x-2,y1:r.y-2,x2:r.x+r.width+2,y2:r.y+r.height+2});});
+ const meas=(t,cl)=>{const e=document.createElementNS(NS,"text");e.setAttribute("class",cl);e.textContent=t;gc.appendChild(e);const w=e.getComputedTextLength();e.remove();return w;};
+ // 混んでいる点から先に置く
+ const near=a=>pts.filter(q=>Math.hypot(q.x-a.x,q.y-a.y)<S*1.6).length;
+ const order=pts.slice().sort((a,b)=>near(b)-near(a));
+ for(const p of order){
+  const d=p.d,col=KC[kind(d)][0];
+  const cw=Math.max(S,meas(d.md,"md")+4,nar?0:meas(d.mk,"mk")+4),chh=S+(nar?LH:LH+MH)+4;
+  const g=S*0.18;
+  const cand=[[g,-chh/2],[-cw-g,-chh/2],[-cw/2,-chh-g],[-cw/2,g],[g,-chh+S/2],[g,-S/2],[-cw-g,-chh+S/2],[-cw-g,-S/2],[g,g],[-cw-g,g],[g,-chh-g],[-cw-g,-chh-g]];
+  // 置ける場所をすべて試し、線が短く、ほかの線やカードと交わらない場所を選ぶ
+  const segX=(a,b,c,d)=>{const o=(p,q,r)=>Math.sign((q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x));return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0;};
+  const segBox=(a,b,o)=>{for(let i=1;i<10;i++){const x=a.x+(b.x-a.x)*i/10,y=a.y+(b.y-a.y)*i/10;if(x>o.x1&&x<o.x2&&y>o.y1&&y<o.y2)return true;}return false;};
+  let best=null,bs=1e9;
+  const st=Math.max(4,S/6),R=S*5,cs=cand.map(([ox,oy])=>[ox,oy,0]);
+  for(let dx=-R;dx<=R;dx+=st)for(let dy=-R;dy<=R;dy+=st)cs.push([dx-cw/2,dy-chh/2,1]);
+  for(const [dx,dy,r] of cs){
+   const b={x1:p.x+dx,y1:p.y+dy,x2:p.x+dx+cw,y2:p.y+dy+chh};
+   if(b.x1<2||b.x2>iw-2||b.y1<2||b.y2>ih-2)continue;
+   if(boxes.some(o=>ov(o,{x1:b.x1-3,y1:b.y1-3,x2:b.x2+3,y2:b.y2+3})))continue;
+   const ix0=(b.x1+b.x2)/2-S/2,e={x:Math.min(Math.max(p.x,ix0),ix0+S),y:Math.min(Math.max(p.y,b.y1),b.y1+S)};
+   let sc0=Math.hypot(e.x-p.x,e.y-p.y)+r*4;
+   for(const l of segs)if(segX(p,e,l[0],l[1]))sc0+=400;
+   for(const o of boxes.slice(pts.length))if(segBox(p,e,o))sc0+=400;
+   for(const l of segs)if(segBox(l[0],l[1],b))sc0+=400;
+   for(const q of pts)if(q!==p&&segBox(p,e,{x1:q.x-5*K,y1:q.y-5*K,x2:q.x+5*K,y2:q.y+5*K}))sc0+=200;
+   if(sc0<bs){bs=sc0;best=b;}}
+  if(!best){const bx=Math.min(Math.max(p.x+g,2),iw-cw-2),by=Math.min(Math.max(p.y-chh/2,2),ih-chh-2);best={x1:bx,y1:by,x2:bx+cw,y2:by+chh};}
+  boxes.push(best);
+  const cx=(best.x1+best.x2)/2,ix=cx-S/2,iy=best.y1;
+  // 点からカードの写真の枠へ線
+  const tx=Math.min(Math.max(p.x,ix),ix+S),ty=Math.min(Math.max(p.y,iy),iy+S);
+  segs.push([{x:p.x,y:p.y},{x:tx,y:ty}]);
+  if(Math.hypot(tx-p.x,ty-p.y)>4*K)gl.insertAdjacentHTML("beforeend",`<line x1="${p.x}" y1="${p.y}" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="${1.5*K}"/>`);
+  gd.insertAdjacentHTML("beforeend",`<circle cx="${p.x}" cy="${p.y}" r="${4.5*K}" fill="${col}" stroke="#fff" stroke-width="${1.5*K}"/>`);
+  const img=PH.has(d.md)?`<image href="img/graph/${encodeURIComponent(d.md)}.jpg" x="${ix+3*K}" y="${iy+3*K}" width="${S-6*K}" height="${S-6*K}" preserveAspectRatio="xMidYMid meet"/>`:`<text x="${cx}" y="${iy+S/2+4}" text-anchor="middle" class="mk"${nar?` style="font-size:8.5px"`:""}>写真なし</text>`;
+  const dash=d.set?` stroke-dasharray="${6*K} ${4*K}"`:"";
+  gc.insertAdjacentHTML("beforeend",`<g class="pt" data-md="${esc(d.md)}" tabindex="0" role="button" aria-label="${esc(d.mk+" "+d.md)}"><rect x="${best.x1-2}" y="${best.y1-2}" width="${cw+4}" height="${chh+4}" rx="${6*K}" fill="#fff" fill-opacity=".92"/><rect class="frame" x="${ix}" y="${iy}" width="${S}" height="${S}" rx="${6*K}" fill="#fff" stroke="${col}" stroke-width="${2.5*K}"${dash}/>${img}${nar?"":`<text class="mk" x="${cx}" y="${iy+S+MH}" text-anchor="middle">${esc(d.mk)}</text>`}<text class="md" x="${cx}" y="${nar?iy+S+LH:iy+S+MH+LH}" text-anchor="middle">${esc(d.md)}</text></g>`);
+ }
+ svg.querySelectorAll(".pt").forEach(g=>{const d=D.find(x=>x.md===g.dataset.md);
+  const show=e=>{tip.innerHTML=`<b>${esc(d.mk)} ${esc(d.md)}</b>（${d.y?d.y+"年モデル":"工具の電池を使う"}${d.set?"・ファン付きセット":""}）<br>いちばん強い風：${esc(d.vT)}・${d.air}L/秒<br>${esc(d.mxT)}<br>重さ ${d.w?d.w+"g"+(d.wN?"（"+esc(d.wN)+"）":""):"—"}<br>${d.price?"値段 "+yen(d.price)+(d.pS?"（"+esc(d.pS)+(d.ref?"の店頭価格・紹介記事より）":"・12/23確認）"):"（楽天・Yahoo!の最安値・"+PAT+"）"):"バッテリーは別売り（工具と共用）"}${d.tool?"<br>写真はファン2個とケーブル（電池は工具用を使う）":""}${d.ref?"<br>※公式ストアの表記を写した紹介記事の数字":""}`;tip.style.opacity=1;
+   const r=g.getBoundingClientRect(),bx=e&&e.clientX!==undefined?e.clientX:r.right,by=e&&e.clientY!==undefined?e.clientY:r.top;
+   tip.style.left=Math.max(8,Math.min(bx+14,innerWidth-280))+"px";tip.style.top=Math.min(by+14,innerHeight-170)+"px";};
+  g.addEventListener("mousemove",show);g.addEventListener("focus",()=>show());g.addEventListener("click",show);
+  g.addEventListener("mouseleave",()=>tip.style.opacity=0);g.addEventListener("blur",()=>tip.style.opacity=0);});
+ const notes=[];
+ if(view==="last")notes.push("「いちばん強い風で動ける時間」は、自動で風が弱くなるまでの時間、または電池が切れるまでの時間です。","マキタは工具の電池を使うので、動く時間は電池の大きさで変わります（10時間は18V 6.0Ahのとき）。");
+ if(view==="price")notes.push("「バッテリーだけ」と「ファン付きセット」は値段の中身がちがうので、ボタンで分けています（充電器付きのバッテリーも「バッテリーだけ」に入れています）。","バートル・サンエス・空調服・桑和・村上被服は楽天・Yahoo!の最安値（"+PAT+"）。アイズ・クロダルマ・ミドリ安全は12月23日に1店で確かめた値段、ワークマンは店頭価格です。","マキタはバッテリーを工具と共用で別に買うので、値段のグラフには出していません。");
+ notes.push("風量は各メーカーの公表値で、はかり方が同じとはかぎりません。ほかのメーカーのファンと組み合わせると数字は変わります。","各メーカーから代表の1品番を選んでいます。ほかの品番は下の「表で見る」にあります。","数字の出どころ：各メーカーの公式サイト・カタログ・取扱説明書（2026年10月〜12月に確認）。ワークマン WZ4690 は公式ストアに今は載っていないため、公式ストアの表記を写した紹介記事の数字で、写真もありません。マキタの写真はファンとケーブル（バッテリーは工具用を使います）。");
+ document.getElementById("notes").innerHTML=notes.map(n=>`<li>${n}</li>`).join("");
+}
+document.getElementById("legend").innerHTML=["auto","keep"].map(k=>`<span><i class="sw" style="border-color:${KC[k][0]}"></i>${KC[k][1]}</span>`).join("")+`<span><i class="sw" style="border-color:#5f6368;border-style:dashed"></i>点線の枠＝ファン付きセット</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#5f6368"></i>点＝本当の位置（写真は線の先）</span>`;
+document.getElementById("tbl").innerHTML="<tr><th>メーカー</th><th>品番</th><th>風量</th><th>強い風の時間</th><th>重さ</th><th>値段</th></tr>"+D.map(d=>`<tr><td>${esc(d.mk)}</td><td class="${d.main?"main":""}">${esc(d.md)}${d.set?"（セット）":""}${d.main?"（グラフ）":""}</td><td>${d.air}L/秒</td><td>${d.mx==null?"—":fmtMin(d.mx)}</td><td>${d.w?d.w+"g":"—"}</td><td>${d.price?yen(d.price):"—"}</td></tr>`).join("");
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.v;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));tip.style.opacity=0;draw();}));
+document.querySelectorAll("input[name=pk]").forEach(r=>r.addEventListener("change",draw));
+document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===view));
+draw();
+// サイトに置いたときは、比較表と同じ prices.json から最新の値段を読み直す（読めなければ上の値のまま）。Amazonは時刻と注意書きの決まりがあるので使わない
+fetch("https://rnishiyama1010-jpg.github.io/kuchofuku-prices/prices.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{let n=0;for(const d of D){const r=j.items&&j.items[d.md];if(!r)continue;const c=["rakuten","yahoo"].map(k=>r[k]&&r[k].price).filter(Boolean);if(c.length){d.price=Math.min(...c);n++;}}
+ if(n){const t=new Date(new Date(j.updated).getTime()+9*3600e3);PAT=`${t.getUTCMonth()+1}/${t.getUTCDate()} ${t.getUTCHours()}:${String(t.getUTCMinutes()).padStart(2,"0")}時点`;draw();}}).catch(()=>{});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150);});
+}
+</script>
+</body>
+</html>
