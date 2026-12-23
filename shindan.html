@@ -75,20 +75,20 @@ h2{font-family:var(--display);color:var(--ink);font-size:24px;margin:0;line-heig
 </div>
 <script>
 const D=[
- {mk:"バートル",nm:"エアークラフト バッテリー",md:"AC10",vk:"30Vは約1時間→自動で23V",y:2026,v:30,vt:"30V / 23V / 16V / 9V",air:120,run:30,runN:"9V時",ch:"約4時間",w:405,p:13365,pN:"販売店",kind:"単品",cp:"AC10-1・AC10-2ファン",warn:"AC09-1・-2以前のファンは不可",q:"バートル AC10 バッテリー"},
- {mk:"バートル",nm:"エアークラフト バッテリー",md:"AC09",vk:"24Vは約1時間→自動で18V",y:2025,v:24,vt:"24V / 18V / 13V / 8V",air:105,run:30,runN:"8V時",ch:"約4時間",w:394,p:13190,pN:"販売店",kind:"単品",cp:"AC09・AC08系ファン",warn:"AC10-1・-2はAC320ケーブルで可",q:"バートル AC09 バッテリー"},
- {mk:"サンエス",nm:"空調風神服 JapanLabel 24V（Bluetooth対応）",md:"RD9690PJ",vk:"24Vはターボ約5分（通常は最大19V）",y:2026,v:24,vt:"24V〜9V（アプリで調整）",air:100,run:24,runN:"9V時",ch:"約3.5時間",w:345,p:20240,pN:"公式",kind:"充電器付",cp:"JapanLabel 24Vファン",tag:"日本製",q:"空調風神服 RD9690PJ"},
- {mk:"サンエス",nm:"空調風神服 JapanLabel 24V",md:"RD9691NJ",vk:"24Vはターボ約5分（通常は最大19V）",y:2026,v:24,vt:"24V / 19V / 15V / 12V / 8V",air:100,run:24,runN:"8V時",ch:"約3.5時間",w:345,p:18590,pN:"公式",kind:"充電器付",cp:"JapanLabel 24Vファン",tag:"日本製",q:"空調風神服 RD9691NJ"},
- {mk:"サンエス",nm:"空調風神服 GlobalLabel 30V",md:"RD9680G",vk:"30Vは約15分→24V約5分→自動で15V",y:2026,v:30,vt:"30V / 24V / 15V / 12V",air:108,run:15,runN:"12V時",ch:"約3.5時間",w:380,p:16280,pN:"公式",kind:"充電器付",cp:"GlobalLabelファン",warn:"風量は仕様表では約100L/秒",q:"空調風神服 RD9680G"},
- {mk:"サンエス",nm:"空調風神服 JapanLabel 12V",md:"RD9293NJ",y:2026,v:12,vt:"12V / 9V / 6V",air:68.3,run:22,runN:"6V時",ch:"約4時間",w:300,p:14740,pN:"公式",kind:"充電器付",cp:"JapanLabel 12Vファン",tag:"日本製",q:"空調風神服 RD9293NJ"},
- {mk:"サンエス",nm:"空調風神服 JapanLabel 24V（Bluetooth対応）",md:"RD9590PJ",vk:"24Vはターボ約5分（通常は最大15V）",y:2025,v:24,vt:"24V / 15V / 12V / 8V",air:100,run:24,runN:"8V時",ch:"約3.5時間",w:340,p:18590,pN:"公式",kind:"充電器付",cp:"JapanLabel 24Vファン",tag:"日本製",q:"空調風神服 RD9590PJ"},
- {mk:"株式会社空調服",nm:"空調服® スターターキット 25V",md:"SK25012K90",vk:"25Vで約2時間",y:2025,v:25,vt:"25V / 20V / 15V / 12V",air:103,run:16,runN:"12V時",ch:"約5.5時間",w:402,p:26334,pN:"直営店",kind:"ファン付きセット",cp:"25V系ファン（同梱）",tag:"ロングケーブル",q:"空調服 SK25012"},
- {mk:"株式会社空調服",nm:"空調服® バッテリー 25V",md:"BT25211",vk:"25Vで約2時間",y:2025,v:25,vt:"25V / 20V / 15V / 12V",air:103,run:16,runN:"12V時",ch:"約5.5時間",w:402,p:14080,pN:"販売店",kind:"単品",cp:"FA25112ファン",tag:"ライセンス各社対応",q:"空調服 BT25211"},
- {mk:"株式会社空調服",nm:"空調服® バッテリー 18V",md:"BT23211",vk:"18Vは20秒→16Vで4分40秒→自動で12V",y:2023,v:18,vt:"18V / 15V / 10V / 6V",air:106,run:24,runN:"6V時",ch:"約3時間",w:353,p:12100,pN:"販売店",kind:"単品",cp:"FA23112ファン",tag:"ライセンス各社対応",q:"空調服 BT23211"},
- {mk:"桑和",nm:"G.G. バッテリーセット 20V",md:"18302",vk:"20Vは約2分→自動で15V",y:2024,v:20,vt:"20V / 15V / 12V / 8V",air:97,run:32,runN:"8V時",ch:"約3.7時間",w:350,p:12650,pN:"販売店",kind:"充電器付",cp:"18301・18201・18001・18101系",warn:"19系USBデバイス不可",q:"桑和 18302 バッテリー"},
- {mk:"桑和",nm:"G.G. 16108機器セット 15V",md:"16108",y:2025,v:15,vt:"15V / 12V / 9V",air:80,run:24,runN:"9V時",ch:"約5時間",w:340,p:16500,pN:"販売店",kind:"ファン付きセット",cp:"G.G.専用",q:"桑和 16108"},
- {mk:"村上被服",nm:"鳳皇 バッテリーセット V30",md:"V3001",vk:"30Vのまま連続 約2時間30分",y:2026,v:30,vt:"30V / 19V / 17V / 15V / 12V",air:120,run:17,runN:"12V時",ch:"約4.5時間",w:470,p:13695,pN:"販売店",kind:"充電器付",cp:"V30・V28ファン",warn:"V28は30V不可・V19は非対応",tag:"USB同時出力",q:"鳳皇 V3001"},
- {mk:"村上被服",nm:"鳳皇 コンプリートセット 19V",md:"SV900",vk:"19Vは約30分→自動で12V",y:2026,v:19,vt:"19V / 15V / 12V / 8V",air:82,run:18,runN:"8V時",ch:"—",w:330,p:13178,pN:"販売店",kind:"ファン付きセット",cp:"SV900ファン（同梱）",warn:"充電用のUSB-C電源アダプターは別売り",tag:"USB-C充電",aq:"村上被服 SV900",q:"鳳皇 SV900"}
+ {mk:"バートル",nm:"エアークラフト バッテリー",md:"AC10",sv:30,sa:120,vk:"30Vは約1時間→自動で23V",y:2026,v:30,vt:"30V / 23V / 16V / 9V",air:120,run:30,runN:"9V時",ch:"約4時間",w:405,p:13365,pN:"販売店",kind:"単品",cp:"AC10-1・AC10-2ファン",warn:"AC09-1・-2以前のファンは不可",q:"バートル AC10 バッテリー"},
+ {mk:"バートル",nm:"エアークラフト バッテリー",md:"AC09",sv:24,sa:105,vk:"24Vは約1時間→自動で18V",y:2025,v:24,vt:"24V / 18V / 13V / 8V",air:105,run:30,runN:"8V時",ch:"約4時間",w:394,p:13190,pN:"販売店",kind:"単品",cp:"AC09・AC08系ファン",warn:"AC10-1・-2はAC320ケーブルで可",q:"バートル AC09 バッテリー"},
+ {mk:"サンエス",nm:"空調風神服 JapanLabel 24V（Bluetooth対応）",md:"RD9690PJ",sv:19,sa:80,vk:"24Vはターボ約5分（通常は最大19V）",y:2026,v:24,vt:"24V〜9V（アプリで調整）",air:100,run:24,runN:"9V時",ch:"約3.5時間",w:345,p:20240,pN:"公式",kind:"充電器付",cp:"JapanLabel 24Vファン",tag:"日本製",q:"空調風神服 RD9690PJ"},
+ {mk:"サンエス",nm:"空調風神服 JapanLabel 24V",md:"RD9691NJ",sv:19,sa:80,vk:"24Vはターボ約5分（通常は最大19V）",y:2026,v:24,vt:"24V / 19V / 15V / 12V / 9V",air:100,run:24,runN:"9V時",ch:"約3.5時間",w:345,p:18590,pN:"公式",kind:"充電器付",cp:"JapanLabel 24Vファン",tag:"日本製",q:"空調風神服 RD9691NJ"},
+ {mk:"サンエス",nm:"空調風神服 GlobalLabel 30V",md:"RD9680G",sv:15,sa:65,vk:"30Vは約15分→24V約5分→自動で15V",y:2026,v:30,vt:"30V / 24V / 15V / 12V",air:108,run:15,runN:"12V時",ch:"約3.5時間",w:380,p:16280,pN:"公式",kind:"充電器付",cp:"GlobalLabelファン",warn:"風量は仕様表では約100L/秒",q:"空調風神服 RD9680G"},
+ {mk:"サンエス",nm:"空調風神服 JapanLabel 12V",md:"RD9293NJ",sv:12,sa:68.3,y:2026,v:12,vt:"12V / 9V / 6V",air:68.3,run:22,runN:"6V時",ch:"約4時間",w:300,p:14740,pN:"公式",kind:"充電器付",cp:"JapanLabel 12Vファン",tag:"日本製",q:"空調風神服 RD9293NJ"},
+ {mk:"サンエス",nm:"空調風神服 JapanLabel 24V（Bluetooth対応）",md:"RD9590PJ",sv:15,sa:65,vk:"24Vはターボ約5分（通常は最大15V）",y:2025,v:24,vt:"24V / 15V / 12V / 8V",air:100,run:24,runN:"8V時",ch:"約3.5時間",w:340,p:18590,pN:"公式",kind:"充電器付",cp:"JapanLabel 24Vファン",tag:"日本製",q:"空調風神服 RD9590PJ"},
+ {mk:"株式会社空調服",nm:"空調服® スターターキット 25V",md:"SK25012K90",sv:25,sa:103,vk:"25Vで約2時間",y:2025,v:25,vt:"25V / 20V / 15V / 12V",air:103,run:16,runN:"12V時",ch:"約5.5時間",w:402,p:26334,pN:"直営店",kind:"ファン付きセット",cp:"25V系ファン（同梱）",tag:"ロングケーブル",q:"空調服 SK25012"},
+ {mk:"株式会社空調服",nm:"空調服® バッテリー 25V",md:"BT25211",sv:25,sa:103,vk:"25Vで約2時間",y:2025,v:25,vt:"25V / 20V / 15V / 12V",air:103,run:16,runN:"12V時",ch:"約5.5時間",w:402,p:14080,pN:"販売店",kind:"単品",cp:"FA25112ファン",tag:"ライセンス各社対応",q:"空調服 BT25211"},
+ {mk:"株式会社空調服",nm:"空調服® バッテリー 18V",md:"BT23211",sv:15,sa:90,vk:"18Vは20秒→16Vで4分40秒→自動で12V",y:2023,v:18,vt:"18V / 15V / 10V / 6V",air:106,run:24,runN:"6V時",ch:"約3時間",w:353,p:12100,pN:"販売店",kind:"単品",cp:"FA23112ファン",tag:"ライセンス各社対応",q:"空調服 BT23211"},
+ {mk:"桑和",nm:"G.G. バッテリーセット 20V",md:"18302",sv:15,sa:75,vk:"20Vは約2分→自動で15V",y:2024,v:20,vt:"20V / 15V / 12V / 8V",air:97,run:32,runN:"8V時",ch:"約3.7時間",w:350,p:12650,pN:"販売店",kind:"充電器付",cp:"18301・18201・18001・18101系",warn:"19系USBデバイス不可",q:"桑和 18302 バッテリー"},
+ {mk:"桑和",nm:"G.G. 16108機器セット 15V",md:"16108",sv:15,sa:80,y:2025,v:15,vt:"15V / 12V / 9V",air:80,run:24,runN:"9V時",ch:"約5時間",w:340,p:16500,pN:"販売店",kind:"ファン付きセット",cp:"G.G.専用",q:"桑和 16108"},
+ {mk:"村上被服",nm:"鳳皇 バッテリーセット V30",md:"V3001",sv:30,sa:120,vk:"30Vのまま連続 約2時間30分",y:2026,v:30,vt:"30V / 19V / 17V / 15V / 12V",air:120,run:17,runN:"12V時",ch:"約4.5時間",w:470,p:13695,pN:"販売店",kind:"充電器付",cp:"V30・V28ファン",warn:"V28は30V不可・V19は非対応",tag:"USB同時出力",q:"鳳皇 V3001"},
+ {mk:"村上被服",nm:"鳳皇 コンプリートセット 19V",md:"SV900",sv:19,sa:82,vk:"19Vは約30分→自動で12V",y:2026,v:19,vt:"19V / 15V / 12V / 8V",air:82,run:18,runN:"8V時",ch:"—",w:330,p:13178,pN:"販売店",kind:"ファン付きセット",cp:"SV900ファン（同梱）",warn:"充電用のUSB-C電源アダプターは別売り",tag:"USB-C充電",aq:"村上被服 SV900",q:"鳳皇 SV900"}
 ];
 
 const yen=n=>"¥"+n.toLocaleString("ja-JP");
@@ -119,8 +119,10 @@ const shopUrl=(d,site,fb)=>{const u=live(d)[site]&&live(d)[site].url;if(!u)retur
 const price=d=>(live(d).lowest||{}).price||d.p;
 function sitePrice(d,k){const x=live(d)[k];return x&&x.price?`<span class="bp">${yen(x.price)}${x.freeShipping?"":"<small>＋送料</small>"}</span>`:'<span class="bp go">価格を見る</span>';}
 const MAKERS=["バートル","サンエス","株式会社空調服","桑和","村上被服"];
-const ENV={hot:{l:"炎天下の屋外",f:d=>d.v>=24},shade:{l:"日陰や移動の多い屋外",f:d=>d.v>=18&&d.v<=25},indoor:{l:"屋内・倉庫",f:d=>d.v<=20}};
-const PRI={air:{l:"とにかく涼しく",k:d=>-(d.air??-1),why:d=>d.air?`最大風量 ${d.air}L/秒`:"風量は非公表"},
+// 判定は、30分以上続けて使える電圧（sv）と風量（sa）で行う。ターボなど短時間だけの最大値（v・air）は使わない
+// gap は条件の電圧帯からの離れ具合（0なら条件に合う）。同じメーカーに合う製品がないときは、いちばん近いものを出す
+const ENV={hot:{l:"炎天下の屋外",gap:d=>Math.max(0,24-d.sv)},shade:{l:"日陰や移動の多い屋外",gap:d=>Math.max(0,18-d.sv,d.sv-25)},indoor:{l:"屋内・倉庫",gap:d=>Math.max(0,d.sv-20)}};
+const PRI={air:{l:"とにかく涼しく",k:d=>-d.sa,why:d=>`30分以上続く風量 ${d.sa}L/秒（${d.sv}V時）`},
  run:{l:"一日しっかりもつ",k:d=>-(d.run??-1),why:d=>d.run?`最長 約${d.run}時間（${d.runN}）`:"稼働時間は非公表"},
  light:{l:"軽さ",k:d=>d.w??1e9,why:d=>d.w?`重さ 約${d.w}g`:"重さは非公表"},
  price:{l:"価格の安さ",k:d=>price(d),why:d=>`${HAS_AMZ?"Amazon・":""}楽天・Yahoo!の最安 ${yen(price(d))}${(live(d).lowest)?"":"〜（参考価格）"}`}};
@@ -140,7 +142,7 @@ function render(){
   if(c==="own")h=`<p class="q">Q${n}. 空調服のウェアやファンを、すでにお持ちですか？</p>`+opts([["have","持っている","手持ちのファンに合うバッテリーを探す"],["new","これから買う","ファン・ウェアもこれから選ぶ"]]);
   else if(c==="mk")h=`<p class="q">Q${n}. お持ちのウェア・ファンのメーカーは？</p>`+opts([...MAKERS.map(m=>[m,MKL[m],""]),["any","わからない","メーカーを問わず探す"]]);
   else if(c==="env")h=`<p class="q">Q${n}. 主な作業場所は？</p>`+opts([["hot","炎天下の屋外","建設・土木・農作業など"],["shade","日陰や移動の多い屋外","配送・設備点検など"],["indoor","屋内・倉庫","工場・倉庫・厨房など"]]);
-  else if(c==="pri")h=`<p class="q">Q${n}. いちばん重視するのは？</p>`+opts(Object.entries(PRI).map(([k,v])=>[k,v.l,{air:"風量が大きい順",run:"最長稼働時間が長い順",light:"軽い順",price:"最安値が安い順"}[k]]));
+  else if(c==="pri")h=`<p class="q">Q${n}. いちばん重視するのは？</p>`+opts(Object.entries(PRI).map(([k,v])=>[k,v.l,{air:"30分以上続く風量が大きい順",run:"最長稼働時間が長い順",light:"軽い順",price:"最安値が安い順"}[k]]));
   else h=result();
   S.innerHTML=h+nav();
   S.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{st[cur()]=b.dataset.v;render();}));
@@ -150,9 +152,9 @@ function back(){const s=seq().filter(k=>st[k]!==null);const k=s[s.length-1];st[k
 function result(){
   const mk=st.mk&&st.mk!=="any"?st.mk:null;
   let pool=D.filter(d=>!mk||d.mk===mk);
-  const byEnv=pool.filter(ENV[st.env].f);
-  let note="";
-  if(byEnv.length)pool=byEnv;else note=`${esc(MKL[mk]||"")}には「${esc(ENV[st.env].l)}」向けの電圧帯の製品がないため、同じメーカーの全製品から選びました。`;
+  const gap=ENV[st.env].gap,near=Math.min(...pool.map(gap));
+  pool=pool.filter(d=>gap(d)===near);
+  const note=near>0?`${esc(MKL[mk]||"")}には「${esc(ENV[st.env].l)}」の目安の電圧帯に合う製品がないため、条件に一番近い電圧の製品を選びました。`:"";
   const k=PRI[st.pri].k;
   pool=[...pool].sort((a,b)=>k(a)-k(b)||b.y-a.y).slice(0,3);
   const cards=pool.map((d,i)=>{
@@ -160,13 +162,13 @@ function result(){
       <span class="rank">候補 ${i+1}</span>
       <div><span class="mk">${esc(d.mk)}</span><span class="md">${esc(d.md)}</span><b class="nm">${esc(d.nm)}</b></div>
       <p class="why">${esc(PRI[st.pri].why(d))}</p>
-      <dl class="spec"><div><dt>電圧</dt><dd>${d.v}V${d.vk?`<small class="vk">${esc(d.vk)}</small>`:""}</dd></div><div><dt>風量</dt><dd>${d.air?d.air+"L/秒":"—"}</dd></div><div><dt>最長稼働</dt><dd>${d.run?d.run+"時間":"—"}</dd></div><div><dt>重さ</dt><dd>${d.w?d.w+"g":"—"}</dd></div></dl>
+      <dl class="spec"><div><dt>最大電圧</dt><dd>${d.v}V${d.vk?`<small class="vk">${esc(d.vk)}</small>`:""}</dd></div><div><dt>最大風量</dt><dd>${d.air?d.air+"L/秒":"—"}</dd></div><div><dt>最長稼働</dt><dd>${d.run?d.run+"時間":"—"}</dd></div><div><dt>重さ</dt><dd>${d.w?d.w+"g":"—"}</dd></div></dl>
       <p class="cp">対応：${esc(d.cp)}${d.warn?`<span class="warn">／${esc(d.warn)}</span>`:""}</p>
       <div class="shops">${amzBtn(d,d.q)}<a class="buy rakuten" href="${shopUrl(d,"rakuten",rkt)}" ${R}>楽天市場${sitePrice(d,"rakuten")}</a><a class="buy yahoo" href="${shopUrl(d,"yahoo",yhs)}" ${R}>Yahoo!${sitePrice(d,"yahoo")}</a></div>
     </article>`}).join("");
   const more=CTX==="article"?`<a href="https://www.stockmedia.biz/battery" target="_top">ファン付きウェア用バッテリーの最安値ページ</a>で全14製品を比べられます。会社でまとめて購入する方は、作業服通販<a href="https://x.gd/0n7uS" target="_blank" rel="nofollow sponsored noopener">「フクくる」</a>（PR）もご検討ください。`:`全14製品は<a href="https://www.stockmedia.biz/battery" target="_top">ファン付きウェア用バッテリーの最安値ページ（一覧表）</a>で比べられます。`;
   const own=mk?"お手持ちのファンの品番が「対応」に含まれるか、購入前にご確認ください。":"";
-  return `<p class="q">あなたへの候補</p>${note?`<p class="note">${note}</p>`:""}<div class="res">${cards}</div><p class="note">${own}${HAS_AMZ?"Amazon・":""}楽天市場・Yahoo!ショッピングの税込価格（送料別の場合あり）で、1日数回更新しています。${HAS_AMZ?"Amazonの価格は表示の時点のもので、購入時はAmazon.co.jpに表示される価格が適用されます。本サイト上で表示されるコンテンツの一部は、アマゾンジャパン合同会社またはその関連会社により提供されたものです。これらのコンテンツは「現状有姿」で提供されており、随時変更または削除される場合があります。":"Amazonの価格は販売ページでご確認ください。"}${more}</p>`;
+  return `<p class="q">あなたへの候補</p>${note?`<p class="note">${note}</p>`:""}<div class="res">${cards}</div><p class="note">電圧と風量は、30分以上続けて使える値で判定しています。${own}${HAS_AMZ?"Amazon・":""}楽天市場・Yahoo!ショッピングの税込価格（送料別の場合あり）で、1日数回更新しています。${HAS_AMZ?"Amazonの価格は表示の時点のもので、購入時はAmazon.co.jpに表示される価格が適用されます。本サイト上で表示されるコンテンツの一部は、アマゾンジャパン合同会社またはその関連会社により提供されたものです。これらのコンテンツは「現状有姿」で提供されており、随時変更または削除される場合があります。":"Amazonの価格は販売ページでご確認ください。"}${more}</p>`;
 }
 render();
 fetch(PRICE_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){LIVE=freshen(j.items);if(cur()==="done")render();}}).catch(()=>{});
