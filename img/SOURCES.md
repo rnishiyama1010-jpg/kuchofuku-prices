@@ -60,3 +60,28 @@
 | products/167.jpg | https://store.shopping.yahoo.co.jp/worktk/xb-167.html | 2色 |
 
 写真なし（メーカーロゴで代用表示）：ワークマン W9200A（公式オンラインストアに商品ページあり。写真はまだ載せていない）
+
+## ファン比較表（fan.html）の写真 `img/f/`
+
+2026-12-23 に各メーカー公式サイト・公式カタログ・公式ショップから取得し、240×240 の白背景にした。掲載はメーカーの許可済み。
+
+| ファイル | 掲載ページ | 備考 |
+|---|---|---|
+| AC10-1.jpg | https://burtle.jp/new_arrival/ss_ac10-1/ | ac10_1_col.jpg の下の色名を切った |
+| AC10-2.jpg | https://burtle.jp/new_arrival/ss_ac10-1/ | ac10_2_main.jpg（スパイダーレッド） |
+| IC10-1.jpg | https://burtle.jp/new_arrival/ss_ic10-1/ | ic10_1col.jpg の下の色名を切った |
+| FA25112.jpg | https://9229.co.jp/products/slug-products-4758/ | FA25112 のページのメイン画像 |
+| FA23112.jpg | https://9229.co.jp/products/fa23112/ | メイン画像（ファイル名は FA23111R70＝レッド） |
+| FA01012.jpg | https://9229.co.jp/products/fa01012/ | 4色並びの画像から黒の1個だけを切り出した |
+| FAN2400SPBB.jpg | https://9229.co.jp/products/fan2400/ | FAN2400SP_1_w5.jpg |
+| FAN2200.jpg | https://9229.co.jp/products/fan2200/ | FAN2200B.jpg（ブラック） |
+| RD9610PH.jpg / RD9620PH.jpg | https://sun-s.work/products/rd9610ph-rd9620ph | RD9610PH_S01 / RD9620PH_S01 |
+| RD9630H.jpg | https://sun-s.work/products/rd9630h | RD9630H_oki_02 |
+| RD9530H.jpg | https://sun-s.work/products/rd9530h | RD9530H_oki_1 |
+| RD9211H.jpg / RD9221H.jpg | https://sun-s.work/products/rd9211h-rd9221h | RD9211H_S01 / RD9221H_S01 |
+| RD9410PH.jpg / RD9420PH.jpg | https://sun-s.work/products/24v-fan | RD9410PH_oki_2 / RD9420PH_oki_2 |
+| V3002.jpg / V3012.jpg / SV922.jpg | https://hooh.jp/product/v3002/ ・ v3012/ ・ sv922/ | いずれも 20.ブラック。SV922 は下の色名を切った |
+| 18301.jpg / 18311.jpg | 桑和 2026春夏カタログ（net-sowa.co.jp のデジタルカタログ）P46 | 18301シリーズのファン正面。公式ショップは海外からの接続を拒否するためカタログから |
+| 16111.jpg | 同カタログ P44（16108 デバイスセット） | 元画像が 209px と小さい |
+| 90022.jpg / 90022C.jpg | https://izfr.co.jp/items/90022-90022c/ | 90022 ブラック / 90022C スクリームイエロー |
+| WE20-HP.jpg | https://ec.midori-anzen.com/（商品番号 31895119） | クールファン用 ハイパワーファン単体 WE20-HP |

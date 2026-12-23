@@ -217,7 +217,7 @@ const VOLTS=[["すべて",()=>true],["30V以上",v=>v>=30],["24〜28V",v=>v>=24&
 const st={mk:"すべて",vc:"すべて",sort:"air",only26:false};
 const maxAir=Math.max(...D.map(d=>d.air||0));
 const LOGO={"バートル":{f:"burtle.png"},"サンエス":{f:"sun-s.png"},"株式会社空調服":{f:"kuchofuku.svg"},"桑和":{f:"sowa.svg"},"村上被服":{f:"hooh.png"}};
-const PICS=new Set([]);
+const PICS=new Set(["AC10-1","AC10-2","IC10-1","FA25112","FA23112","FA01012","FAN2400SPBB","FAN2200","RD9610PH","RD9620PH","RD9630H","RD9530H","RD9211H","RD9221H","RD9410PH","RD9420PH","V3002","V3012","SV922","18301","18311","16111","90022","90022C","WE20-HP"]);
 const pk=d=>d.im||d.md;
 const lg=(d,c)=>{const l=LOGO[d.mk];return l?`<img class="${c}${l.dk?" dk":""}" src="img/logo/${l.f}" alt="${esc(d.mk)}のロゴ" loading="lazy">`:"";};
 const pic=d=>PICS.has(pk(d))?`<img class="pic" src="img/f/${pk(d)}.jpg" alt="${esc(d.mk+" "+d.md)}" width="76" height="76" loading="lazy">`:`<span class="pic nopic${(LOGO[d.mk]||{}).dk?" dk":""}" title="写真なし">${lg(d,"")||esc(CHIPLBL[d.mk]||d.mk)}</span>`;
