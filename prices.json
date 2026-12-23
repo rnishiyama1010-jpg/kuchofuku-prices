@@ -1,18 +1,10 @@
 {
- "updated": "2026-12-23T09:54:39+09:00",
+ "updated": "2026-12-23T15:47:37+09:00",
  "note": "Amazon（カート価格・取得時刻 amazon.at）・楽天市場・Yahoo!ショッピングの税込価格（楽天・Yahoo!は送料別の場合あり）。",
  "amazon": "ok",
  "items": {
   "AC10": {
-   "amazon": {
-    "price": 10700,
-    "url": "https://www.amazon.co.jp/dp/B0G62WHKDF?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
-    "shop": "Stock 合同会社",
-    "freeShipping": true,
-    "name": "BURTLE バートル エアークラフト2026年モデル 30Vリチウムイオンバッテリー マットブラック AC10 78 F | 現場で使いやすい実用的な着用感",
-    "asin": "B0G62WHKDF",
-    "at": "2026-12-23T09:51:47+09:00"
-   },
+   "amazon": null,
    "rakuten": {
     "price": 10700,
     "url": "https://item.rakuten.co.jp/worclo/burtle_ac10/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
@@ -28,7 +20,7 @@
     "name": "バートル バッテリー AC10 30V 2026年最新 京セラ製 急速充電 エアークラフト BURTLE aircraft"
    },
    "lowest": {
-    "site": "amazon",
+    "site": "rakuten",
     "price": 10700
    }
   },
@@ -40,7 +32,7 @@
     "freeShipping": true,
     "name": "[バートル] 24Vリチウムイオンバッテリー AC09 エアークラフト AIRCRAFT 京セラ製 2025年モデル 78マットブラック",
     "asin": "B0DY4P264R",
-    "at": "2026-12-23T09:51:55+09:00"
+    "at": "2026-12-23T15:42:44+09:00"
    },
    "rakuten": {
     "price": 11600,
@@ -69,7 +61,7 @@
     "freeShipping": true,
     "name": "【24Vバッテリー・充電器】 サンエス24Vバッテリーリチウムイオン 空調風神服 RD9690PJ 日本製 USBポート搭載 Bluetooth対応 難燃 PSE取得済",
     "asin": "B0H4TT2ZNF",
-    "at": "2026-12-23T09:52:03+09:00"
+    "at": "2026-12-23T15:42:52+09:00"
    },
    "rakuten": {
     "price": 13580,
@@ -98,7 +90,7 @@
     "freeShipping": true,
     "name": "[サンエス] 空調風神服 24V バッテリーセット RD9691NJ JL-2BN 日本製 Japan Label",
     "asin": "B0GV97X9HK",
-    "at": "2026-12-23T09:52:08+09:00"
+    "at": "2026-12-23T15:42:57+09:00"
    },
    "rakuten": {
     "price": 12800,
@@ -127,7 +119,7 @@
     "freeShipping": true,
     "name": "[サンエス] 空調風神服 30V バッテリーセット RD9680G グローバルレーベル",
     "asin": "B0GV8FYF9H",
-    "at": "2026-12-23T09:52:15+09:00"
+    "at": "2026-12-23T15:43:03+09:00"
    },
    "rakuten": {
     "price": 9900,
@@ -156,7 +148,7 @@
     "freeShipping": true,
     "name": "【RD9293NJ】 サンエス 空調風神服 12Vリチウムイオンバッテリーセット／Bluetooth 非対応モデル／日本製／オリジナルステッカー付",
     "asin": "B0GYDY1CRM",
-    "at": "2026-12-23T09:52:22+09:00"
+    "at": "2026-12-23T15:43:09+09:00"
    },
    "rakuten": {
     "price": 9800,
@@ -185,7 +177,7 @@
     "freeShipping": true,
     "name": "SUN-S(サンエス) 24V仕様リチウムイオンバッテリーセットJL-1 RD9590PJ",
     "asin": "B0DW2TJ179",
-    "at": "2026-12-23T09:52:30+09:00"
+    "at": "2026-12-23T15:43:17+09:00"
    },
    "rakuten": {
     "price": 13200,
@@ -235,7 +227,7 @@
     "freeShipping": true,
     "name": "[株式会社空調服] 空調服 バッテリー 25V (本体のみ) BT25211 小物",
     "asin": "B0DZFTT9YN",
-    "at": "2026-12-23T09:52:40+09:00"
+    "at": "2026-12-23T15:43:27+09:00"
    },
    "rakuten": {
     "price": 11223,
@@ -264,7 +256,7 @@
     "freeShipping": true,
     "name": "ジーベック 空調服１８Ｖバッテリー単品ＢＴ２３２１１－９９９－８８８ BT23211-999-888",
     "asin": "B0CS3M9MGB",
-    "at": "2026-12-23T09:52:47+09:00"
+    "at": "2026-12-23T15:43:33+09:00"
    },
    "rakuten": {
     "price": 9647,
@@ -275,8 +267,8 @@
    },
    "yahoo": {
     "price": 9552,
-    "url": "https://store.shopping.yahoo.co.jp/2kanajin/bt23211-xebec.html",
-    "shop": "カナジン 2号店",
+    "url": "https://store.shopping.yahoo.co.jp/toolking/bt23211-xebec.html",
+    "shop": "ツールキング",
     "freeShipping": false,
     "name": "ジーベック BT23211 バッテリー 本体 18V 999-888 空調服 XEBEC 小型便 在庫"
    },
@@ -314,7 +306,7 @@
     "freeShipping": true,
     "name": "[ソーワ] [桑和] ファン+15V バッテリーセット 16108 G.GROUND",
     "asin": "B0F1JLTF34",
-    "at": "2026-12-23T09:52:57+09:00"
+    "at": "2026-12-23T15:43:42+09:00"
    },
    "rakuten": {
     "price": 11429,
@@ -343,7 +335,7 @@
     "freeShipping": true,
     "name": "[村上被服] HOOH 快適ウェア 新型30Vバッテリーセット V3001 V30シリーズ 2026年型",
     "asin": "B0GRVB1RB7",
-    "at": "2026-12-23T09:53:02+09:00"
+    "at": "2026-12-23T15:43:47+09:00"
    },
    "rakuten": {
     "price": 12448,
@@ -372,7 +364,7 @@
     "freeShipping": true,
     "name": "[村上被服] HOOH 快適ウェア ファン+19Vバッテリーセット SV900 コンプリートセット 2026年型 21メタリックネイビー",
     "asin": "B0GRVLCDWB",
-    "at": "2026-12-23T09:53:08+09:00"
+    "at": "2026-12-23T15:43:53+09:00"
    },
    "rakuten": {
     "price": 9999,
@@ -401,7 +393,7 @@
     "freeShipping": true,
     "name": "FGA79000 電熱ベスト ブラックカモフラ L",
     "asin": "B0B7WPBPVC",
-    "at": "2026-12-23T09:53:14+09:00"
+    "at": "2026-12-23T15:44:00+09:00"
    },
    "rakuten": {
     "price": 5050,
@@ -424,13 +416,13 @@
   },
   "HV-FGA79010": {
    "amazon": {
-    "price": 5593,
-    "url": "https://www.amazon.co.jp/dp/B0HJWBZYWR?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
-    "shop": "WORK SUPPLY",
+    "price": 5422,
+    "url": "https://www.amazon.co.jp/dp/B0HKCZXB3Z?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "Stock 合同会社",
     "freeShipping": true,
-    "name": "[自重堂] Z-DRAGON 防寒着 FEVER GEAR FGA79010 ヒーター内蔵電熱ベスト EL 40アーミーグリーン",
-    "asin": "B0HJWBZYWR",
-    "at": "2026-12-23T09:53:19+09:00"
+    "name": "[自重堂] Z-DRAGON 防寒着 FEVER GEAR FGA79010 ヒーター内蔵電熱ベスト EL 43レッド",
+    "asin": "B0HKCZXB3Z",
+    "at": "2026-12-23T15:44:05+09:00"
    },
    "rakuten": {
     "price": 5050,
@@ -459,7 +451,7 @@
     "freeShipping": true,
     "name": "自重堂 FGA20000 電熱ベスト ブラックカモフラ M",
     "asin": "B0B7WRFNVD",
-    "at": "2026-12-23T09:53:25+09:00"
+    "at": "2026-12-23T15:44:11+09:00"
    },
    "rakuten": {
     "price": 4950,
@@ -488,7 +480,7 @@
     "freeShipping": true,
     "name": "ＦＥＶＥＲＧＥＡＲ 電熱インナーベスト ネ－ビ－ Ｍ FGA20010-011-M",
     "asin": "B0B7WPW7RT",
-    "at": "2026-12-23T09:53:32+09:00"
+    "at": "2026-12-23T15:44:17+09:00"
    },
    "rakuten": {
     "price": 5180,
@@ -517,7 +509,7 @@
     "freeShipping": true,
     "name": "[ワークル] BURTLE バートル 2026年 秋冬 サーモクラフト電熱パッド ＆ サーモベスト セット 防水 防風 撥水 防寒 ヒーター 発熱 暖かい 作業着 作業服 3274 TC501 (75.レスキューオレンジ, XL)",
     "asin": "B0HJ4PB8JX",
-    "at": "2026-12-23T09:53:38+09:00"
+    "at": "2026-12-23T15:44:23+09:00"
    },
    "rakuten": {
     "price": 9890,
@@ -546,7 +538,7 @@
     "freeShipping": true,
     "name": "BURTLE バートル ヒーターベスト(ユニセックス) 秋冬用 グレイカモ 3214 77 L",
     "asin": "B0CDPSCM3M",
-    "at": "2026-12-23T09:53:44+09:00"
+    "at": "2026-12-23T15:44:29+09:00"
    },
    "rakuten": {
     "price": 1999,
@@ -575,7 +567,7 @@
     "freeShipping": true,
     "name": "サンエス SUN-S 防寒 EH32490 EXHEAT エクスヒート カーボンヒート ベスト 3：ネイビー M",
     "asin": "B0DJQHH9YC",
-    "at": "2026-12-23T09:53:51+09:00"
+    "at": "2026-12-23T15:44:35+09:00"
    },
    "rakuten": {
     "price": 9900,
@@ -690,11 +682,11 @@
    "amazon": {
     "price": 3386,
     "url": "https://www.amazon.co.jp/dp/B09LXJVVM9?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
-    "shop": "武蔵野ユニフォーム※12/26～1/3冬期休業",
+    "shop": "武蔵野ユニフォーム※12/26～1/4冬期休業",
     "freeShipping": true,
     "name": "[武蔵野ユニフォーム] 村上被服 インナーヒートベスト 単品 作業服 作業着 秋冬 軽量 防風 電熱 保温 防寒 メンズ 鳳皇 HOOH エコバッグ付〈025-1077-エコ〉(20-ブラック, LL)",
     "asin": "B09LXJVVM9",
-    "at": "2026-12-23T09:54:20+09:00"
+    "at": "2026-12-23T15:45:04+09:00"
    },
    "rakuten": {
     "price": 2475,
@@ -717,13 +709,13 @@
   },
   "HV-CV202D": {
    "amazon": {
-    "price": 16881,
-    "url": "https://www.amazon.co.jp/dp/B0814W1QXC?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "price": 17455,
+    "url": "https://www.amazon.co.jp/dp/B0814VRBG3?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
     "shop": "Amazon.co.jp",
     "freeShipping": true,
-    "name": "[マキタ] 暖房ベスト2019-2020モデル サイズL バッテリ・充電器別売 CV202DZ",
-    "asin": "B0814W1QXC",
-    "at": "2026-12-23T09:54:26+09:00"
+    "name": "マキタ 暖房ベスト2019-2020モデル サイズM バッテリ・充電器別売 CV202DZ",
+    "asin": "B0814VRBG3",
+    "at": "2026-12-23T15:45:10+09:00"
    },
    "rakuten": {
     "price": 15730,
@@ -734,10 +726,10 @@
    },
    "yahoo": {
     "price": 15463,
-    "url": "https://store.shopping.yahoo.co.jp/kabutechno/cv202dzs.html",
+    "url": "https://store.shopping.yahoo.co.jp/kabutechno/cv202dzl.html",
     "shop": "kabutechno",
     "freeShipping": false,
-    "name": "マキタ CV202DZ(Sサイズ) (本体のみ) 10.8V/14.4V/18V充電式暖房ベスト バッテリ・ケーブルユニットB別売■安心の純正/新品■"
+    "name": "マキタ CV202DZ(Lサイズ) (本体のみ) 10.8V/14.4V/18V充電式暖房ベスト バッテリ・ケーブルユニットB別売■安心の純正/新品■"
    },
    "lowest": {
     "site": "yahoo",
@@ -752,7 +744,7 @@
     "freeShipping": true,
     "name": "[ジーベック] 防寒服 ヒーター内蔵ベスト(単品) 167 電熱 作業服 M 90クロ",
     "asin": "B09HMCYHFW",
-    "at": "2026-12-23T09:54:33+09:00"
+    "at": "2026-12-23T15:45:16+09:00"
    },
    "rakuten": {
     "price": 5406,
@@ -763,14 +755,709 @@
    },
    "yahoo": {
     "price": 5870,
-    "url": "https://store.shopping.yahoo.co.jp/season-tk/xb-167.html",
-    "shop": "作業着 空調服&防寒着Season-TK",
+    "url": "https://store.shopping.yahoo.co.jp/worktk/xb-167.html",
+    "shop": "作業服・空調服・医療白衣のWorkTK",
     "freeShipping": true,
     "name": "ヒーター内蔵ベスト ヒートベスト 服単品 ジーベック ポリエステル 防風 保温 防寒 秋冬 XEBEC xb-167"
    },
    "lowest": {
     "site": "amazon",
     "price": 5366
+   }
+  },
+  "F-AC10-1": {
+   "amazon": {
+    "price": 12540,
+    "url": "https://www.amazon.co.jp/dp/B0H6J7P2NS?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "A1 ショップ【3300円以上で全国送料無料】※一部送料無料もございます",
+    "freeShipping": true,
+    "name": "バートル ファンユニット AC10-1-35-F ブラック AC10-1-35-F",
+    "asin": "B0H6J7P2NS",
+    "at": "2026-12-23T15:45:24+09:00"
+   },
+   "rakuten": {
+    "price": 7975,
+    "url": "https://item.rakuten.co.jp/paneru/m3-ac10-1/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "パネル王国 楽天市場店",
+    "freeShipping": true,
+    "name": "ポイント最大47.5倍 在庫あり・即納【2026年モデル】AC10 AC10-1 エアークラフト専用ファンユニット エアークラフト用ファン ブラック 2026最新モデル 春夏用 m3-ac10-1【バートル】 BOSS■"
+   },
+   "yahoo": {
+    "price": 7975,
+    "url": "https://store.shopping.yahoo.co.jp/hazaway-shop/m3-ac10-1.html",
+    "shop": "パネル王国",
+    "freeShipping": true,
+    "name": "在庫あり・即納 2026年モデル AC10 AC10-1 エアークラフト専用ファンユニット エアークラフト用ファン ブラック 2026最新モデル 春夏用 m3-ac10-1 バートル"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 7975
+   }
+  },
+  "F-AC10-2": {
+   "amazon": {
+    "price": 13365,
+    "url": "https://www.amazon.co.jp/dp/B0G6JPQSTR?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "32s SUNNYS サニーズ",
+    "freeShipping": true,
+    "name": "[エアークラフト] [ＡＩＲ ＣＲＡＦＴ] 2026年モデル 30V バートル BURTLE バッテリー ファン セット 【AC10】【AC10-2】 カラーファン ファン付きウェア用 空調 作業服 リチウムイオンバッテリー オリジナル説明書付 (96.メタリックレッド[バッテリー単品])",
+    "asin": "B0G6JPQSTR",
+    "at": "2026-12-23T15:45:28+09:00"
+   },
+   "rakuten": {
+    "price": 8680,
+    "url": "https://item.rakuten.co.jp/one-derfulshop/s-b0gnmvtddn-20260804/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "OnederfulShop",
+    "freeShipping": true,
+    "name": "[バートル] ファンユニット AC10-2 エアークラフト AIRCRAFT 京セラ製 2026年モデル 64アーバンブラック"
+   },
+   "yahoo": null,
+   "lowest": {
+    "site": "rakuten",
+    "price": 8680
+   }
+  },
+  "F-IC10-1": {
+   "amazon": {
+    "price": 23760,
+    "url": "https://www.amazon.co.jp/dp/B0FC1W5CCZ?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "作業服・事務服・ユニフォーム通販U-style",
+    "freeShipping": true,
+    "name": "[BURTLE] バートル アイスクラフトベスト（ペルチェベスト） IC101S Fサイズ ハンカチ付き",
+    "asin": "B0FC1W5CCZ",
+    "at": "2026-12-23T15:45:35+09:00"
+   },
+   "rakuten": {
+    "price": 18000,
+    "url": "https://item.rakuten.co.jp/benkeionlinestore/ic101/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "弁慶オンラインストア",
+    "freeShipping": false,
+    "name": "【平日12時までの注文で即日出荷】【エコバッグ付】BURTLE バートル ICECRAFT IC101 アイスクラフト（ペルチェ） Fサイズ XLサイズ 空調ウエア 熱中症対策 夏用 涼しい 目玉 2025SS 春夏"
+   },
+   "yahoo": {
+    "price": 26730,
+    "url": "https://store.shopping.yahoo.co.jp/season-tk/bt-fanbt4.html",
+    "shop": "作業着 空調服&防寒着Season-TK",
+    "freeShipping": true,
+    "name": "(2026年30V新作) バートル 30Vペルチェファンセット 春夏 メンズ レディース 空調作業服 エアークラフト おしゃれ BURTLE (AC10＋IC10-1) 即日出荷 bt-fanbt4"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 18000
+   }
+  },
+  "F-FA25112": {
+   "amazon": {
+    "price": 7040,
+    "url": "https://www.amazon.co.jp/dp/B0DZFR7VTB?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "作業服・事務服のミチオショップ",
+    "freeShipping": true,
+    "name": "[株式会社空調服] 空調服 ワンタッチ ファン 25V 専用 (2個セット) FA25112 小物 K90ブラック",
+    "asin": "B0DZFR7VTB",
+    "at": "2026-12-23T15:45:40+09:00"
+   },
+   "rakuten": {
+    "price": 6325,
+    "url": "https://item.rakuten.co.jp/akibaoo-r/hm002357296/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "あきばお〜楽天市場支店",
+    "freeShipping": false,
+    "name": "【アイトス】アイトス 865992 FA25112K50 空調服 ○R ワンタッチ ファン 25V グレー2個 グレー F"
+   },
+   "yahoo": {
+    "price": 6359,
+    "url": "https://store.shopping.yahoo.co.jp/akibaoo/4580628533938.html",
+    "shop": "あきばおー ヤフーショップ",
+    "freeShipping": false,
+    "name": "アイトス 865991 FA25112K90 空調服 ○R ワンタッチ ファン 25V ブラック2個 ブラック F"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 6325
+   }
+  },
+  "F-FA23112": {
+   "amazon": {
+    "price": 5720,
+    "url": "https://www.amazon.co.jp/dp/B0D5CYTKFH?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "クーセレクトショップ",
+    "freeShipping": true,
+    "name": "空調服 R ワンタッチファン ブラック(2個) FA23112K90",
+    "asin": "B0D5CYTKFH",
+    "at": "2026-12-23T15:45:46+09:00"
+   },
+   "rakuten": {
+    "price": 4950,
+    "url": "https://item.rakuten.co.jp/akibaoo-r/hm002357290/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "あきばお〜楽天市場支店",
+    "freeShipping": false,
+    "name": "【アイトス】アイトス 865967 FA23112K90 空調服 ○R ワンタッチ ファン 18V ブラック2個 ブラック F"
+   },
+   "yahoo": {
+    "price": 5039,
+    "url": "https://store.shopping.yahoo.co.jp/akibaoo/4580628526404.html",
+    "shop": "あきばおー ヤフーショップ",
+    "freeShipping": false,
+    "name": "アイトス 865967 FA23112K90 空調服 ○R ワンタッチ ファン 18V ブラック2個 ブラック F"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 4950
+   }
+  },
+  "F-FA01012": {
+   "amazon": {
+    "price": 2998,
+    "url": "https://www.amazon.co.jp/dp/B0DB5V9HXM?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "サンクトエブリ(迅速かつ丁寧な対応を心がけて)",
+    "freeShipping": true,
+    "name": "ジーベック 空調服 ケーブル【BT01411/FA01012シリーズ専用】 ※生産終了品のため在庫限り",
+    "asin": "B0DB5V9HXM",
+    "at": "2026-12-23T15:45:52+09:00"
+   },
+   "rakuten": {
+    "price": 4050,
+    "url": "https://item.rakuten.co.jp/akibaoo-r/hm002518590/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "あきばお〜楽天市場支店",
+    "freeShipping": false,
+    "name": "【アイトス】アイトス 865955 FA01012R70 空調服 ○R ワンタッチ ファン 14.4V対応 レッド2個 レッド F"
+   },
+   "yahoo": {
+    "price": 4050,
+    "url": "https://store.shopping.yahoo.co.jp/akibaoo/4548413187124.html",
+    "shop": "あきばおー ヤフーショップ",
+    "freeShipping": false,
+    "name": "アイトス 865957 FA01012K70 空調服 ○R ワンタッチ ファン 14.4V対応 チャコールグレー2個 チャコールグレー F"
+   },
+   "lowest": {
+    "site": "amazon",
+    "price": 2998
+   }
+  },
+  "F-FAN2400SPBB": {
+   "amazon": {
+    "price": 3980,
+    "url": "https://www.amazon.co.jp/dp/B087TL89JL?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "Ａ＆Ｆオンラインショップ",
+    "freeShipping": true,
+    "name": "空調服製 ワンタッチパワーファン FAN2400SPBB ブラック×ブルー（2個入）",
+    "asin": "B087TL89JL",
+    "at": "2026-12-23T15:45:58+09:00"
+   },
+   "rakuten": {
+    "price": 3687,
+    "url": "https://item.rakuten.co.jp/akibaoo-r/hm000772154/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "あきばお〜楽天市場支店",
+    "freeShipping": false,
+    "name": "【空調服】空調服(R) FAN2400SPBB ワンタッチファン 2個 ブラック×ブルー"
+   },
+   "yahoo": {
+    "price": 4059,
+    "url": "https://store.shopping.yahoo.co.jp/akibaoo/4580628510663.html",
+    "shop": "あきばおー ヤフーショップ",
+    "freeShipping": false,
+    "name": "空調服(R) FAN2400SPBB ワンタッチファン 2個 ブラック×ブルー"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 3687
+   }
+  },
+  "F-FAN2200": {
+   "amazon": {
+    "price": 2609,
+    "url": "https://www.amazon.co.jp/dp/B0794TZH8Z?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "Amazon.co.jp",
+    "freeShipping": true,
+    "name": "FAN2200B 空調服 ﾜﾝﾀｯﾁﾌｧﾝ ﾌﾞﾗｯｸ(2個入)",
+    "asin": "B0794TZH8Z",
+    "at": "2026-12-23T15:46:03+09:00"
+   },
+   "rakuten": {
+    "price": 3087,
+    "url": "https://item.rakuten.co.jp/akibaoo-r/hm000771798/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "あきばお〜楽天市場支店",
+    "freeShipping": false,
+    "name": "【空調服】空調服 FAN2200B ワンタッチファン ブラック(2個入り)"
+   },
+   "yahoo": {
+    "price": 3060,
+    "url": "https://store.shopping.yahoo.co.jp/akibaoo/4573210837064.html",
+    "shop": "あきばおー ヤフーショップ",
+    "freeShipping": false,
+    "name": "空調服 FAN2200G ワンタッチファン グレー(2個入り)"
+   },
+   "lowest": {
+    "site": "amazon",
+    "price": 2609
+   }
+  },
+  "F-RD9610PH": {
+   "amazon": {
+    "price": 6490,
+    "url": "https://www.amazon.co.jp/dp/B0H5PSBCP2?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "monilo(モニロ)公式オンラインストア",
+    "freeShipping": true,
+    "name": "サンエス 空調風神服 ファン ななめタイプ 24V 日本製 RD9610PH JapanLabel",
+    "asin": "B0H5PSBCP2",
+    "at": "2026-12-23T15:46:09+09:00"
+   },
+   "rakuten": {
+    "price": 4870,
+    "url": "https://item.rakuten.co.jp/teradaya2nd/kjm-4g-204-5/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "大阪寺田や",
+    "freeShipping": true,
+    "name": "● サンエス 空調風神服 RD9610PH 24Vハイパワーファンセット SUN-S"
+   },
+   "yahoo": {
+    "price": 5200,
+    "url": "https://store.shopping.yahoo.co.jp/cocoterracemore/icn-acb-002461135.html",
+    "shop": "イチネンネットmore",
+    "freeShipping": false,
+    "name": "(あすつく) サンエス:２４Ｖハイパワーファンセット RD9610PH 熱中症対策 熱中症 空調風神服??  ファンセット  ななめタイプ"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 4870
+   }
+  },
+  "F-RD9620PH": {
+   "amazon": {
+    "price": 5800,
+    "url": "https://www.amazon.co.jp/dp/B0H4LJVTV5?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "ダイユーエイト【「在庫あり」表示の商品は祝日も発送しております-土日は休みです-】",
+    "freeShipping": true,
+    "name": "[サンエス] 空調風神服 24V仕様ファンセット(フラットタイプ) RD9620PH (ブラック フリー)",
+    "asin": "B0H4LJVTV5",
+    "at": "2026-12-23T15:46:15+09:00"
+   },
+   "rakuten": {
+    "price": 4600,
+    "url": "https://item.rakuten.co.jp/ezaki-g/fzn-rd9620ph/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "EZAKI NET GOLF",
+    "freeShipping": false,
+    "name": "アタックベース 正規品 空調風神服対応 JAPAN LABEL 24V仕様ファンセット(フラットタイプ) 「 日本製 RD9620PH 」サンエス 2026新製品 【当店在庫品】"
+   },
+   "yahoo": {
+    "price": 4600,
+    "url": "https://store.shopping.yahoo.co.jp/ezaki-g/fzn-rd9620ph.html",
+    "shop": "EZAKI NET GOLF",
+    "freeShipping": false,
+    "name": "アタックベース 正規品 空調風神服対応 JAPAN LABEL 24V仕様ファンセット(フラットタイプ) 「 日本製 RD9620PH 」サンエス 2026新製品"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 4600
+   }
+  },
+  "F-RD9630H": {
+   "amazon": {
+    "price": 5060,
+    "url": "https://www.amazon.co.jp/dp/B0GV8S2PHH?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "WORK SUPPLY",
+    "freeShipping": true,
+    "name": "[サンエス] 空調風神服 30Vファンセット RD9630H グローバルレーベル",
+    "asin": "B0GV8S2PHH",
+    "at": "2026-12-23T15:46:21+09:00"
+   },
+   "rakuten": {
+    "price": 4980,
+    "url": "https://item.rakuten.co.jp/kaitekimizu/rd9630h/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "快適水空館",
+    "freeShipping": false,
+    "name": "半年保証 SUN-S サンエス RD9630H 空調風神服 GlobalLabel 30V対応 ファン ケーブルセット フラットタイプ スピンロック 最大風量約108L/sec メーカー保証付"
+   },
+   "yahoo": {
+    "price": 4980,
+    "url": "https://store.shopping.yahoo.co.jp/cocoterracemore/icn-acb-002461138.html",
+    "shop": "イチネンネットmore",
+    "freeShipping": false,
+    "name": "(あすつく) サンエス:３０Ｖファンセット RD9630H 熱中症対策 熱中症 サンエス  空調風神服??  スピンロックファン  フラットタイプ"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 4980
+   }
+  },
+  "F-RD9530H": {
+   "amazon": {
+    "price": 5929,
+    "url": "https://www.amazon.co.jp/dp/B0DW2G1JQN?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "Amazon.co.jp",
+    "freeShipping": true,
+    "name": "SUN-S(サンエス) 空調風神服用 2025年専用モデル RD9530H 24V仕様 ファンセットGL-1(海外製)",
+    "asin": "B0DW2G1JQN",
+    "at": "2026-12-23T15:46:27+09:00"
+   },
+   "rakuten": {
+    "price": 5280,
+    "url": "https://item.rakuten.co.jp/aruyan/4537065699079/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "あるYAN",
+    "freeShipping": true,
+    "name": "[新品] サンエス 空調風神服 ファンセット GL-1 RD9530H 24V仕様 2025年モデル"
+   },
+   "yahoo": {
+    "price": 5940,
+    "url": "https://store.shopping.yahoo.co.jp/michioshop/305rd9530h.html",
+    "shop": "ミチオショップYahoo!店",
+    "freeShipping": true,
+    "name": "空調風神服 24Vファンセット RD9530H グローバルレーベル サンエス 2025年型[即日発送]"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 5280
+   }
+  },
+  "F-RD9211H": {
+   "amazon": {
+    "price": 5500,
+    "url": "https://www.amazon.co.jp/dp/B0H4L9RYBS?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "ユニフォームショップにしみ",
+    "freeShipping": true,
+    "name": "[サンエス] 空調風神服 12V仕様ファンセット(斜めタイプ) RD9211H (ブラック フリー)",
+    "asin": "B0H4L9RYBS",
+    "at": "2026-12-23T15:46:33+09:00"
+   },
+   "rakuten": {
+    "price": 5943,
+    "url": "https://item.rakuten.co.jp/hcvalor-eshop/vh-4537065722371/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ホームセンターバロー 楽天市場店",
+    "freeShipping": true,
+    "name": "空調風神服 RD9211H ハイパワーファンセット(12V仕様 ななめファン) サイズ:F 雑貨 空調機器 ファン サンエス"
+   },
+   "yahoo": {
+    "price": 5836,
+    "url": "https://store.shopping.yahoo.co.jp/hcvalor/vh-4537065722371.html",
+    "shop": "ホームセンターバローYahoo!店",
+    "freeShipping": true,
+    "name": "空調風神服 RD9211H ハイパワーファンセット(12V仕様 ななめファン) サイズ:F 雑貨 空調機器 ファン サンエス"
+   },
+   "lowest": {
+    "site": "amazon",
+    "price": 5500
+   }
+  },
+  "F-RD9221H": {
+   "amazon": {
+    "price": 6480,
+    "url": "https://www.amazon.co.jp/dp/B0H4LG2Y23?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "ダイユーエイト【「在庫あり」表示の商品は祝日も発送しております-土日は休みです-】",
+    "freeShipping": true,
+    "name": "[サンエス] 空調風神服 12V仕様ファンセット(フラットタイプ) RD9221H (ブラック フリー)",
+    "asin": "B0H4LG2Y23",
+    "at": "2026-12-23T15:46:38+09:00"
+   },
+   "rakuten": {
+    "price": 5943,
+    "url": "https://item.rakuten.co.jp/hcvalor-eshop/vh-4537065722388/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ホームセンターバロー 楽天市場店",
+    "freeShipping": true,
+    "name": "空調風神服 RD9221H フラットハイパワーファンセット(12V仕様 フラットファン) サイズ:F 雑貨 空調機器 ファン サンエス"
+   },
+   "yahoo": {
+    "price": 5836,
+    "url": "https://store.shopping.yahoo.co.jp/hcvalor/vh-4537065722388.html",
+    "shop": "ホームセンターバローYahoo!店",
+    "freeShipping": true,
+    "name": "空調風神服 RD9221H フラットハイパワーファンセット(12V仕様 フラットファン) サイズ:F 雑貨 空調機器 ファン サンエス"
+   },
+   "lowest": {
+    "site": "yahoo",
+    "price": 5836
+   }
+  },
+  "F-RD9410PH": {
+   "amazon": {
+    "price": 5473,
+    "url": "https://www.amazon.co.jp/dp/B0CW2TZWDR?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "Amazon.co.jp",
+    "freeShipping": true,
+    "name": "サンエス(SUN-S) 24V仕様ファンセット(ななめタイプ) ハイパワーファン2個＋ケーブル1本 RD9410PH",
+    "asin": "B0CW2TZWDR",
+    "at": "2026-12-23T15:46:45+09:00"
+   },
+   "rakuten": {
+    "price": 6380,
+    "url": "https://item.rakuten.co.jp/ichinennet-plus/r-0021-0888/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "RideOne(ライドワン)",
+    "freeShipping": false,
+    "name": "サンエス 空調風神服 24V バッテリーRD9590PJ (※ファンなし)、対応ファンRD9410PH RD9420PH (※バッテリーなし)、メーカー保証 PSE適合 電気用品安全法 適格 安心 日本 国内 空調服 空調風神服 冷却服 冷房服"
+   },
+   "yahoo": {
+    "price": 6380,
+    "url": "https://store.shopping.yahoo.co.jp/cocoterrace/icn-acb-001695349.html",
+    "shop": "RECOROOM",
+    "freeShipping": true,
+    "name": "【あすつく】サンエス 空調風神服24V対応ハイパワーファンセット（ナナメ）（ファンのみ） RD9410PH"
+   },
+   "lowest": {
+    "site": "amazon",
+    "price": 5473
+   }
+  },
+  "F-RD9420PH": {
+   "amazon": {
+    "price": 5497,
+    "url": "https://www.amazon.co.jp/dp/B0CW2VMVSG?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "誠蒼ストア",
+    "freeShipping": true,
+    "name": "サンエス(SUN-S) 24V仕様ファンセット(フラットタイプ) ハイパワーファン2個＋ケーブル1本 RD9420PH",
+    "asin": "B0CW2VMVSG",
+    "at": "2026-12-23T15:46:50+09:00"
+   },
+   "rakuten": {
+    "price": 5715,
+    "url": "https://item.rakuten.co.jp/hcvalor-eshop/vh-4537065687328/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ホームセンターバロー 楽天市場店",
+    "freeShipping": true,
+    "name": "空調風神服 RD9420PH 空調風神服 VOLTCOOL対応 24V仕様 フラットファンセット 2024年モデル サイズ:F 雑貨 空調機器 ファン サンエス"
+   },
+   "yahoo": {
+    "price": 5612,
+    "url": "https://store.shopping.yahoo.co.jp/hcvalor/vh-4537065687328.html",
+    "shop": "ホームセンターバローYahoo!店",
+    "freeShipping": true,
+    "name": "空調風神服 RD9420PH 空調風神服 VOLTCOOL対応 24V仕様 フラットファンセット 2024年モデル サイズ:F 雑貨 空調機器 ファン サンエス"
+   },
+   "lowest": {
+    "site": "amazon",
+    "price": 5497
+   }
+  },
+  "F-V3002": {
+   "amazon": {
+    "price": 6270,
+    "url": "https://www.amazon.co.jp/dp/B0GVD5VGL5?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "まもる君(インボイス対応)",
+    "freeShipping": true,
+    "name": "[まもる君] 村上被服 鳳皇 HOOH 快適ウェア用ファンセット ブラック V3002 V30シリーズ 2026年モデル 洗えるファン 強力 扇風機 EFウェア 作業着 熱中症対策",
+    "asin": "B0GVD5VGL5",
+    "at": "2026-12-23T15:46:56+09:00"
+   },
+   "rakuten": {
+    "price": 5979,
+    "url": "https://item.rakuten.co.jp/akarica/ed6051705/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "アカリカ",
+    "freeShipping": false,
+    "name": "HOOH 快適ウェア用ファンセット V3002 村上被服 ブラック 30V対応 2入 2個セット ハイパワー 高出力 19V対応 ファン付きウェア用 空調ウェア用 IP54 防塵防滴 静音 耐久 熱中症対策 暑さ対策 夏 作業着 作業服"
+   },
+   "yahoo": {
+    "price": 6270,
+    "url": "https://store.shopping.yahoo.co.jp/sunwork/681-v3002.html",
+    "shop": "作業服・鳶服・安全靴のサンワーク",
+    "freeShipping": true,
+    "name": "鳳皇 HOOH 快適ウェア用 ファンケーブルセット 熱中症対策 作業服 春夏用 男女兼用 V3002 村上被服 作業着 F-F【2026春夏新作】"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 5979
+   }
+  },
+  "F-V3012": {
+   "amazon": {
+    "price": 3795,
+    "url": "https://www.amazon.co.jp/dp/B0GRV5Y4KB?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "作業服・事務服のミチオショップ",
+    "freeShipping": true,
+    "name": "[村上被服] HOOH 快適ウェア用 ファン単体（1個） V3012 V30シリーズ 2026年型 20ブラック",
+    "asin": "B0GRV5Y4KB",
+    "at": "2026-12-23T15:47:00+09:00"
+   },
+   "rakuten": {
+    "price": 3471,
+    "url": "https://item.rakuten.co.jp/first34/hooh-v3012/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ファーストギア",
+    "freeShipping": false,
+    "name": "＼村上被服｜まとめ買いクーポン対象商品／村上被服(HOOH) V3012 快適ウェア用ファン1個 (付属品無し) ファン単品 V30シリーズ用"
+   },
+   "yahoo": {
+    "price": 3619,
+    "url": "https://store.shopping.yahoo.co.jp/workshop-tamai/hooh-v3012.html",
+    "shop": "ワークショップタマイ",
+    "freeShipping": false,
+    "name": "HOOH 快適ウェア V3012 快適ウェア用 ファン 単品"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 3471
+   }
+  },
+  "F-SV922": {
+   "amazon": null,
+   "rakuten": {
+    "price": 4900,
+    "url": "https://item.rakuten.co.jp/moushotaisaku/ktw26d-sv922/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "猛暑対策",
+    "freeShipping": false,
+    "name": "【19V】HOOH 快適ウェア SV922 快適ウェア用ファン2個セット2026年モデル19ボルト"
+   },
+   "yahoo": {
+    "price": 5500,
+    "url": "https://store.shopping.yahoo.co.jp/sunwork/681-sv922.html",
+    "shop": "作業服・鳶服・安全靴のサンワーク",
+    "freeShipping": true,
+    "name": "【2026春夏新作】 鳳皇 HOOH 快適ウェア用ファンセット(ファン2個) 作業服 春夏用 男女兼用 SV922 村上被服 作業着 F-F"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 4900
+   }
+  },
+  "F-18301": {
+   "amazon": {
+    "price": 6798,
+    "url": "https://www.amazon.co.jp/dp/B0CY4XZ8BZ?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "作業服・事務服のミチオショップ",
+    "freeShipping": true,
+    "name": "[桑和] ファンセット 18301 G.GROUND 2024年型",
+    "asin": "B0CY4XZ8BZ",
+    "at": "2026-12-23T15:47:09+09:00"
+   },
+   "rakuten": {
+    "price": 5159,
+    "url": "https://item.rakuten.co.jp/akibaoo-r/hm002354249/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "あきばお〜楽天市場支店",
+    "freeShipping": false,
+    "name": "【桑和】桑和 18301 EFベスト用ファンセット"
+   },
+   "yahoo": {
+    "price": 5850,
+    "url": "https://store.shopping.yahoo.co.jp/u2global/18301.html",
+    "shop": "U2GLOBAL",
+    "freeShipping": false,
+    "name": "SOWA 桑和 2024年 新作 18301 ファンセット"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 5159
+   }
+  },
+  "F-18311": {
+   "amazon": null,
+   "rakuten": {
+    "price": 2551,
+    "url": "https://item.rakuten.co.jp/workwearfit-r/sowa-18311/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ワークフィットR 楽天市場店",
+    "freeShipping": false,
+    "name": "SOWA 桑和 18311 18311　ファン単品 作業服 作業着 仕事着 かっこいい ワークウェア 制服"
+   },
+   "yahoo": {
+    "price": 2551,
+    "url": "https://store.shopping.yahoo.co.jp/wr-shop/sowa-18311.html",
+    "shop": "ワークウエイト",
+    "freeShipping": false,
+    "name": "SOWA 桑和 18311 １８３１１ ファン単品 作業服 作業着 仕事着 かっこいい"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 2551
+   }
+  },
+  "F-16111": {
+   "amazon": null,
+   "rakuten": {
+    "price": 2421,
+    "url": "https://item.rakuten.co.jp/work-s01/s07004000-000000-16111-01/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ワークエス",
+    "freeShipping": false,
+    "name": "SOWA ソーワ 桑和 16111 ファン単品 ワークウェア 作業着 作業服 セール中！！"
+   },
+   "yahoo": {
+    "price": 2430,
+    "url": "https://store.shopping.yahoo.co.jp/kanamono1/kuchows753.html",
+    "shop": "安全靴・作業着・防寒着のワークストリート金物一番",
+    "freeShipping": true,
+    "name": "SOWA 桑和 空調作業服 作業着 ファン単品 16111"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 2421
+   }
+  },
+  "F-90022": {
+   "amazon": {
+    "price": 6160,
+    "url": "https://www.amazon.co.jp/dp/B0H5VN6DPG?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "武蔵野ユニフォーム※12/26～1/4冬期休業",
+    "freeShipping": true,
+    "name": "[武蔵野ユニフォーム] アイズフロンティア I'z 2026年 ファンセット 90022 単品 32V対応最大風量約1051L/秒 AIR CYCLONE I'ZFRONTIER <016-90022>",
+    "asin": "B0H5VN6DPG",
+    "at": "2026-12-23T15:47:21+09:00"
+   },
+   "rakuten": {
+    "price": 5673,
+    "url": "https://item.rakuten.co.jp/work-s01/i07004000-000000-90022-01/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ワークエス",
+    "freeShipping": false,
+    "name": "アイズフロンティア I'Z FRONTIER 90022 A．C．C．ファンセット（32V用）F ワークウェア 作業着 作業服 セール中！！"
+   },
+   "yahoo": {
+    "price": 6160,
+    "url": "https://store.shopping.yahoo.co.jp/vivashop/20208869.html",
+    "shop": "ビバホーム オンライン ヤフー店",
+    "freeShipping": true,
+    "name": "I'Z FRONTIER アイズフロンティア 90022 A.C.C.ファンセット 32V ブラック 90022 ブラック ビバホーム"
+   },
+   "lowest": {
+    "site": "rakuten",
+    "price": 5673
+   }
+  },
+  "F-90022C": {
+   "amazon": {
+    "price": 6160,
+    "url": "https://www.amazon.co.jp/dp/B0GHXSVD5R?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "弁慶 オンラインストア",
+    "freeShipping": true,
+    "name": "アイズフロンティア 2026年 春夏 32V対応 ファンセット 空調 デバイス 作業着 作業服 熱中症対策 ファン 単品 90022 90022C (05.ブラック, F)",
+    "asin": "B0GHXSVD5R",
+    "at": "2026-12-23T15:47:27+09:00"
+   },
+   "rakuten": {
+    "price": 6160,
+    "url": "https://item.rakuten.co.jp/auc-michio/305iz90022/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ミチオショップ",
+    "freeShipping": false,
+    "name": "【大感謝祭☆最大1000円オフ】[即日発送]アイズフロンティア A.C.C.ファンセット 90022/90022C 32V対応 EFデバイス 2026年モデル"
+   },
+   "yahoo": {
+    "price": 7150,
+    "url": "https://store.shopping.yahoo.co.jp/oosumi-marutake/iz90022c.html",
+    "shop": "作業服 キノウェアショップ",
+    "freeShipping": false,
+    "name": "アイズフロンティア 90022C A.C.C.ファンセット・I'Zパッケージ 空調ウェア EFウェア I'Z FRONTIER"
+   },
+   "lowest": {
+    "site": "amazon",
+    "price": 6160
+   }
+  },
+  "F-WE20-HP": {
+   "amazon": {
+    "price": 10054,
+    "url": "https://www.amazon.co.jp/dp/B0B86V9SS5?tag=stockmedia-22&linkCode=osi&th=1&psc=1",
+    "shop": "ミドリ安全株式会社（年末休業12/26～1/4）当社発送は一律450円※メール便・沖縄県・離島除く",
+    "freeShipping": true,
+    "name": "[ミドリ安全] クールファン用 ハイパワー ファン単体 WE20-HP ファン",
+    "asin": "B0B86V9SS5",
+    "at": "2026-12-23T15:47:33+09:00"
+   },
+   "rakuten": {
+    "price": 10054,
+    "url": "https://item.rakuten.co.jp/midorianzen/31895119/?rafcid=wsc_i_is_be0a2312-29f9-4fff-9b0e-cc441259db22",
+    "shop": "ミドリ安全 楽天市場店",
+    "freeShipping": false,
+    "name": "ミドリ安全 クールファン用 ハイパワー ファン単体 WE20-HP ファン"
+   },
+   "yahoo": {
+    "price": 10054,
+    "url": "https://store.shopping.yahoo.co.jp/midorianzen-com/31895119.html",
+    "shop": "ミドリ安全.com Yahoo!ショッピング店",
+    "freeShipping": false,
+    "name": "ミドリ安全 クールファン用 ハイパワー ファン単体 WE20-HP ファン"
+   },
+   "lowest": {
+    "site": "amazon",
+    "price": 10054
    }
   }
  }
