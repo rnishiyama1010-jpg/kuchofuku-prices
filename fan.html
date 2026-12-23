@@ -153,7 +153,7 @@ td.name{width:40%}
           <option value="weight">軽い順（ファン1個）</option>
         </select>
       </label>
-      <label class="toggle" for="only26"><input type="checkbox" id="only26"> 2026年モデルのみ</label>
+      <label class="toggle" for="only26"><input type="checkbox" id="only26"> 2026年・2027年モデルのみ</label>
       <span class="count"><b id="cnt">0</b> 件</span>
     </div>
 
@@ -185,8 +185,15 @@ td.name{width:40%}
 <script>
 // air: 最大風量L/秒（ファン2個・airNのバッテリーで）, v: 合うバッテリーの最大電圧, w: ファン1個の重さg, n: 入数, p: 参考価格（税込）
 const D=[
+ {id:"F-AC11-1",mk:"バートル",nm:"エアークラフト ファンユニット（2027年 34V）",md:"AC11-1",y:2027,v:34,air:130,airN:"AC11・34V時（45分で自動25V）",n:"2個＋ケーブル",w:119,col:"ブラック",cp:"AC11",warn:"今までのバッテリー・ファンとの組み合わせは未発表（2026年12月時点）",tag:"予約受付中・発売日未定",p:12500,q:"バートル AC11-1"},
+ {id:"F-AC11-2",mk:"バートル",nm:"エアークラフト ファンユニット（2027年 34V・カラー）",md:"AC11-2",y:2027,v:34,air:130,airN:"AC11・34V時（45分で自動25V）",n:"2個＋ケーブル",w:119,col:"6色（メタリックレッド・メタリックブラック・メタリックゴールド・パイソングリーン・マイアミブルー・ナルドグレー）",cp:"AC11",warn:"今までのバッテリー・ファンとの組み合わせは未発表（2026年12月時点）",tag:"予約受付中・発売日未定",p:13500,q:"バートル AC11-2"},
  {id:"F-AC10-1",mk:"バートル",nm:"エアークラフト ファンユニット",md:"AC10-1",y:2026,v:30,air:120,airN:"AC10・30V時（1時間で自動23V）",n:"2個＋ケーブル",w:112,col:"1色",cp:"AC10（AC09以前の電池はファンケーブルAC320で可）",p:13200,q:"バートル AC10-1"},
- {id:"F-AC10-2",mk:"バートル",nm:"エアークラフト ファンユニット",md:"AC10-2",y:2026,v:30,air:120,airN:"AC10・30V時（1時間で自動23V）",n:"2個＋ケーブル",w:112,col:"6色",cp:"AC10（AC09以前の電池はファンケーブルAC320で可）",p:14300,q:"バートル AC10-2"},
+ {id:"F-AC10-2-70",mk:"バートル",nm:"エアークラフト ファンユニット（スパイダーレッド）",md:"AC10-2",im:"AC10-2-70",y:2026,v:30,air:120,airN:"AC10・30V時（1時間で自動23V）",n:"2個＋ケーブル",w:112,col:"70.スパイダーレッド",cp:"AC10（AC09以前の電池はファンケーブルAC320で可）",p:14300,q:"バートル AC10-2 スパイダーレッド"},
+ {id:"F-AC10-2-90",mk:"バートル",nm:"エアークラフト ファンユニット（ハニーピンク）",md:"AC10-2",im:"AC10-2-90",y:2026,v:30,air:120,airN:"AC10・30V時（1時間で自動23V）",n:"2個＋ケーブル",w:112,col:"90.ハニーピンク",cp:"AC10（AC09以前の電池はファンケーブルAC320で可）",p:14300,q:"バートル AC10-2 ハニーピンク"},
+ {id:"F-AC10-2-67",mk:"バートル",nm:"エアークラフト ファンユニット（マーリン）",md:"AC10-2",im:"AC10-2-67",y:2026,v:30,air:120,airN:"AC10・30V時（1時間で自動23V）",n:"2個＋ケーブル",w:112,col:"67.マーリン",cp:"AC10（AC09以前の電池はファンケーブルAC320で可）",p:14300,q:"バートル AC10-2 マーリン"},
+ {id:"F-AC10-2-99",mk:"バートル",nm:"エアークラフト ファンユニット（オーシャンブルー）",md:"AC10-2",im:"AC10-2-99",y:2026,v:30,air:120,airN:"AC10・30V時（1時間で自動23V）",n:"2個＋ケーブル",w:112,col:"99.オーシャンブルー",cp:"AC10（AC09以前の電池はファンケーブルAC320で可）",p:14300,q:"バートル AC10-2 オーシャンブルー"},
+ {id:"F-AC10-2-64",mk:"バートル",nm:"エアークラフト ファンユニット（アーバンブラック）",md:"AC10-2",im:"AC10-2-64",y:2026,v:30,air:120,airN:"AC10・30V時（1時間で自動23V）",n:"2個＋ケーブル",w:112,col:"64.アーバンブラック",cp:"AC10（AC09以前の電池はファンケーブルAC320で可）",p:14300,q:"バートル AC10-2 アーバンブラック"},
+ {id:"F-AC10-2-72",mk:"バートル",nm:"エアークラフト ファンユニット（メタリックゴールド）",md:"AC10-2",im:"AC10-2-72",y:2026,v:30,air:120,airN:"AC10・30V時（1時間で自動23V）",n:"2個＋ケーブル",w:112,col:"72.メタリックゴールド",cp:"AC10（AC09以前の電池はファンケーブルAC320で可）",p:14300,q:"バートル AC10-2 メタリックゴールド"},
  {id:"F-IC10-1",mk:"バートル",nm:"アイスクラフト ペルチェファンユニット",md:"IC10-1",y:2026,v:30,air:60,airN:"AC10・30V時",n:"2個＋ケーブル",w:220,col:"1色",cp:"AC10のみ",tag:"ペルチェ −23℃",p:29700,q:"バートル IC10-1"},
  {id:"F-FA25112",mk:"株式会社空調服",nm:"空調服® 25V ワンタッチファン",md:"FA25112",y:2025,v:25,air:103,airN:"BT25211・25V時（約2時間）",n:"2個",w:null,col:"ブラック・グレー・ブルー",cp:"BT25211専用",tag:"ライセンス各社の服に対応",p:7040,q:"空調服 FA25112"},
  {id:"F-FA23112",mk:"株式会社空調服",nm:"空調服® 18V ワンタッチファン",md:"FA23112",y:2023,v:18,air:106,airN:"BT23211・18Vターボ時（20秒）",n:"2個",w:98,col:"ブラック・グレー・レッド",cp:"BT23211専用",tag:"ライセンス各社の服に対応",p:5720,q:"空調服 FA23112"},
@@ -217,7 +224,7 @@ const VOLTS=[["すべて",()=>true],["30V以上",v=>v>=30],["24〜28V",v=>v>=24&
 const st={mk:"すべて",vc:"すべて",sort:"air",only26:false};
 const maxAir=Math.max(...D.map(d=>d.air||0));
 const LOGO={"バートル":{f:"burtle.png"},"サンエス":{f:"sun-s.png"},"株式会社空調服":{f:"kuchofuku.svg"},"桑和":{f:"sowa.svg"},"村上被服":{f:"hooh.png"}};
-const PICS=new Set(["AC10-1","AC10-2","IC10-1","FA25112","FA23112","FA01012","FAN2400SPBB","FAN2200","RD9610PH","RD9620PH","RD9630H","RD9530H","RD9211H","RD9221H","RD9410PH","RD9420PH","V3002","V3012","SV922","18301","18311","16111","90022","90022C","WE20-HP"]);
+const PICS=new Set(["AC10-1","AC10-2-70","AC10-2-90","AC10-2-67","AC10-2-99","AC10-2-64","AC10-2-72","IC10-1","FA25112","FA23112","FA01012","FAN2400SPBB","FAN2200","RD9610PH","RD9620PH","RD9630H","RD9530H","RD9211H","RD9221H","RD9410PH","RD9420PH","V3002","V3012","SV922","18301","18311","16111","90022","90022C","WE20-HP"]);
 const pk=d=>d.im||d.md;
 const lg=(d,c)=>{const l=LOGO[d.mk];return l?`<img class="${c}${l.dk?" dk":""}" src="img/logo/${l.f}" alt="${esc(d.mk)}のロゴ" loading="lazy">`:"";};
 const pic=d=>PICS.has(pk(d))?`<img class="pic" src="img/f/${pk(d)}.jpg" alt="${esc(d.mk+" "+d.md)}" width="76" height="76" loading="lazy">`:`<span class="pic nopic${(LOGO[d.mk]||{}).dk?" dk":""}" title="写真なし">${lg(d,"")||esc(CHIPLBL[d.mk]||d.mk)}</span>`;
@@ -263,7 +270,7 @@ function chips(el,list,key){
   });
 }
 function tags(d){
-  let t=d.y===2026?'<span class="tag new">2026年モデル</span>':(d.y?'<span class="tag">'+d.y+'年モデル</span>':'');
+  let t=d.y>=2026?'<span class="tag new">'+d.y+'年モデル</span>':(d.y?'<span class="tag">'+d.y+'年モデル</span>':'');
   if(d.tag)t+='<span class="tag">'+esc(d.tag)+'</span>';
   return '<div class="tags">'+t+'</div>';
 }
@@ -271,7 +278,7 @@ const cpH=d=>`<span class="compat">合うバッテリー：${esc(d.cp)}${d.warn?
 const airH=d=>d.air?`${d.air} L/秒<span class="sub">${esc(d.airN)}</span>`:"—";
 function rowsData(){
   const vf=VOLTS.find(x=>x[0]===st.vc)[1];
-  let r=D.filter(d=>(st.mk==="すべて"||d.mk===st.mk)&&vf(d.v)&&(!st.only26||d.y===2026));
+  let r=D.filter(d=>(st.mk==="すべて"||d.mk===st.mk)&&vf(d.v)&&(!st.only26||d.y>=2026));
   const k={air:d=>-(d.air??-1),weight:d=>d.w??1e9,price:d=>(live(d).lowest||{}).price||d.p}[st.sort];
   return r.sort((a,b)=>k(a)-k(b));
 }
