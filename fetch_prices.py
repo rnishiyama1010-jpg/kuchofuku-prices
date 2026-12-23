@@ -37,6 +37,8 @@ AMZ_TOKEN_URLS = {"3.1": "https://api.amazon.com/auth/o2/token", "3.2": "https:/
 # 参考価格からこの範囲を外れる結果は、付属品やウェア込みセットとみなして除外する
 FLOOR, CEIL = 0.6, 1.6
 COMMON_NG = ["中古", "新古", "未使用品", "【未使用】", "USED", "箱無し", "フルセット", "ブルゾン", "ジャケット", "ベスト付", "訳あり", "ジャンク", "互換", "保護フィルム", "交換用ケーブルのみ"]
+# ファン単体（id が F- の製品）は、バッテリーや服とのセット品を除く
+FAN_NG = ["バッテリーセット", "ファンバッテリー", "バッテリーファン", "ファンなし", "バッテリー付", "バッテリー+", "+バッテリー", "スターターキット", "フルセット", "ウェア付", "服付"]
 # 中古品を主に扱う店は除外する
 NG_SHOPS = ["質屋", "質店", "セカンドストリート", "2nd STREET", "ボーダレス", "BORDERLESS", "ブックオフ", "ハードオフ", "トレジャーファクトリー"]
 
@@ -68,7 +70,7 @@ def matches(name, p):
         return False
     if p["any"] and not any(norm(t) in n for t in p["any"]):
         return False
-    for t in p["ng"] + COMMON_NG:
+    for t in p["ng"] + COMMON_NG + (FAN_NG if p["id"].startswith("F-") else []):
         nt = norm(t)
         # 型番のNGは「型番そのもの」が別型番の一部として出るのを防ぐ
         if nt and nt in n and not any(nt == norm(m) for m in p["must"]):
@@ -115,14 +117,14 @@ def amazon_token():
     return AMZ_TOKEN["v"]
 
 
-# ファン込みのセットが正しい製品（比較表の kind が「ファン付きセット」）。電熱ベスト（HV-）はファンと無関係
+# ファン込みのセットが正しい製品（比較表の kind が「ファン付きセット」）。電熱ベスト（HV-）はファンと無関係、ファン単体（F-）はファンそのもの
 AMZ_FAN_SETS = ("SK25012K90", "16108", "SV900")
 
 
 def amz_fan_set(title, p):
     """バッテリー単体の製品に、ファンとのセット品が紛れているか。
     「ファン付き作業服用」「ファン取付可能な」などの用途の説明は除いてから、ファンの語が残るかで見る。"""
-    if p["id"] in AMZ_FAN_SETS or p["id"].startswith("HV-"):
+    if p["id"] in AMZ_FAN_SETS or p["id"].startswith(("HV-", "F-")):
         return False
     t = re.sub(r"ファン(付|取付|取り付|対応)", "", unicodedata.normalize("NFKC", title or ""))
     return "ファン" in t
