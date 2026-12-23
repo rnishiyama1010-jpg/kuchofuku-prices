@@ -68,7 +68,7 @@
 | ファイル | 掲載ページ | 備考 |
 |---|---|---|
 | AC10-1.jpg | https://burtle.jp/new_arrival/ss_ac10-1/ | ac10_1_col.jpg の下の色名を切った |
-| AC10-2.jpg | https://burtle.jp/new_arrival/ss_ac10-1/ | ac10_2_main.jpg（スパイダーレッド） |
+| AC10-2-70/90/67/99/64/72.jpg | https://burtle.jp/new_arrival/ss_ac10-1/ | ac10_2_col.jpg（6色の一覧）から色ごとに切り出し、色名の文字は切った |
 | IC10-1.jpg | https://burtle.jp/new_arrival/ss_ic10-1/ | ic10_1col.jpg の下の色名を切った |
 | FA25112.jpg | https://9229.co.jp/products/slug-products-4758/ | FA25112 のページのメイン画像 |
 | FA23112.jpg | https://9229.co.jp/products/fa23112/ | メイン画像（ファイル名は FA23111R70＝レッド） |
@@ -84,4 +84,5 @@
 | 18301.jpg / 18311.jpg | 桑和 2026春夏カタログ（net-sowa.co.jp のデジタルカタログ）P46 | 18301シリーズのファン正面。公式ショップは海外からの接続を拒否するためカタログから |
 | 16111.jpg | 同カタログ P44（16108 デバイスセット） | 元画像が 209px と小さい |
 | 90022.jpg / 90022C.jpg | https://izfr.co.jp/items/90022-90022c/ | 90022 ブラック / 90022C スクリームイエロー |
+| （AC11-1・AC11-2） | — | 2027年モデル。公式サイトに写真がまだないため写真なし（ロゴを表示） |
 | WE20-HP.jpg | https://ec.midori-anzen.com/（商品番号 31895119） | クールファン用 ハイパワーファン単体 WE20-HP |
