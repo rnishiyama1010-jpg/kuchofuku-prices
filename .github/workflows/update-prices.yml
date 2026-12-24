@@ -1,45 +1,29 @@
-name: 最安値の毎日更新
+name: 探索（バートル服のグラフのリンク、ブランチ burtle-link-probe）
 
 on:
-  schedule:
-    # 1日4回（日本時間 6:00・12:00・18:00・0:00 予定。実際は数時間遅れることがある）
-    # Amazonのデータは24時間を超えて使えない規約のため、遅れても24時間以内に入れ替わるよう回数を増やしている
-    - cron: "0 21,3,9,15 * * *"
-  workflow_dispatch: {}      # Actions 画面から手動でも実行できる
+  workflow_dispatch: {}
 
 permissions:
   contents: write
-  issues: write
-
-concurrency:
-  group: update-prices
-  cancel-in-progress: false
 
 jobs:
-  update:
+  probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 価格を取得
+      - name: 探す
         env:
           RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
-          AMAZON_CREDENTIAL_ID: ${{ secrets.AMAZON_CREDENTIAL_ID }}
-          AMAZON_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREDENTIAL_SECRET }}
-          AMAZON_CREDENTIAL_VERSION: ${{ secrets.AMAZON_CREDENTIAL_VERSION }}
-        run: python fetch_prices.py
-      - name: 変更があれば保存
+        run: python probe/burtle_links.py
+      - name: 保存
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add prices.json diagnostics.json
-          git diff --cached --quiet || git commit -m "最安値を更新 $(TZ=Asia/Tokyo date '+%F %H:%M')"
+          git add probe/burtle_links.json
+          git diff --cached --quiet || git commit -m "探索結果 burtle links"
           git push
-      - name: 値下がりのお知らせ（alerts.json の金額を切ったら Issue）
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python check_alerts.py
