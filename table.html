@@ -185,8 +185,13 @@ td .sub{display:block;font-family:var(--sans);font-size:11.5px;color:var(--mute)
 <script>
 // air: 最大風量L/秒, run: 最長稼働h, w: 重量g, p: 最安価格(税込), v: 最大電圧
 const D=[
- {mk:"バートル",nm:"エアークラフト バッテリー",md:"AC11",vk:"34Vは約45分→自動で25V",y:2027,v:34,vt:"34V / 25V / 17V / 10V",air:130,run:30,runN:"10V時",ch:"約4時間",w:null,p:13000,pN:"販売店",kind:"単品",cp:"AC11-1・AC11-2ファン",warn:"今までのファンとの組み合わせは未発表（2026年12月時点）",tag:"予約受付中・発売日未定",q:"バートル AC11 バッテリー"},
- {mk:"バートル",nm:"エアークラフト バッテリー",md:"AC10",vk:"30Vは約1時間→自動で23V",y:2026,v:30,vt:"30V / 23V / 16V / 9V",air:120,run:30,runN:"9V時",ch:"約4時間",w:405,p:13365,pN:"販売店",kind:"単品",cp:"AC10-1・AC10-2ファン",warn:"AC09-1・-2以前のファンは不可",q:"バートル AC10 バッテリー"},
+ {id:"AC11-16",mk:"バートル",nm:"エアークラフト バッテリー（パイソングリーン）",md:"AC11",im:"AC11-16",col:"16.パイソングリーン",vk:"34Vは約45分→自動で25V",y:2027,v:34,vt:"34V / 25V / 17V / 10V",air:130,run:30,runN:"10V時",ch:"約4時間",w:null,p:13000,pN:"販売店",kind:"単品",cp:"AC11-1・AC11-2ファン",warn:"今までのファンとの組み合わせは未発表（2026年12月時点）",tag:"予約受付中・発売日未定",q:"バートル AC11 バッテリー パイソングリーン"},
+ {id:"AC11-39",mk:"バートル",nm:"エアークラフト バッテリー（メタリックブラック）",md:"AC11",im:"AC11-39",col:"39.メタリックブラック",vk:"34Vは約45分→自動で25V",y:2027,v:34,vt:"34V / 25V / 17V / 10V",air:130,run:30,runN:"10V時",ch:"約4時間",w:null,p:13000,pN:"販売店",kind:"単品",cp:"AC11-1・AC11-2ファン",warn:"今までのファンとの組み合わせは未発表（2026年12月時点）",tag:"予約受付中・発売日未定",q:"バートル AC11 バッテリー メタリックブラック"},
+ {id:"AC11-72",mk:"バートル",nm:"エアークラフト バッテリー（メタリックゴールド）",md:"AC11",im:"AC11-72",col:"72.メタリックゴールド",vk:"34Vは約45分→自動で25V",y:2027,v:34,vt:"34V / 25V / 17V / 10V",air:130,run:30,runN:"10V時",ch:"約4時間",w:null,p:13000,pN:"販売店",kind:"単品",cp:"AC11-1・AC11-2ファン",warn:"今までのファンとの組み合わせは未発表（2026年12月時点）",tag:"予約受付中・発売日未定",q:"バートル AC11 バッテリー メタリックゴールド"},
+ {id:"AC11-88",mk:"バートル",nm:"エアークラフト バッテリー（オーロラ）",md:"AC11",im:"AC11-88",col:"88.オーロラ",vk:"34Vは約45分→自動で25V",y:2027,v:34,vt:"34V / 25V / 17V / 10V",air:130,run:30,runN:"10V時",ch:"約4時間",w:null,p:13000,pN:"販売店",kind:"単品",cp:"AC11-1・AC11-2ファン",warn:"今までのファンとの組み合わせは未発表（2026年12月時点）",tag:"限定色・予約受付中・発売日未定",q:"バートル AC11 バッテリー オーロラ"},
+ {id:"AC10-78",mk:"バートル",nm:"エアークラフト バッテリー（マットブラック）",md:"AC10",im:"AC10-78",col:"78.マットブラック",vk:"30Vは約1時間→自動で23V",y:2026,v:30,vt:"30V / 23V / 16V / 9V",air:120,run:30,runN:"9V時",ch:"約4時間",w:405,p:13365,pN:"販売店",kind:"単品",cp:"AC10-1・AC10-2ファン",warn:"AC09-1・-2以前のファンは不可",q:"バートル AC10 バッテリー マットブラック"},
+ {id:"AC10-67",mk:"バートル",nm:"エアークラフト バッテリー（マーリン）",md:"AC10",im:"AC10-67",col:"67.マーリン",vk:"30Vは約1時間→自動で23V",y:2026,v:30,vt:"30V / 23V / 16V / 9V",air:120,run:30,runN:"9V時",ch:"約4時間",w:405,p:13365,pN:"販売店",kind:"単品",cp:"AC10-1・AC10-2ファン",warn:"AC09-1・-2以前のファンは不可",q:"バートル AC10 バッテリー マーリン"},
+ {id:"AC10-96",mk:"バートル",nm:"エアークラフト バッテリー（メタリックレッド）",md:"AC10",im:"AC10-96",col:"96.メタリックレッド",vk:"30Vは約1時間→自動で23V",y:2026,v:30,vt:"30V / 23V / 16V / 9V",air:120,run:30,runN:"9V時",ch:"約4時間",w:405,p:13365,pN:"販売店",kind:"単品",cp:"AC10-1・AC10-2ファン",warn:"AC09-1・-2以前のファンは不可",q:"バートル AC10 バッテリー メタリックレッド"},
  {mk:"バートル",nm:"エアークラフト バッテリー",md:"AC09",vk:"24Vは約1時間→自動で18V",y:2025,v:24,vt:"24V / 18V / 13V / 8V",air:105,run:30,runN:"8V時",ch:"約4時間",w:394,p:13190,pN:"販売店",kind:"単品",cp:"AC09・AC08系ファン",warn:"AC10-1・-2はAC320ケーブルで可",q:"バートル AC09 バッテリー"},
  {mk:"サンエス",nm:"空調風神服 JapanLabel 24V（Bluetooth対応）",md:"RD9690PJ",vk:"24Vはターボ約5分（通常は最大19V）",y:2026,v:24,vt:"24V〜9V（アプリで調整）",air:100,run:24,runN:"9V時",ch:"約3.5時間",w:345,p:20240,pN:"公式",kind:"充電器付",cp:"JapanLabel 24Vファン",tag:"日本製",q:"空調風神服 RD9690PJ"},
  {mk:"サンエス",nm:"空調風神服 JapanLabel 24V",md:"RD9691NJ",vk:"24Vはターボ約5分（通常は最大19V）",y:2026,v:24,vt:"24V / 19V / 15V / 12V / 9V",air:100,run:24,runN:"9V時",ch:"約3.5時間",w:345,p:18590,pN:"公式",kind:"充電器付",cp:"JapanLabel 24Vファン",tag:"日本製",q:"空調風神服 RD9691NJ"},
@@ -207,7 +212,7 @@ const VOLTS=[["すべて",()=>true],["30V級",v=>v>=30],["24〜28V",v=>v>=24&&v<
 const st={mk:"すべて",vc:"すべて",sort:"air",only26:false};
 const maxAir=Math.max(...D.map(d=>d.air||0));
 const LOGO={"バートル":{f:"burtle.png"},"サンエス":{f:"sun-s.png"},"株式会社空調服":{f:"kuchofuku.svg"},"桑和":{f:"sowa.svg"},"村上被服":{f:"hooh.png"}};
-const PICS=new Set(["AC11","AC10","RD9690PJ","RD9691NJ","RD9680G","RD9293NJ","RD9590PJ","SK25012K90","BT25211","BT23211","16108","V3001","SV900","AC09","18302"]);
+const PICS=new Set(["AC11-16","AC11-39","AC11-72","AC11-88","AC10-78","AC10-67","AC10-96","RD9690PJ","RD9691NJ","RD9680G","RD9293NJ","RD9590PJ","SK25012K90","BT25211","BT23211","16108","V3001","SV900","AC09","18302"]);
 const pk=d=>d.im||d.md;
 const lg=(d,c)=>{const l=LOGO[d.mk];return l?`<img class="${c}${l.dk?" dk":""}" src="img/logo/${l.f}" alt="${esc(d.mk)}のロゴ" loading="lazy">`:"";};
 const pic=d=>PICS.has(pk(d))?`<img class="pic" src="img/p/${pk(d)}.jpg" alt="${esc(d.mk+" "+d.md)}" width="76" height="76" loading="lazy">`:`<span class="pic nopic${(LOGO[d.mk]||{}).dk?" dk":""}" title="写真なし">${lg(d,"")}</span>`;
@@ -226,7 +231,7 @@ const yhs=q=>vcY("https://shopping.yahoo.co.jp/search?p="+encodeURIComponent(q))
 const R='target="_blank" rel="nofollow sponsored noopener"';
 const PRICE_URL="https://rnishiyama1010-jpg.github.io/kuchofuku-prices/prices.json";
 let LIVE={};
-const live=d=>LIVE[d.md]||{};
+const live=d=>LIVE[d.id||d.md]||{};
 // Amazon（Creators API）の価格。規約で、取得から24時間を過ぎた値は使えない・価格の横に取得時刻と注意書きが要る。
 // 古い値は捨てて、残った店で最安を出し直す
 const AMZ_TTL=24*3600e3;

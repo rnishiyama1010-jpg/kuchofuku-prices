@@ -26,7 +26,8 @@
 | products/AZ-8313.jpg | https://azweb.aitoz.co.jp/item/detail.aspx?hinban=8313 | 公式で廃番表示。400x400のみ |
 | products/AZ-8312.jpg | https://azweb.aitoz.co.jp/item/detail.aspx?hinban=8312 | 公式で廃番表示。400x400のみ |
 | products/CV202D.png | https://www.makita.co.jp/product/detail/?&model=CV202D | 500x500が最大 |
-| products/AC11.jpg | 販売店サイト（作業着ネットのAC11の商品画像を切り出し） | 2027年モデル。公式サイト未掲載のため涼さんの指示（12-23）で販売店の画像 |
+| products/AC11-16/39/72/88.jpg | 販売店サイト（AC11バッテリーの色ごとの実物写真を切り出し） | 2027年モデル。公式サイト未掲載のため涼さんの指示（12-23）で販売店の画像 |
+| products/AC10-78/67/96.jpg | バートル公式 new_arrival/ss_ac10 のカラー画像（ac10_col2.jpg）を色ごとに切り出し | |
 | products/16108.jpg | https://shop.net-sowa.co.jp/product/7071/ | 桑和公式オンラインショップ |
 | logos/burtle.png | https://burtle.jp/ |  |
 | logos/burtle_wide.png | https://burtle.jp/ | 横長版(補助) |
