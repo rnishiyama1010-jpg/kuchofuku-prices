@@ -31,11 +31,11 @@ jobs:
           AMAZON_CREDENTIAL_ID: ${{ secrets.AMAZON_CREDENTIAL_ID }}
           AMAZON_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREDENTIAL_SECRET }}
           AMAZON_CREDENTIAL_VERSION: ${{ secrets.AMAZON_CREDENTIAL_VERSION }}
-        run: python probe/probe2.py
+        run: python probe/probe3.py
       - name: 変更があれば保存
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add probe/out2.json
+          git add probe/img probe/img_log.json
           git diff --cached --quiet || git commit -m "探索結果 $(TZ=Asia/Tokyo date '+%F %H:%M')"
           git push
