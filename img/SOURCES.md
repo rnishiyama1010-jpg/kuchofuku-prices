@@ -26,8 +26,6 @@
 | products/AZ-8313.jpg | https://azweb.aitoz.co.jp/item/detail.aspx?hinban=8313 | 公式で廃番表示。400x400のみ |
 | products/AZ-8312.jpg | https://azweb.aitoz.co.jp/item/detail.aspx?hinban=8312 | 公式で廃番表示。400x400のみ |
 | products/CV202D.png | https://www.makita.co.jp/product/detail/?&model=CV202D | 500x500が最大 |
-| products/AC11-16/39/72/88.jpg | 販売店サイト（AC11バッテリーの色ごとの実物写真を切り出し） | 2027年モデル。公式サイト未掲載のため涼さんの指示（12-23）で販売店の画像 |
-| products/AC10-78/67/96.jpg | バートル公式 new_arrival/ss_ac10 のカラー画像（ac10_col2.jpg）を色ごとに切り出し | |
 | products/16108.jpg | https://shop.net-sowa.co.jp/product/7071/ | 桑和公式オンラインショップ |
 | logos/burtle.png | https://burtle.jp/ |  |
 | logos/burtle_wide.png | https://burtle.jp/ | 横長版(補助) |
@@ -63,65 +61,20 @@
 
 写真なし（メーカーロゴで代用表示）：ワークマン W9200A（公式オンラインストアに商品ページあり。写真はまだ載せていない）
 
-## ファン比較表（fan.html）の写真 `img/f/`
+## えらべるグラフ（graph.html）用 `img/graph/`（2026-12-23）
 
-2026-12-23 に各メーカー公式サイト・公式カタログ・公式ショップから取得し、240×240 の白背景にした。掲載はメーカーの許可済み。
+バッテリー本体だけが写るように切り出し、240×240に縮小。掲載はメーカーの許可済み。
 
 | ファイル | 掲載ページ | 備考 |
 |---|---|---|
-| AC10-1.jpg | https://burtle.jp/new_arrival/ss_ac10-1/ | ac10_1_col.jpg の下の色名を切った |
-| AC10-2-70/90/67/99/64/72.jpg | https://burtle.jp/new_arrival/ss_ac10-1/ | ac10_2_col.jpg（6色の一覧）から色ごとに切り出し、色名の文字は切った |
-| AC09-1.jpg / AC09-2-64/72/86/56/19.jpg | 販売店の画像 https://img17.shop-pro.jp/PA01271/064/product/184335640_o3〜o8.jpg | 2025年モデル。公式サイトにページが残っていないため販売店の画像（12-24）。下の色名を切った |
-| IC10-1.jpg | https://burtle.jp/new_arrival/ss_ic10-1/ | ic10_1col.jpg の下の色名を切った |
-| FA25112.jpg | https://9229.co.jp/products/slug-products-4758/ | FA25112 のページのメイン画像 |
-| FA23112.jpg | https://9229.co.jp/products/fa23112/ | メイン画像（ファイル名は FA23111R70＝レッド） |
-| FA01012.jpg | https://9229.co.jp/products/fa01012/ | 4色並びの画像から黒の1個だけを切り出した |
-| FAN2400SPBB.jpg | https://9229.co.jp/products/fan2400/ | FAN2400SP_1_w5.jpg |
-| FAN2200.jpg | https://9229.co.jp/products/fan2200/ | FAN2200B.jpg（ブラック） |
-| RD9610PH.jpg / RD9620PH.jpg | https://sun-s.work/products/rd9610ph-rd9620ph | RD9610PH_S01 / RD9620PH_S01 |
-| RD9630H.jpg | https://sun-s.work/products/rd9630h | RD9630H_oki_02 |
-| RD9530H.jpg | https://sun-s.work/products/rd9530h | RD9530H_oki_1 |
-| RD9211H.jpg / RD9221H.jpg | https://sun-s.work/products/rd9211h-rd9221h | RD9211H_S01 / RD9221H_S01 |
-| RD9410PH.jpg / RD9420PH.jpg | https://sun-s.work/products/24v-fan | RD9410PH_oki_2 / RD9420PH_oki_2 |
-| V3002.jpg / V3012.jpg / SV922.jpg | https://hooh.jp/product/v3002/ ・ v3012/ ・ sv922/ | いずれも 20.ブラック。SV922 は下の色名を切った |
-| 18301.jpg / 18311.jpg | 桑和 2026春夏カタログ（net-sowa.co.jp のデジタルカタログ）P46 | 18301シリーズのファン正面。公式ショップは海外からの接続を拒否するためカタログから |
-| 16111.jpg | 同カタログ P44（16108 デバイスセット） | 元画像が 209px と小さい |
-| 90022.jpg / 90022C.jpg | https://izfr.co.jp/items/90022-90022c/ | 90022 ブラック / 90022C スクリームイエロー |
-| AC11-1.jpg / AC11-2-16/39/48/54/72/96.jpg | 販売店の予約ページ（楽天の複数店が同じ構図で使う色ごとの画像。バートル配布の開発中画像と思われる） | 2027年モデル。公式サイトに未掲載のため、涼さんの指示（12-23）で販売店の画像を使用。ファン2個の部分だけ切り出し、店の文字は外した |
-| WE20-HP.jpg | https://ec.midori-anzen.com/（商品番号 31895119） | クールファン用 ハイパワーファン単体 WE20-HP |
+| graph/AC10.jpg | バートル公式写真（動画用に保存していたもの。取得ページは未記録） | バッテリー本体を切り出し |
+| graph/RD9680G.jpg | サンエス公式写真（同上） |  |
+| graph/BT25211.jpg | 空調服公式写真（同上） |  |
+| graph/18302.jpg | 桑和公式写真（同上） |  |
+| graph/V3001.jpg | img/p/V3001.jpg と同じ（村上被服 公式） |  |
+| graph/90023.jpg | https://izfr.co.jp/wp-content/uploads/2026/02/90023-1-80-1024x1024.jpg | アイズフロンティア公式 |
+| graph/KS-304.jpg | https://img01.ebook5.net/kurodaruma/2026SS/contents/image/book/large/image-000030.jpg | クロダルマ公式 2026春夏電子カタログ p29 から切り出し（黒背景） |
+| graph/TYPE-PRO.jpg | https://ec.midori-anzen.com/img/goods/S/31895164.jpg | ミドリ安全公式通販（ファン2個とケーブル込みのセット） |
+| graph/A-72132.jpg | https://www.makita.co.jp/app/img_product/A-72132.jpg | マキタ公式 FV213D ページの別販売品。ファン2個とケーブル（バッテリーは工具用） |
 
-## バートル服のグラフ（burtle-graph.html）用 img/burtle/
-
-| ファイル | 出どころ | メモ |
-|---|---|---|
-| AC2111.jpg / AC2091.jpg / AC2091HB.jpg / AC2101.jpg / AC1151.jpg / AC1191.jpg / AC2121.jpg / AC2041.jpg / AC7141.jpg | バートル公式の商品写真（後ろ姿、エアークラフト全20品番の動画素材から。写真の使用はメーカー許可済み） | 240×288 に縮小、白地 |
-
-## 電熱パッド（pad.html）用 img/pad/
-
-240×240、白地。販売店の写真は製品の部分だけを切り出し、店の文字は外した（12-24 涼さんの指示で、公式写真がない品番は販売店の写真を使う）。
-
-| ファイル | 出どころ | メモ |
-|---|---|---|
-| TC501.jpg | https://burtle.jp/new_arrival/aw_3274-tc501/ | 84.オレンジ。下の色名を切った |
-| TC500.jpg | 楽天市場の販売店（オールインストア）の商品写真 | 公式サイトに単品の写真なし |
-| TC250.jpg | 楽天市場の販売店（さくら組）の商品写真 | 同上 |
-| FG10010.jpg / FG10030.jpg | 楽天市場の販売店（トキワONLINE、TRUSCOの商品写真） | 自重堂の公式ショップは画像準備中 |
-| FG10020.jpg | 楽天市場の販売店（ものづくりのがんばり屋、TRUSCOの商品写真） | 同上 |
-| RD9570.jpg | https://sun-s.work/ の RD9570 商品写真 | 上半分（パッド2枚）だけを切り出し、文字を外した |
-| KS-41.jpg | 楽天市場の販売店（ワークフィットR）の商品写真 | |
-| KS-401.jpg | 楽天市場の販売店（あきばお〜）の商品写真 | |
-| 17009.jpg | 楽天市場の販売店（キンショウ）の商品写真 | 上の説明文字と右下のラベルを切った |
-| SH-101.jpg | 楽天市場の販売店（防水材料屋一番）の商品写真 | シンメン公式サイトはクラウドからつながらない |
-| LX-PAT.jpg | 楽天市場の販売店（あきばお〜）の商品写真 | 公式 linxas.co.jp は使用イメージの写真が中心のため |
-| LX-PATW.jpg | 楽天市場の販売店（トキワONLINE）の商品写真 | 同上 |
-
-## ファン＋バッテリーのセット（set.html）
-p/ がバッテリー側、f/ がファン側の写真。どれも楽天市場の販売店の商品画像（メーカー写真）から、バッテリーとファンの部分を切り出した。
-
-| ファイル | 出典 | メモ |
-|---|---|---|
-| p/S-KS-60.jpg・f/S-KS-60.jpg | 楽天市場の販売店の商品写真（クロダルマ KS-60） | 文字を切った |
-| p/S-KS-100.jpg・f/S-KS-100.jpg | 楽天市場の販売店の商品写真（クロダルマ KS-100） | 1枚の写真からバッテリーとファンを切り出した |
-| p/S-KS-300.jpg・f/S-KS-300.jpg | 楽天市場の販売店の商品写真（クロダルマ KS-300） | 同上・上の宣伝文字を切った |
-| p/S-KS-300-1.jpg・f/S-KS-300-1.jpg | 楽天市場の販売店の商品写真（クロダルマ KS-300-1） | 同上 |
-| p/90023.jpg | 楽天市場の販売店の商品写真（アイズフロンティア 90023） | 左の文字と右下の品番を切った |
+写真なし：ワークマン WZ4690（公式オンラインストアの商品ページが販売終了表示で写真が見られない、2026-12-23）
