@@ -119,7 +119,7 @@ const V={
 };
 const SL=window.SLIDE||null,K=SL?SL.k:1;
 let W=900,H=560,PAT="12/23 9:54時点";
-const P0=SL?{l:130,r:30,t:20,b:110}:{l:66,r:14,t:14,b:60},PN={l:46,r:6,t:10,b:58};let P=P0;
+const P0=SL?{l:130,r:30,t:20,b:110}:{l:66,r:14,t:14,b:60},PN={l:52,r:6,t:10,b:58};let P=P0;
 let view=location.hash.startsWith("#price")?"price":"last";
 const svg=document.getElementById("chart"),tip=document.getElementById("tip");
 const NS="http://www.w3.org/2000/svg";
@@ -150,7 +150,10 @@ function draw(){
  for(const t of c.y.ticks){const y=sy(t);s+=`<line x1="0" x2="${iw}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${-8*K}" y="${y+4*K}" text-anchor="end" font-size="${fs}" fill="var(--text-secondary)">${t}</text>`;}
  s+=`<line x1="0" x2="${iw}" y1="${ih}" y2="${ih}" stroke="var(--axis)"/><line x1="0" x2="0" y1="0" y2="${ih}" stroke="var(--axis)"/>`;
  s+=`<text x="${iw/2}" y="${ih+48*K}" text-anchor="middle" font-size="${nar&&!SL?12:fs2}" fill="var(--text-primary)">${nar&&c.x.labN?c.x.labN:c.x.lab}</text>`;
- s+=`<text transform="translate(${SL?-50*K:-(P.l-14)},${ih/2}) rotate(-90)" text-anchor="middle" font-size="${fs2}" fill="var(--text-primary)">${c.y.lab}</text>`;
+ {// 縦軸の名前は縦書き（1文字ずつ下へ。「（L/秒）」は横に寝かせる）
+  const vx=SL?-50*K:-(P.l-14),st=(fs2+3),ch=[..."いちばん強い風の風量"],uw=fs2*3.6,tot=ch.length*st+uw,y0=ih/2-tot/2;
+  ch.forEach((t,i)=>{s+=`<text x="${vx}" y="${y0+i*st+fs2}" text-anchor="middle" font-size="${fs2}" fill="var(--text-primary)">${t}</text>`;});
+  s+=`<text transform="translate(${vx-fs2*0.36},${y0+ch.length*st+uw/2+2}) rotate(90)" text-anchor="middle" font-size="${fs2}" fill="var(--text-primary)">（L/秒）</text>`;}
  if(!nar||SL)for(const [zx,zy,an,t] of c.zones)s+=`<text class="zone" x="${zx*iw}" y="${zy*ih+4*K}" text-anchor="${an}">${t}</text>`;
  s+=`<g id="lines"></g><g id="dots"></g><g id="cards"></g></g>`;svg.innerHTML=s;
  const gl=svg.querySelector("#lines"),gd=svg.querySelector("#dots"),gc=svg.querySelector("#cards");
