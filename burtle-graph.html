@@ -26,6 +26,11 @@ h1{font-size:22px;margin:0 0 4px}
 svg{display:block;width:100%;height:auto}
 .notes{font-size:12px;color:var(--text-secondary);line-height:1.7;margin:12px 4px 0;padding-left:18px}
 #tip{position:fixed;pointer-events:none;background:#1f2a37;color:#fff;font-size:12.5px;line-height:1.6;padding:8px 10px;border-radius:8px;max-width:280px;opacity:0;transition:opacity .1s;z-index:9}
+#tip.pin{pointer-events:auto;padding-right:28px}
+#tip .x{position:absolute;top:4px;right:6px;background:none;border:0;color:#fff;font-size:18px;line-height:1;cursor:pointer;padding:4px}
+#tip .go{display:block;margin-top:8px;padding:9px 10px;background:#F58220;color:#fff;border-radius:6px;text-align:center;font-weight:700;text-decoration:none}
+#tip .hint{margin-top:4px;color:#f6c48f;font-size:11.5px}
+td a{color:#1B3A5C}
 .md{font-size:var(--lf,12px);fill:var(--text-primary);font-weight:700}
 .zone{font-size:var(--zf,12px);fill:#8a9097}
 .tag{font-size:calc(var(--lf,12px) - 1.5px);fill:#b4530b;font-weight:700}
@@ -41,15 +46,15 @@ th{color:var(--text-secondary);font-weight:600}
 </head>
 <body class="viz-root">
 <div class="wrap">
-  <h1><span class="nw">バートルのファン付ウェア、</span><span class="nw">どれにする？</span></h1>
-  <p class="lead">エアークラフト（2026春夏カタログ）の服を、後ろ姿の写真で並べました。写真にさわると中身が出ます。値段は、M・Lの在庫がそろっているお店の中でいちばん安い長袖の値段です（楽天・Yahoo!ショッピング・ユニフォームタウン、税込・S〜XL・送料別、2026年12月24日に確認）。</p>
+  <h1 hidden><span class="nw">バートルのファン付ウェア、</span><span class="nw">どれにする？</span></h1>
+  <p class="lead">エアークラフト（2026春夏カタログ）の長袖を、後ろ姿の写真で並べました。写真にさわると中身が、クリック（タップ）するとお店へのリンクが出ます。値段は、M・Lの在庫がそろうお店の中でいちばん安い値段です（税込・S〜XL・送料別、2026年12月24日に確認）。</p>
   <div class="card">
     <div class="q" id="q"></div>
     <div class="qs" id="qs"></div>
     <svg id="chart" viewBox="0 0 900 560" role="img" aria-labelledby="q"></svg>
   </div>
   <ul class="notes" id="notes"></ul>
-  <details><summary>表で見る（ベスト・半袖も）</summary><div class="scroll"><table id="tbl"></table></div></details>
+  <details><summary>表で見る（お店へのリンク・ベスト・半袖の希望小売価格も）</summary><div class="scroll"><table id="tbl"></table></div></details>
 </div>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -57,25 +62,34 @@ th{color:var(--text-secondary);font-weight:600}
 // 出どころ：バートル公式 WEB CATALOG「BURTLE 2026 SPRING & SUMMER」エアークラフト P88〜117（2026-11-22 書き写し）
 // price は長袖ブルゾン・ジャケットの税込（S〜XL）。pos はカタログのファン位置の言葉をまとめたもの、posT はカタログの言葉そのまま
 const D=[
- {md:"AC2111",tag:"ハイビズ色あり",tagT:"360度リフレクター、ハイビズの色（93・94）はJIS T8127適合",nm:"AC2WAYブルゾン",price:4850,shop:"U2GLOBAL（Yahoo!ショッピング）",stk:"5色中3色",ut:5775,rk:5224,yh:4700,kp:11550,pos:"hb",posT:"アームハイバックファン",sh:null,mat:"高密度エコリップストップ（ポリエステル100%）",size:"S〜4XL",col:5,set:"ベスト AC2114 ¥9,680",ex:"袖2WAY ファスナー仕様"},
- {md:"AC2091",tag:"ファンが両わき",tagT:"ファンは両脇（サイドバック）。カタログ「背面に干渉しない汎用性の高さ」。軽く撥水する生地",nm:"ACブルゾン",price:3380,shop:"U2GLOBAL（Yahoo!ショッピング）",stk:"5色中3色",ut:3850,rk:3380,yh:3480,kp:7700,pos:"side",posT:"両脇サイドバックファン",sh:-8,mat:"マイクロソフトシェル（ポリエステル100%）",size:"S〜3XL",col:5,set:"ベスト AC2094 ¥6,600／半袖 AC2096 ¥7,150",ex:"同じ服でファンが背中の上側の AC2091HB もある"},
- {md:"AC2091HB",tag:"ファンが背中の上側",tagT:"ファンは背中の上側（ハイバック）。カタログ「ワークギアの装着への順応性」。軽く撥水する生地",nm:"ACブルゾン",price:3619,shop:"バートル作業ユニフォームいしまる（楽天市場）",stk:"5色中4色",ut:3850,rk:3380,yh:3619,kp:7700,pos:"hb",posT:"アームハイバックファン",sh:-8,mat:"マイクロソフトシェル（ポリエステル100%）",size:"S〜3XL",col:5,set:"ベスト AC2094HB ¥6,600／半袖 AC2096HB ¥7,150",ex:"AC2091 とはファスナーの色がちがう"},
- {md:"AC2101",tag:"軽い冷感ナイロン",tagT:"カタログ「軽量、冷感性を持つナイロンシェル素材」。ギアを着けてもファンに当たりにくい多機能ポケット",nm:"ACブルゾン",price:3960,shop:"作業着本舗（楽天市場）",stk:"5色中5色",ut:4290,rk:3960,yh:4030,kp:8580,pos:"hb",posT:"アームハイバックファン",sh:-15,mat:"マイクロナイロンシェル（ナイロン100%）",size:"S〜4XL",col:5,set:"ベスト AC2104 ¥7,480／半袖 AC2106 ¥8,030",ex:""},
- {md:"AC1151",note:"ユニフォームタウンでは「廃番・返品交換不可」の表示（12/24）",tag:"丈夫なナイロン",tagT:"カタログ「耐久性、冷感性のあるタスランナイロン素材」。ミリタリー調の収納",nm:"ACタクティカルブルゾン",price:4082,shop:"ハンズコテラ（Yahoo!ショッピング）",stk:"4色中2色",ut:4840,rk:4180,yh:4548,kp:9680,pos:"side",posT:"両脇サイドファン",sh:-9,mat:"タスランナイロンワッシャー（ナイロン100%）",size:"S〜4XL",col:4,set:"ベスト AC1154 ¥8,580／半袖 AC1156 ¥9,130",ex:""},
- {md:"AC1191",tag:"カジュアルな形",tagT:"カタログ「カジュアルなマウンテンパーカデザイン」「ワークシーンからデイリーまで」",nm:"ACブルゾン",price:4549,shop:"ミチオショップ（Yahoo!ショッピング）",stk:"4色中2色",ut:4840,rk:4180,yh:4549,kp:9680,pos:"low",posT:"ローバックファン",sh:-8,mat:"マイクロソフトシェル（本体ポリエステル100%）",size:"S〜3XL",col:4,set:"ベスト AC1194 ¥8,580／半袖 AC1196 ¥9,130",ex:""},
- {md:"AC2121",tag:"よく伸びる",tagT:"伸長率30%のストレッチ生地、ドライタッチ・接触冷感",nm:"AC2WAYジャケット",price:3890,shop:"U2GLOBAL（Yahoo!ショッピング）",stk:"4色中2色",ut:null,rk:3980,yh:4750,kp:10120,pos:"low",posT:"ローバックファン",sh:null,mat:"4WAYストレッチタフタ（ナイロン90%・ポリウレタン10%）",size:"S〜3XL",col:4,set:"ベスト AC2124 ¥8,470",ex:"袖2WAY ファスナー仕様"},
- {md:"AC2041",tag:"丈夫な綿100%",tagT:"カタログ「耐久性に優れ空気漏れを防ぐ日本製高密度綿ライトツイル」",nm:"ACブルゾン",price:4540,shop:"ワークウェア通販 WORCLO（楽天市場）",stk:"4色中4色",ut:5500,rk:5007,yh:5118,kp:11000,pos:"side",posT:"両脇サイドファン",sh:null,mat:"高密度ライトツイル（綿100%）",size:"S〜4XL",col:4,set:"",ex:""},
- {md:"AC7141",tag:"7041とそろう",tagT:"ファンのない定番の7041シリーズと、デザインと色をそろえられる",nm:"ACブルゾン",price:4911,shop:"B-SIDE（楽天市場）",stk:"5色中4色",ut:5225,rk:4790,yh:4912,kp:10450,pos:"back",posT:"背ファン取付口",sh:null,mat:"高密度T/Cウェザークロス（ポリエステル65%・綿35%）",size:"S〜4XL",col:5,set:"半袖 AC7146 ¥9,900",ex:""}
+ {md:"AC2111",url:"https://store.shopping.yahoo.co.jp/u2global/ac2111.html",tag:"ハイビズ色あり",tagT:"360度リフレクター、ハイビズの色（93・94）はJIS T8127適合",nm:"AC2WAYブルゾン",price:4850,shop:"U2GLOBAL（Yahoo!ショッピング）",stk:"5色中3色",ut:5775,rk:5224,yh:4700,kp:11550,pos:"hb",posT:"アームハイバックファン",sh:null,mat:"高密度エコリップストップ（ポリエステル100%）",size:"S〜4XL",col:5,set:"ベスト AC2114 ¥9,680",ex:"袖2WAY ファスナー仕様"},
+ {md:"AC2091",url:"https://store.shopping.yahoo.co.jp/u2global/ac2091.html",tag:"ファンが両わき",tagT:"ファンは両脇（サイドバック）。カタログ「背面に干渉しない汎用性の高さ」。軽く撥水する生地",nm:"ACブルゾン",price:3380,shop:"U2GLOBAL（Yahoo!ショッピング）",stk:"5色中3色",ut:3850,rk:3380,yh:3480,kp:7700,pos:"side",posT:"両脇サイドバックファン",sh:-8,mat:"マイクロソフトシェル（ポリエステル100%）",size:"S〜3XL",col:5,set:"ベスト AC2094 ¥6,600／半袖 AC2096 ¥7,150",ex:"同じ服でファンが背中の上側の AC2091HB もある"},
+ {md:"AC2091HB",url:"https://item.rakuten.co.jp/ishimaru-u/ac2091hb/",tag:"ファンが背中の上側",tagT:"ファンは背中の上側（ハイバック）。カタログ「ワークギアの装着への順応性」。軽く撥水する生地",nm:"ACブルゾン",price:3619,shop:"バートル作業ユニフォームいしまる（楽天市場）",stk:"5色中4色",ut:3850,rk:3380,yh:3619,kp:7700,pos:"hb",posT:"アームハイバックファン",sh:-8,mat:"マイクロソフトシェル（ポリエステル100%）",size:"S〜3XL",col:5,set:"ベスト AC2094HB ¥6,600／半袖 AC2096HB ¥7,150",ex:"AC2091 とはファスナーの色がちがう"},
+ {md:"AC2101",url:"https://item.rakuten.co.jp/sagyogihonpo/burac2101/",tag:"軽い冷感ナイロン",tagT:"カタログ「軽量、冷感性を持つナイロンシェル素材」。ギアを着けてもファンに当たりにくい多機能ポケット",nm:"ACブルゾン",price:3960,shop:"作業着本舗（楽天市場）",stk:"5色中5色",ut:4290,rk:3960,yh:4030,kp:8580,pos:"hb",posT:"アームハイバックファン",sh:-15,mat:"マイクロナイロンシェル（ナイロン100%）",size:"S〜4XL",col:5,set:"ベスト AC2104 ¥7,480／半袖 AC2106 ¥8,030",ex:""},
+ {md:"AC1151",url:"https://store.shopping.yahoo.co.jp/handskotera/ac1151.html",note:"ユニフォームタウンでは「廃番・返品交換不可」の表示（12/24）",tag:"丈夫なナイロン",tagT:"カタログ「耐久性、冷感性のあるタスランナイロン素材」。ミリタリー調の収納",nm:"ACタクティカルブルゾン",price:4082,shop:"ハンズコテラ（Yahoo!ショッピング）",stk:"4色中2色",ut:4840,rk:4180,yh:4548,kp:9680,pos:"side",posT:"両脇サイドファン",sh:-9,mat:"タスランナイロンワッシャー（ナイロン100%）",size:"S〜4XL",col:4,set:"ベスト AC1154 ¥8,580／半袖 AC1156 ¥9,130",ex:""},
+ {md:"AC1191",url:"https://store.shopping.yahoo.co.jp/michioshop/305ac1191.html",tag:"カジュアルな形",tagT:"カタログ「カジュアルなマウンテンパーカデザイン」「ワークシーンからデイリーまで」",nm:"ACブルゾン",price:4549,shop:"ミチオショップ（Yahoo!ショッピング）",stk:"4色中2色",ut:4840,rk:4180,yh:4549,kp:9680,pos:"low",posT:"ローバックファン",sh:-8,mat:"マイクロソフトシェル（本体ポリエステル100%）",size:"S〜3XL",col:4,set:"ベスト AC1194 ¥8,580／半袖 AC1196 ¥9,130",ex:""},
+ {md:"AC2121",url:"https://store.shopping.yahoo.co.jp/u2global/ac2121.html",tag:"よく伸びる",tagT:"伸長率30%のストレッチ生地、ドライタッチ・接触冷感",nm:"AC2WAYジャケット",price:3890,shop:"U2GLOBAL（Yahoo!ショッピング）",stk:"4色中2色",ut:null,rk:3980,yh:4750,kp:10120,pos:"low",posT:"ローバックファン",sh:null,mat:"4WAYストレッチタフタ（ナイロン90%・ポリウレタン10%）",size:"S〜3XL",col:4,set:"ベスト AC2124 ¥8,470",ex:"袖2WAY ファスナー仕様"},
+ {md:"AC2041",url:"https://item.rakuten.co.jp/worclo/burtle_ac2041/",tag:"丈夫な綿100%",tagT:"カタログ「耐久性に優れ空気漏れを防ぐ日本製高密度綿ライトツイル」",nm:"ACブルゾン",price:4540,shop:"ワークウェア通販 WORCLO（楽天市場）",stk:"4色中4色",ut:5500,rk:5007,yh:5118,kp:11000,pos:"side",posT:"両脇サイドファン",sh:null,mat:"高密度ライトツイル（綿100%）",size:"S〜4XL",col:4,set:"",ex:""},
+ {md:"AC7141",url:"https://item.rakuten.co.jp/b-side/bt-ac7141/",tag:"7041とそろう",tagT:"ファンのない定番の7041シリーズと、デザインと色をそろえられる",nm:"ACブルゾン",price:4911,shop:"B-SIDE（楽天市場）",stk:"5色中4色",ut:5225,rk:4790,yh:4912,kp:10450,pos:"back",posT:"背ファン取付口",sh:null,mat:"高密度T/Cウェザークロス（ポリエステル65%・綿35%）",size:"S〜4XL",col:5,set:"半袖 AC7146 ¥9,900",ex:""}
 ];
 const POS=[["hb","ハイバック","背中の上側"],["side","両脇（サイド）","体の横"],["low","ローバック","背中の下"],["back","背ファン取付口","カタログの言葉"]];
 const yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// アフィリエイト：楽天市場は楽天アフィリエイト、Yahoo!ショッピングはバリューコマース（比較表 table.html と同じID）
+const RK_A="https://hb.afl.rakuten.co.jp/hgc/1f275f02.4e7ba978.1f275f03.e4d24174/?pc=",RK_B="&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9";
+const VC_Y="https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791011&pid=892765958&vc_url=";
+const aff=u=>u.includes("rakuten.co.jp")?RK_A+encodeURIComponent(u)+RK_B:VC_Y+encodeURIComponent(u);
+const mall=u=>u.includes("rakuten.co.jp")?"楽天市場":"Yahoo!ショッピング";
+const R='target="_blank" rel="nofollow sponsored noopener"';
+const shopLink=d=>`<a href="${aff(d.url)}" ${R}>${esc(d.shop)}</a>`;
 const V={
  pos:{q:"ファンの位置と値段",qs:"左に行くほど安い。上から順に、ファンの位置がちがいます（写真は後ろ姿）。",lab:"ファンの位置"},
  shade:{q:"カタログの遮熱の表記と値段",qs:"左に行くほど安い（お店の値段）。上に行くほど、カタログの遮熱効果の表記（−○℃）の数字が大きい。数字のない服はいちばん下の帯です。",lab:"カタログの遮熱効果の表記"}
 };
 let W=900,H=560,view="shade";
 const svg=document.getElementById("chart"),tip=document.getElementById("tip"),NS="http://www.w3.org/2000/svg";
+let PIN=null;const unpin=()=>{PIN=null;tip.classList.remove("pin");tip.style.opacity=0;};
+document.addEventListener("click",e=>{if(PIN&&!tip.contains(e.target))unpin();});document.addEventListener("keydown",e=>{if(e.key==="Escape")unpin();});
 function draw(){
  const c=V[view];document.getElementById("q").textContent=c.q;document.getElementById("qs").textContent=c.qs;
  W=Math.max(340,Math.min(980,svg.parentNode.clientWidth-20));const nar=W<600;H=nar?820:600;
@@ -139,18 +153,22 @@ function draw(){
   gc.insertAdjacentHTML("beforeend",`<g class="pt" data-md="${esc(d.md)}" tabindex="0" role="button" aria-label="${esc(d.md+" "+d.nm)}"><rect x="${best.x1-2}" y="${best.y1-2}" width="${cw+4}" height="${chh+4}" rx="6" fill="#fff" fill-opacity=".92"/><rect class="frame" x="${ix}" y="${iy}" width="${S}" height="${SH}" rx="6" fill="#fff" stroke="var(--c)" stroke-width="2"/><image href="img/burtle/${d.md}.jpg" x="${ix+2}" y="${iy+2}" width="${S-4}" height="${SH-4}" preserveAspectRatio="xMidYMid meet"/><text class="md" x="${cx}" y="${iy+SH+LH-2}" text-anchor="middle">${esc(d.md)}</text>${d.tag?`<text class="tag" x="${cx}" y="${iy+SH+LH*2-3}" text-anchor="middle">${esc(d.tag)}</text>`:""}</g>`);
  }
  svg.querySelectorAll(".pt").forEach(g=>{const d=D.find(x=>x.md===g.dataset.md);
-  const show=e=>{tip.innerHTML=`<b>${esc(d.md)} ${esc(d.nm)}</b><br>${d.tagT?"売り："+esc(d.tagT)+"<br>":""}長袖 ${yen(d.price)}（税込・S〜XL・送料別）<br>　お店：${esc(d.shop)}、M・Lの在庫は${d.stk}<br>　希望小売価格 ${yen(d.kp)}${d.note?"<br>"+esc(d.note):""}<br>ファン：${esc(d.posT)}<br>遮熱効果：${d.sh==null?"カタログに記載なし":d.sh+"℃（カタログの表記）"}<br>生地：${esc(d.mat)}<br>${esc(d.size)}・${d.col}色${d.set?"<br>"+esc(d.set)+"（希望小売価格）":""}${d.ex?"<br>"+esc(d.ex):""}`;tip.style.opacity=1;
-   const r=g.getBoundingClientRect(),bx=e&&e.clientX!==undefined?e.clientX:r.right,by=e&&e.clientY!==undefined?e.clientY:r.top;
-   tip.style.left=Math.max(8,Math.min(bx+14,innerWidth-290))+"px";tip.style.top=Math.min(by+14,innerHeight-200)+"px";};
-  g.addEventListener("mousemove",show);g.addEventListener("focus",()=>show());g.addEventListener("click",show);
-  g.addEventListener("mouseleave",()=>tip.style.opacity=0);g.addEventListener("blur",()=>tip.style.opacity=0);});
+  const body=()=>`<b>${esc(d.md)} ${esc(d.nm)}</b><br>${d.tagT?"売り："+esc(d.tagT)+"<br>":""}長袖 ${yen(d.price)}（税込・S〜XL・送料別）<br>　お店：${esc(d.shop)}、M・Lの在庫は${d.stk}<br>　希望小売価格 ${yen(d.kp)}${d.note?"<br>"+esc(d.note):""}<br>ファン：${esc(d.posT)}<br>遮熱効果：${d.sh==null?"カタログに記載なし":d.sh+"℃（カタログの表記）"}<br>生地：${esc(d.mat)}<br>${esc(d.size)}・${d.col}色${d.set?"<br>"+esc(d.set)+"（希望小売価格）":""}${d.ex?"<br>"+esc(d.ex):""}`;
+  const place=e=>{const r=g.getBoundingClientRect(),bx=e&&e.clientX!==undefined?e.clientX:r.right,by=e&&e.clientY!==undefined?e.clientY:r.top;
+   tip.style.left=Math.max(8,Math.min(bx+14,innerWidth-290))+"px";tip.style.top=Math.max(8,Math.min(by+14,innerHeight-tip.offsetHeight-8))+"px";};
+  // さわる・マウスを乗せる＝中身だけ。クリック・タップ＝中身＋お店へのリンク（クリックできるように止めておく）
+  const peek=e=>{if(PIN)return;tip.innerHTML=body()+`<div class="hint">クリック（タップ）でお店へのリンク</div>`;tip.style.opacity=1;place(e);};
+  const pin=e=>{e&&e.stopPropagation&&e.stopPropagation();PIN=d.md;tip.innerHTML=`<button class="x" aria-label="閉じる">×</button>`+body()+`<a class="go" href="${aff(d.url)}" ${R}>${esc(d.shop.replace(/（.*?）/,""))}で見る（${mall(d.url)}）›</a>`;tip.classList.add("pin");tip.style.opacity=1;place(e);tip.querySelector(".x").onclick=unpin;};
+  g.addEventListener("mousemove",peek);g.addEventListener("focus",()=>peek());g.addEventListener("click",pin);
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pin();}});
+  g.addEventListener("mouseleave",()=>{if(!PIN)tip.style.opacity=0;});g.addEventListener("blur",()=>{if(!PIN)tip.style.opacity=0;});});
  const n=[];
  if(view==="pos")n.push("ファンの位置はカタログの言葉をまとめています（AC2091は「両脇サイドバックファン」、AC1151・AC2041は「両脇サイドファン」）。AC7141は「背ファン取付口」と書かれています。","AC2091 と AC2091HB は同じ服で、ファンの位置だけがちがいます（ファスナーの色もちがいます）。");
  else n.push("写真の下のひと言は、カタログに書かれている売りをもとにしています。","遮熱効果の数字はカタログの表記をそのまま載せています。カタログには、どんな条件で測った数字かは書かれていません。","数字があるのは、生地の裏にアルミコーティング加工がある服です（AC2101・AC1151・AC2091・AC1191）。");
- n.push("値段は楽天市場・Yahoo!ショッピング・ユニフォームタウンで調べ、MとLが半分以上の色で在庫ありのお店の中から、いちばん安いお店の値段を載せています（税込・S〜XL・送料別、2026年12月24日 11時台に確認）。「在庫限り」「取り寄せ」「入荷待ち」と書かれたお店や、前の年のモデルと書かれたお店は外しました。クーポンやポイントは入れていません。値段や在庫は変わることがあります。","Amazonの値段は入っていません。","出どころ：バートル公式 WEB CATALOG「BURTLE 2026 SPRING & SUMMER」エアークラフトのページ（2026年11月に確認）。");
+ n.push("値段は楽天市場・Yahoo!ショッピング・ユニフォームタウンで調べ、MとLが半分以上の色で在庫ありのお店から選びました。「在庫限り」「取り寄せ」「入荷待ち」や前の年のモデルと書かれたお店は外し、クーポン・ポイントは入れていません。値段や在庫は変わることがあります。","お店へのリンクは広告（アフィリエイト）です。リンク先で買うと、このサイトに紹介料が入ることがあります。","Amazonの値段は入っていません。","出どころ：バートル公式 WEB CATALOG「BURTLE 2026 SPRING & SUMMER」エアークラフトのページ（2026年11月に確認）。");
  document.getElementById("notes").innerHTML=n.map(x=>`<li>${x}</li>`).join("");
 }
-document.getElementById("tbl").innerHTML="<tr><th>品番</th><th>名前</th><th>長袖（お店）</th><th>お店</th><th>希望小売価格</th><th>ファン</th><th>遮熱の表記</th><th>サイズ</th><th>ベスト・半袖</th></tr>"+D.map(d=>`<tr><td><b>${esc(d.md)}</b></td><td>${esc(d.nm)}</td><td>${yen(d.price)}</td><td>${esc(d.shop)}</td><td>${yen(d.kp)}</td><td>${esc(d.posT)}</td><td>${d.sh==null?"—":d.sh+"℃"}</td><td>${esc(d.size)}</td><td>${esc(d.set||"—")}</td></tr>`).join("");
+document.getElementById("tbl").innerHTML="<tr><th>品番</th><th>長袖（お店）</th><th>お店（リンク）</th><th>ベスト・半袖（希望小売価格）</th><th>遮熱の表記</th><th>ファン</th><th>長袖の希望小売価格</th><th>名前</th><th>サイズ</th></tr>"+D.map(d=>`<tr><td><b>${esc(d.md)}</b></td><td>${yen(d.price)}</td><td>${shopLink(d)}</td><td>${esc(d.set||"なし（長袖だけ）")}</td><td>${d.sh==null?"—":d.sh+"℃"}</td><td>${esc(d.posT)}</td><td>${yen(d.kp)}</td><td>${esc(d.nm)}</td><td>${esc(d.size)}</td></tr>`).join("");
 draw();
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150);});
 }
