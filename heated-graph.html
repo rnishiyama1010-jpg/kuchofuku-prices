@@ -57,11 +57,12 @@ td:last-child{white-space:normal;min-width:9em}
 <body class="viz-root">
 <div class="wrap">
   <h1 hidden>電熱ベスト、どれにする？</h1>
-  <p class="lead">比較表の電熱ベスト9メーカー16品番を、写真で並べました。写真にマウスをのせると中身が、クリック（スマホはタップ）すると中身とお店へのリンクが出ます。</p>
+  <p class="lead">比較表の電熱ベスト9メーカー15品番を、写真で並べました（バートル 3214 は下の注記へ）。写真にマウスをのせると中身が、クリック（スマホはタップ）すると中身とお店へのリンクが出ます。</p>
   <div class="tabs" role="group" aria-label="グラフの切りかえ">
     <button data-v="zone" aria-pressed="true">値段のわりに温まる場所は多い？</button>
     <button data-v="temp" aria-pressed="false">値段のわりに温度は高い？</button>
   </div>
+  <div class="opts" role="group" aria-label="値段の中身">値段：<label><input type="radio" name="pk" value="body" checked> 本体の値段</label><label><input type="radio" name="pk" value="inc"> バッテリー込みで比べる</label></div>
   <div class="card">
     <div class="q" id="q"></div>
     <div class="qs" id="qs"></div>
@@ -84,16 +85,15 @@ td:last-child{white-space:normal;min-width:9em}
 const D=[
  {mk:"自重堂",md:"FEVER GEAR 4品番",short:"FEVER GEAR",ph:"FGA79000",kind:"bat",z:9,zT:"9か所（前2・衿1・肩2・背中2・腰2。インナーのFGA20010は前2・背中7）",t:55,tT:"約50〜55℃（高温）",pw:"専用10,000mAhバッテリー付き（市販のUSBモバイルバッテリーも使える。種類によっては使えないことがある）",run:"強 約3時間／弱 約7.5時間（前後とも）",
   sub:[{id:"HV-FGA79000",md:"FGA79000",nm:"脇ニット",price:5089},{id:"HV-FGA79010",md:"FGA79010",nm:"リップストップ",price:5089},{id:"HV-FGA20000",md:"FGA20000",nm:"襟付き",price:4950},{id:"HV-FGA20010",md:"FGA20010",nm:"インナー",price:5248}]},
- {id:"HV-3274",mk:"バートル",md:"3274＋TC501",ph:"3274",kind:"fan",z:1,zT:"背中にパッド1枚",t:60,tT:"約60℃",pw:"ファン付きウェア用バッテリー AC10（別売）だけ。AC09以前は使えない",run:"60℃で約4時間／40℃で約10時間",price:9989},
- {id:"HV-3214",mk:"バートル",md:"3214",ph:"3214",kind:"fan",z:1,zT:"背中にパッド1枚（電熱パッド TC500 は別売）",t:56,tT:"56℃（電熱パッド TC500 の値）",pw:"電熱パッド TC500 は AC300 バッテリーの専用品（TC500 の取扱説明書。AC260以前は使えない）",run:"6V（35℃）で約15時間（AC300）",price:1999,body:"ベストだけ",ex:"値段はベストだけ。電熱パッド TC500 と AC300 は別に買います。3214 の商品ページには TC500 の名前は書かれていません。安い値段は在庫処分・サイズ限りの店のことがあります"},
- {id:"HV-EH32490",mk:"サンエス",md:"EH32490",ph:"EH32490",kind:"usb",z:5,zT:"5か所（首・背中・腰・お腹など）",t:null,tT:"公式に温度の数字なし（電源を入れて約5分は急速に温める）",pw:"USBモバイルバッテリー（別売・メーカーのおすすめは RD9241）",run:"強 約5時間（RD9241使用時）",price:9160},
- {id:"HV-BO32550",mk:"サンエス",md:"BO32550＋RD9570",short:"BO32550",ph:"BO32550",kind:"fan",z:2,zT:"背中に2枚",t:null,tT:"公式に温度の数字なし",pw:"空調風神服の24V・12Vバッテリー、または USB 2A以上（別売）",run:"弱で約11時間（24V系）",price:11368},
+ {id:"HV-3274",mk:"バートル",md:"3274＋TC501",ph:"3274",kind:"fan",bp:"AC10",z:1,zT:"背中にパッド1枚",t:60,tT:"約60℃",pw:"ファン付きウェア用バッテリー AC10（別売）だけ。AC09以前は使えない",run:"60℃で約4時間／40℃で約10時間",price:9989},
+ {id:"HV-EH32490",mk:"サンエス",md:"EH32490",ph:"EH32490",kind:"usb",bp:"RD9241",z:5,zT:"5か所（首・背中・腰・お腹など）",t:null,tT:"公式に温度の数字なし（電源を入れて約5分は急速に温める）",pw:"USBモバイルバッテリー（別売・メーカーのおすすめは RD9241）",run:"強 約5時間（RD9241使用時）",price:9160},
+ {id:"HV-BO32550",mk:"サンエス",md:"BO32550＋RD9570",short:"BO32550",ph:"BO32550",kind:"fan",bp:"RD9241",z:2,zT:"背中に2枚",t:null,tT:"公式に温度の数字なし",pw:"空調風神服の24V・12Vバッテリー、または USB 2A以上（別売）",run:"弱で約11時間（24V系）",price:11368},
  {id:"HV-17029",mk:"桑和",md:"17029",ph:"17029",kind:"bat",z:null,zT:"数の記載なし（お腹と背中を切りかえ）",na:"お腹と背中",t:60,tT:"55〜60℃（高温）",pw:"専用10,000mAhバッテリー付き",run:"—",price:3980,ex:"在庫限りの店が多い"},
  {id:"HV-17019",mk:"桑和",md:"17019",ph:"17019",kind:"unk",z:2,zT:"ヒートシート2枚（付属）",t:null,tT:"カタログに温度の数字なし（高・中・低の3段階）",pw:"カタログの付属品は「ヒートユニット S」「ヒートシート（2枚）」。バッテリーが付くかはカタログで確かめられない",run:"—",price:null},
  {id:"HV-AZ8313",mk:"アイトス",md:"AZ-8313",ph:"AZ-8313",kind:"bat",z:2,zT:"2か所（背中・腰）",t:55,tT:"55℃",pw:"専用10,000mAhバッテリー付き",run:"—",price:3480,eol:true},
  {id:"HV-AZ8312",mk:"アイトス",md:"AZ-8312",ph:"AZ-8312",kind:"bat",z:2,zT:"2か所",t:null,tT:"公式に温度の数字なし",pw:"専用10,000mAhバッテリー付き",run:"—",price:4482,eol:true},
- {id:"HV-1077",mk:"村上被服",md:"1077",ph:"1077",kind:"fan",z:null,zT:"数の記載なし（背中のみ）",na:"背中のみ",t:60,tT:"約60℃（高）",pw:"スモールバッテリー V1333（別売）。村上被服のファン付きウェア用バッテリー（V8〜V15シリーズ）の8.4V以下のモードでも動く",run:"V1333で高 約4.3時間／低 約16時間",price:2475},
- {id:"W9200A",mk:"ワークマン",md:"WZ9200A",ph:null,logo:"workman.png",kind:"fan",z:2,zT:"2か所（背中の上と腰、公式の図）",t:50,tT:"約50℃（高温）",pw:"ハーフバッテリー WZ3310（別売4,900円）。ファン付きウェアと共用",batP:"バッテリー WZ3310 は別に4,900円",run:"高 約4.3時間／低 約16時間",price:3900,official:"https://workman.jp/shop/g/g2300036845025/"},
+ {id:"HV-1077",mk:"村上被服",md:"1077",ph:"1077",kind:"fan",bp:"V1333",z:null,zT:"数の記載なし（背中のみ）",na:"背中のみ",t:60,tT:"約60℃（高）",pw:"スモールバッテリー V1333（別売）。村上被服のファン付きウェア用バッテリー（V8〜V15シリーズ）の8.4V以下のモードでも動く",run:"V1333で高 約4.3時間／低 約16時間",price:2475},
+ {id:"W9200A",mk:"ワークマン",md:"WZ9200A",ph:null,logo:"workman.png",kind:"fan",bp:"WZ3310",z:2,zT:"2か所（背中の上と腰、公式の図）",t:50,tT:"約50℃（高温）",pw:"ハーフバッテリー WZ3310（別売4,900円）。ファン付きウェアと共用",batP:"バッテリー WZ3310 は別に4,900円",run:"高 約4.3時間／低 約16時間",price:3900,official:"https://workman.jp/shop/g/g2300036845025/"},
  {id:"HV-CV202D",mk:"マキタ",md:"CV202DZ",ph:"CV202D",kind:"tool",z:4,zT:"4か所（前2・後ろ2）",t:null,tT:"公式に温度の数字なし",pw:"マキタ 10.8〜18V バッテリ（ホルダ・充電器とも別売）",run:"18V 6.0Ahで強 約10時間／弱 約35時間",price:15463},
  {id:"HV-XE167",mk:"ジーベック",md:"167",ph:"167",kind:"usb",z:2,zT:"2か所（背中・腰）",t:60,tT:"60℃",pw:"USBモバイルバッテリー 5V・2A以上（付属かどうかはカタログに書かれていない）",run:"カタログに記載なし（2時間で自動で止まる）",price:5406}
 ];
@@ -105,7 +105,14 @@ const R='target="_blank" rel="nofollow sponsored noopener"';
 let PIN=null;
 const yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const priceOf=d=>{if(!d.sub)return d.price;const v=d.sub.map(s=>s.price).filter(Boolean);return v.length?Math.min(...v):null;};
+// バッテリー込みで比べるときに足すバッテリー（メーカーが組み合わせに挙げているものの中で、いちばん安く使えるもの）
+// fb: 2026-12-24 に楽天で確かめた最安（本体・送料別）。prices.json に値段があればそちらを使う
+const BP={AC10:{nm:"バートル AC10",id:"AC10",fb:10700},RD9241:{nm:"サンエス RD9241（モバイルバッテリー）",id:"B-RD9241",fb:2240},V1333:{nm:"村上被服 V1333（充電器付き）",id:"B-V1333",fb:4800},WZ3310:{nm:"ワークマン WZ3310",fixed:4900}};
+const bpP=k=>{const b=BP[k];return b.fixed||b.price||b.fb;};
+let INC=false;
+const basePrice=d=>{if(!d.sub)return d.price;const v=d.sub.map(s=>s.price).filter(Boolean);return v.length?Math.min(...v):null;};
+const priceOf=d=>{const b=basePrice(d);if(b==null||!INC)return b;return d.kind==="bat"?b:d.bp?b+bpP(d.bp):null;};
+const inView=d=>!INC||d.kind==="bat"||!!d.bp;
 const V={
  zone:{q:"値段のわりに、温まる場所は多い？",qs:"左に行くほど安い。上に行くほど温まる場所が多い。左上ほど「安くて温まる場所が多い」。",
   y:{k:"z",min:-0.2,max:9.6,ticks:[1,2,3,4,5,6,7,8,9],lab:"温まる場所の数",unit:"か所",na:"数の記載なし"},
@@ -125,7 +132,7 @@ function draw(){
  unpin();
  const c=V[view];
  document.getElementById("q").textContent=c.q;document.getElementById("qs").textContent=c.qs;
- W=Math.max(220,Math.min(980,svg.parentNode.clientWidth-20));H=W<600?Math.round(W*(view==="zone"?2.7:2.1)):760;
+ W=Math.max(220,Math.min(980,svg.parentNode.clientWidth-20));H=W<600?Math.round(W*2.7):760;
  const nar=W<600;P=nar?PN:P0;
  const S=nar?60:66,LH=nar?17:18,MH=nar?15:15;
  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
@@ -133,24 +140,25 @@ function draw(){
  svg.style.setProperty("--lf",(nar?15:15)+"px");svg.style.setProperty("--mf",(nar?13:13)+"px");svg.style.setProperty("--zf",fs+"px");
  const iw=W-P.l-P.r,ih=H-P.t-P.b;
  // 横：値段。右はしに「値段なし」の列
- const noP=D.some(d=>priceOf(d)==null),stripW=noP?(nar?S+8:78):0,pw0=iw-stripW-(noP?8:0);
- const pv=D.map(priceOf).filter(v=>v!=null),lo=Math.min(...pv),hi=Math.max(...pv),span=hi-lo,st=span>12000?2000:1000;
+ const VD=D.filter(inView);
+ const noP=VD.some(d=>priceOf(d)==null),stripW=noP?(nar?S+8:78):0,pw0=iw-stripW-(noP?8:0);
+ const pv=VD.map(priceOf).filter(v=>v!=null),lo=Math.min(...pv),hi=Math.max(...pv),span=hi-lo,st=span>12000?2000:1000;
  const xmin=Math.max(0,Math.floor((lo-span*0.06)/st)*st),xmax=Math.ceil((hi+span*0.06)/st)*st;
  const sx=v=>v==null?pw0+8+stripW/2:(v-xmin)/(xmax-xmin)*pw0;
  // 縦：数字＋下に「記載なし」の帯
- const naN=D.filter(d=>d[c.y.k]==null).length,rowsN=nar&&naN>3?2:1,bandH=Math.max((S+LH+MH*2+12)*rowsN+10,ih*(nar?0.12:0.14)),top=ih-bandH;
- const f=c.y.log?Math.log:(v=>v),sy0=v=>(1-(f(v)-f(c.y.min))/(f(c.y.max)-f(c.y.min)))*(top-10)+4,sy=v=>v==null?top+bandH*0.55:sy0(v);
+ const naN=VD.filter(d=>d[c.y.k]==null).length,rowsN=nar&&naN>=3?2:1,bandH=Math.max((S+LH+MH*2+12)*rowsN+10,ih*(nar?0.12:0.14)),top=ih-bandH;
+ const f=c.y.log?Math.log:(v=>v),sy0=v=>(1-(f(v)-f(c.y.min))/(f(c.y.max)-f(c.y.min)))*(top-10)+4,sy=v=>v==null?(rowsN>1?top+12:top+bandH*0.55):sy0(v);
  let s=`<g transform="translate(${P.l},${P.t})">`;
  s+=`<rect x="0" y="${top}" width="${iw}" height="${bandH}" fill="var(--band)"/>`;
  if(noP)s+=`<rect x="${pw0+8}" y="0" width="${stripW}" height="${ih}" fill="var(--band)"/>`;
  const xs=nar?(xmax-xmin>8000?4000:2000):st;
- for(let t=xmin;t<=xmax;t+=st){const x=sx(t),lab=(t-xmin)%xs===0;s+=`<line x1="${x}" x2="${x}" y1="0" y2="${top}" stroke="var(--grid)"/>`;if(lab&&(!noP||x<pw0-(nar?18:36)))s+=`<text x="${x}" y="${ih+20}" text-anchor="middle" font-size="${fs}" fill="var(--text-secondary)">${yen(t)}</text>`;}
+ for(let t=xmin;t<=xmax;t+=st){const x=sx(t),lab=(t-xmin)%xs===0;s+=`<line x1="${x}" x2="${x}" y1="0" y2="${top}" stroke="var(--grid)"/>`;if(lab&&(!noP||x<pw0-(nar?18:36)))s+=`<text x="${x}" y="${ih+20}" text-anchor="${!noP&&x>pw0-(nar?16:30)?"end":"middle"}" font-size="${fs}" fill="var(--text-secondary)">${yen(t)}</text>`;}
  if(noP)s+=`<text x="${pw0+8+stripW/2}" y="${ih+20}" text-anchor="middle" font-size="${fs}" fill="var(--text-secondary)">${nar?"値段":"今日の"}</text><text x="${pw0+8+stripW/2}" y="${ih+20+fs+2}" text-anchor="middle" font-size="${fs}" fill="var(--text-secondary)">${nar?"なし":"値段なし"}</text>`;
  for(const t of c.y.ticks){const y=sy0(t);s+=`<line x1="0" x2="${pw0}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="-8" y="${y+4}" text-anchor="end" font-size="${fs}" fill="var(--text-secondary)">${t}</text>`;}
  // 帯の名前は帯の中の左に横書き
  s+=nar?`<text class="cat" x="-6" y="${top+bandH/2-2}" text-anchor="end">記載</text><text class="cat" x="-6" y="${top+bandH/2+fs+1}" text-anchor="end">なし</text>`:`<text class="cat" x="-8" y="${top+bandH/2+5}" text-anchor="end">記載なし</text>`;
  s+=`<line x1="0" x2="${iw}" y1="${ih}" y2="${ih}" stroke="var(--axis)"/><line x1="0" x2="0" y1="0" y2="${ih}" stroke="var(--axis)"/>`;
- s+=`<text x="${pw0/2}" y="${ih+(nar?44:50)}" text-anchor="middle" font-size="${fs2}" fill="var(--text-primary)">値段（税込・${nar?"右ほど高い":"楽天・Yahoo!の安い方、右ほど高い"}）</text>`;
+ s+=`<text x="${pw0/2}" y="${ih+(nar?44:50)}" text-anchor="middle" font-size="${fs2}" fill="var(--text-primary)">${INC?"バッテリー込みの":""}値段（税込・${nar?"右ほど高い":"楽天・Yahoo!の安い方、右ほど高い"}）</text>`;
  {// 縦軸の名前は縦書き（1文字ずつ下へ。単位は横に寝かせる）
   const vx=-(P.l-14),stp=fs2+3,ch=[...c.y.lab,"（",...c.y.unit,"）"],tot=ch.length*stp,y0=top/2-tot/2;
   ch.forEach((t,i)=>{const pr=t==="（"||t==="）";s+=pr?`<text transform="translate(${vx},${y0+i*stp+fs2/2}) rotate(90)" text-anchor="middle" dominant-baseline="central" font-size="${fs2}" fill="var(--text-primary)">${t}</text>`:`<text x="${vx}" y="${y0+i*stp+fs2}" text-anchor="middle" font-size="${fs2}" fill="var(--text-primary)">${t}</text>`;});}
@@ -158,7 +166,7 @@ function draw(){
  s+=`<g id="cards"></g><g id="lines" style="pointer-events:none"></g><g id="dots" style="pointer-events:none"></g></g>`;svg.innerHTML=s;
  const gl=svg.querySelector("#lines"),gd=svg.querySelector("#dots"),gc=svg.querySelector("#cards");
   // 同じ帯・同じ列で重なる点は少しずらす
- const pts=D.map(d=>({d,x:sx(priceOf(d)),y:sy(d[c.y.k])}));
+ const pts=VD.map(d=>({d,x:sx(priceOf(d)),y:sy(d[c.y.k])}));
  pts.forEach((p,i)=>{let k=0;for(let j=0;j<i;j++){const q=pts[j];if(Math.abs(q.x-p.x)<3&&Math.abs(q.y-p.y)<3)k++;}if(k)p.y-=k*9;});
  const segs=[],boxes=[],ov=(a,b)=>a.x1<b.x2&&b.x1<a.x2&&a.y1<b.y2&&b.y1<a.y2;
  for(const p of pts)boxes.push({x1:p.x-5,y1:p.y-5,x2:p.x+5,y2:p.y+5});
@@ -197,6 +205,12 @@ function draw(){
    // ほかの品番の点のすぐそばにカードを置かない（取りちがえ防止）
    for(const q of pts)if(q!==p&&q.x>b.x1-14&&q.x<b.x2+14&&q.y>b.y1-14&&q.y<b.y2+14)sc0+=150;
    if(sc0<bs){bs=sc0;best=b;}}}
+  // 近くに置き場がないときは、グラフ全体から重ならない場所をさがす
+  if(!best)for(let x=2;x<=iw-cw-2;x+=stp)for(let y=2;y<=ih-chh-2;y+=stp){const b={x1:x,y1:y,x2:x+cw,y2:y+chh};
+   if(boxes.some(o=>ov(o,{x1:b.x1-3,y1:b.y1-3,x2:b.x2+3,y2:b.y2+3})))continue;
+   if(d[c.y.k]==null?b.y1<top+2:b.y2>top-2)continue;
+   if(priceOf(d)==null&&b.x1<pw0+4)continue;
+   const sc0=Math.hypot((x+cw/2)-p.x,(y+chh/2)-p.y);if(sc0<bs){bs=sc0;best=b;}}
   if(!best){const bx=Math.min(Math.max(p.x+g,2),iw-cw-2),by=Math.min(Math.max(p.y-chh/2,2),ih-chh-2);best={x1:bx,y1:by,x2:bx+cw,y2:by+chh};}
   boxes.push(best);
   const cx=(best.x1+best.x2)/2,ix=cx-S/2,iy=best.y1;
@@ -211,7 +225,7 @@ function draw(){
  svg.querySelectorAll(".pt").forEach(g=>{const d=D.find(x=>x.md===g.dataset.md);
   const bt=x=>x.kind==="bat"?"（バッテリー込み）":x.kind==="unk"?"":x.body?"（"+x.body+"）":"（本体だけ・バッテリーは別）";
   const pr=x=>x.price?yen(x.price)+bt(x)+(x.official?"（ワークマン公式）":"（"+PAT+(x.url?"・"+(x.fs?"送料無料":"送料別"):"")+"）")+(x.url?"<br>　お店："+esc(x.shop)+"（"+x.mall+"）":""):"今日は楽天・Yahoo!で値段が取れていません";
-  const body=()=>`<b>${esc(d.mk)} ${esc(d.md)}</b>${d.eol?"（メーカーは廃番）":""}<br>温まる場所：${esc(d.zT)}<br>いちばん高い温度：${esc(d.tT)}<br>電源：${esc(d.pw)}<br>動く時間：${esc(d.run)}<br>${d.sub?d.sub.map(s=>`${esc(s.md)}（${esc(s.nm)}）${s.price?yen(s.price):"値段なし"}`).join("<br>")+"<br>（バッテリー込み・"+PAT+"・楽天・Yahoo!の安い方）":"値段 "+pr(d)}${d.batP?"<br>※"+esc(d.batP):""}${d.ex?"<br>※"+esc(d.ex):""}`;
+  const body=()=>`<b>${esc(d.mk)} ${esc(d.md)}</b>${d.eol?"（メーカーは廃番）":""}<br>温まる場所：${esc(d.zT)}<br>いちばん高い温度：${esc(d.tT)}<br>電源：${esc(d.pw)}<br>動く時間：${esc(d.run)}<br>${d.sub?d.sub.map(s=>`${esc(s.md)}（${esc(s.nm)}）${s.price?yen(s.price):"値段なし"}`).join("<br>")+"<br>（バッテリー込み・"+PAT+"・楽天・Yahoo!の安い方）":"値段 "+pr(d)}${d.bp&&basePrice(d)?"<br>バッテリー込みなら "+yen(basePrice(d)+bpP(d.bp))+"（"+esc(BP[d.bp].nm)+" "+yen(bpP(d.bp))+(BP[d.bp].fixed?"・公式":BP[d.bp].price?"":"・12/24確認")+"を足した値段）":""}${d.batP?"<br>※"+esc(d.batP):""}${d.ex?"<br>※"+esc(d.ex):""}`;
   const links=()=>d.sub?d.sub.filter(s=>s.url).map(s=>`<a class="go" href="${aff(s.url)}" ${R}>${esc(s.md)}を見る（${s.mall}）›</a>`).join(""):d.official?`<a class="go" href="${d.official}" target="_blank" rel="noopener">ワークマン公式で見る ›</a>`:d.url?`<a class="go" href="${aff(d.url)}" ${R}>${esc(d.shop)}で見る（${d.mall}）›</a>`:"";
   const place=e=>{const r=g.getBoundingClientRect(),bx=e&&e.clientX!==undefined?e.clientX:r.right,by=e&&e.clientY!==undefined?e.clientY:r.top;
    tip.style.left=Math.max(8,Math.min(bx+14,innerWidth-tip.offsetWidth-8))+"px";tip.style.top=Math.max(8,Math.min(by+14,innerHeight-tip.offsetHeight-8))+"px";};
@@ -221,10 +235,11 @@ function draw(){
   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pin();}});
   g.addEventListener("mouseleave",()=>{if(!PIN)tip.style.opacity=0;});g.addEventListener("blur",()=>{if(!PIN)tip.style.opacity=0;});});
  const notes=[];
+ if(INC)notes.push("「バッテリー込み」は、本体の値段に、メーカーが組み合わせに挙げているバッテリーのうちいちばん安く使えるものの値段を足しています（バートル 3274＝AC10、サンエス EH32490・BO32550＝RD9241、村上被服 1077＝V1333、ワークマン WZ9200A＝WZ3310 4,900円）。バッテリーの値段は楽天・Yahoo!の安い方（取れないときは12月24日に楽天で確かめた値段）。","市販のUSBモバイルバッテリーで動くジーベック 167、工具のバッテリーを使うマキタ CV202DZ、バッテリーが付くかカタログで確かめられない桑和 17019 は、バッテリー込みの値段を決められないので、このグラフには出していません。");
  if(view==="zone")notes.push("「温まる場所の数」はメーカーが書いている発熱体（ヒーター）の数です。数え方はメーカーごとにちがい、数が多いほど暖かいとはかぎりません。");
  if(view==="temp")notes.push("「いちばん高い温度」はメーカーが書いている、いちばん強い設定の温度です。はかり方はメーカーごとにちがいます。");
  notes.push("色はバッテリーの種類です。青（「電池つき」の札）は値段にバッテリーが入っています。ほかの色は値段が本体だけで、バッテリーを別に用意します。ファン付きウェアのバッテリーをもう持っている人は、それで動くもの（オレンジ）を選ぶと買い足しが少なくてすみます。",
-  "バートル 3214 の値段はベストだけです（「パッド別」の札）。電熱パッド TC500 と AC300 バッテリーは別に買います。",
+  "バートル 3214（ライトウエイトベスト）は、値段がベストだけで、電熱パッド TC500 とバッテリーを別に買うため、グラフには入れていません。",
   "値段は楽天・Yahoo!の安い方（"+PAT+"、1日数回更新）。ワークマンは公式ストアの値段です。送料・クーポン・ポイントは入れていません。Amazonの値段は入っていません。",
   "桑和 17019 は、カタログでバッテリーが付くか確かめられなかったので灰色にしています。桑和 17029・17019 の数字は2022-23年のカタログのもので、今のカタログには載っていません（お店の在庫だけのことがあります）。",
   "自重堂 FEVER GEAR の4品番は、数字が同じで値段も近いので1枚の写真にまとめています（写真は FGA79000）。",
@@ -238,6 +253,7 @@ const rowsT=()=>D.flatMap(d=>d.sub?d.sub.map(s=>({...d,...s,sub:null})):[d]);
 const tbl=()=>{document.getElementById("tbl").innerHTML="<tr><th>品番</th><th>値段</th><th>お店（リンク）</th><th>温まる場所</th><th>温度</th><th>電源</th></tr>"+rowsT().map(d=>`<tr><td class="main">${esc(d.mk)} ${esc(d.md)}${d.eol?"（廃番）":""}</td><td>${d.price?yen(d.price):"—"}</td><td>${d.official?`<a href="${d.official}" target="_blank" rel="noopener">ワークマン公式</a>`:d.url?`<a href="${aff(d.url)}" ${R}>${esc(d.shop)}</a>（${d.mall}）`:"—"}</td><td>${d.z==null?"記載なし":d.z+"か所"}</td><td>${d.t==null?"記載なし":(d.tT.match(/^約?[\d〜]+℃/)||[d.t+"℃"])[0]}</td><td>${esc(KC[d.kind][1].replace(/（.*/,""))}</td></tr>`).join("");};tbl();
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.v;history.replaceState(null,"","#"+view);document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));tip.style.opacity=0;draw();}));
 document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===view));
+document.querySelectorAll("input[name=pk]").forEach(r=>r.addEventListener("change",()=>{INC=r.value==="inc"&&r.checked?true:document.querySelector("input[name=pk]:checked").value==="inc";draw();}));
 draw();
 // 比較表と同じ prices.json から最新の値段を読み直す（読めなければ上の値のまま）。Amazonは時刻と注意書きの決まりがあるので使わない
 // 読めないときに使う、作ったときの値段とお店（2026-12-24 13:48）
@@ -246,7 +262,10 @@ const PURL=window.PRICES_URL||"https://rnishiyama1010-jpg.github.io/kuchofuku-pr
 (window.PRICES_DATA?Promise.resolve(window.PRICES_DATA):fetch(PURL,{cache:"no-store"}).then(r=>r.json())).catch(()=>SNAP).then(j=>{let n=0;
  const set=(o)=>{if(o.official)return;const r=j.items&&j.items[o.id];o.price=null;o.url=null;if(!r)return;const c=["rakuten","yahoo"].map(k=>r[k]&&r[k].price?{k,...r[k]}:null).filter(Boolean).sort((a,b)=>a.price-b.price);if(c.length){const b=c[0];o.price=b.price;o.url=b.url;o.shop=b.shop;o.fs=b.freeShipping;o.mall=b.k==="rakuten"?"楽天市場":"Yahoo!ショッピング";n++;}};
  for(const d of D){if(d.sub)d.sub.forEach(set);else set(d);}
+ for(const k in BP){const b=BP[k];if(!b.id)continue;const r=j.items&&j.items[b.id];const c=r?["rakuten","yahoo"].map(m=>r[m]&&r[m].price).filter(Boolean):[];b.price=c.length?Math.min(...c):null;}
  {if(n){const t=new Date(new Date(j.updated).getTime()+9*3600e3);PAT=`${t.getUTCMonth()+1}/${t.getUTCDate()} ${t.getUTCHours()}:${String(t.getUTCMinutes()).padStart(2,"0")}時点`;}draw();tbl();}}).catch(()=>{});
+// 文字のフォントが後から読みこまれたら、幅が変わるので置き直す
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!PIN)draw();});
 let rt,lastW=svg.parentNode.clientWidth;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=svg.parentNode.clientWidth;if(w!==lastW){lastW=w;draw();}},150);});
 }
 </script>
