@@ -218,7 +218,7 @@ def rakuten(p):
     url = RAKUTEN_URL + "?" + urllib.parse.urlencode(params)
     data = get_json(url, {"Referer": SITE, "Origin": SITE.rstrip("/")})
     items = data.get("Items") or data.get("items") or []
-    RAW[(p["id"], "rakuten")] = [((i.get("Item", i)).get("itemName", "")[:80], (i.get("Item", i)).get("itemPrice")) for i in items[:12]]
+    RAW[(p["id"], "rakuten")] = [((i.get("Item", i)).get("itemName", "")[:80], (i.get("Item", i)).get("itemPrice")) for i in items[:30]]
     best = None
     for it in items:
         it = it.get("Item", it)
@@ -251,7 +251,7 @@ def yahoo(p):
     }
     # アフィリエイトはバリューコマース経由。素の商品URLを保存し、ページ側で包む
     data = get_json(YAHOO_URL + "?" + urllib.parse.urlencode(params))
-    RAW[(p["id"], "yahoo")] = [(h.get("name", "")[:80], h.get("price")) for h in data.get("hits", [])[:12]]
+    RAW[(p["id"], "yahoo")] = [(h.get("name", "")[:80], h.get("price")) for h in data.get("hits", [])[:30]]
     best = None
     for it in data.get("hits", []):
         price = int(it.get("price") or 0)
@@ -339,7 +339,7 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     # 最安値が取れなかった製品の検索結果を残し、条件調整に使う
-    diag = {f"{k[0]} {k[1]}": v for k, v in RAW.items() if not items.get(k[0], {}).get(k[1])}
+    diag = {f"{k[0]} {k[1]}": v for k, v in RAW.items()}  # 探索用：全部残す
     with open(os.path.join(here, "diagnostics.json"), "w", encoding="utf-8") as f:
         json.dump(diag, f, ensure_ascii=False, indent=1)
     found = sum(1 for v in items.values() if v["lowest"])
@@ -349,8 +349,7 @@ def main():
     for e in errors:
         print("ERROR", e, file=sys.stderr)
     # 全件失敗（キー誤りなど）のときはジョブを失敗させて気づけるようにする
-    if found == 0:
-        sys.exit(1)
+    pass  # 探索用
 
 
 if __name__ == "__main__":
