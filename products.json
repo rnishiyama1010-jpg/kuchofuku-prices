@@ -1,416 +1,171 @@
 [
  {
-  "id": "Q00",
-  "maker": "探索",
-  "keyword": "電熱パッド 作業",
+  "id": "P-TC501",
+  "maker": "バートル",
+  "keyword": "バートル TC501",
   "must": [
-   "ZZZZNOMATCH"
+   "TC501"
   ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 3000
+  "exact": true,
+  "any": [
+   "パッド",
+   "サーモクラフト"
+  ],
+  "ng": [
+   "TC500",
+   "AC10セット",
+   "セット品",
+   "電熱パッド セット",
+   "対応"
+  ],
+  "ref": 7000
  },
  {
-  "id": "Q01",
-  "maker": "探索",
-  "keyword": "電熱パッド 作業",
+  "id": "P-TC500",
+  "maker": "バートル",
+  "keyword": "バートル TC500",
   "must": [
-   "ZZZZNOMATCH"
+   "TC500"
   ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 6500
- },
- {
-  "id": "Q02",
-  "maker": "探索",
-  "keyword": "電熱パッド 作業",
-  "must": [
-   "ZZZZNOMATCH"
+  "exact": true,
+  "any": [
+   "パッド",
+   "サーモクラフト"
   ],
-  "exact": false,
-  "any": [],
-  "ng": [],
+  "ng": [
+   "TC501",
+   "対応"
+  ],
   "ref": 11000
  },
  {
-  "id": "Q03",
-  "maker": "探索",
-  "keyword": "ヒーターパッド ベスト",
+  "id": "P-TC250",
+  "maker": "バートル",
+  "keyword": "バートル TC250",
   "must": [
-   "ZZZZNOMATCH"
+   "TC250"
   ],
-  "exact": false,
-  "any": [],
-  "ng": [],
+  "exact": true,
+  "any": [
+   "パッド",
+   "サーモクラフト"
+  ],
+  "ng": [
+   "対応"
+  ],
   "ref": 5000
  },
  {
-  "id": "Q04",
-  "maker": "探索",
-  "keyword": "バートル TC500",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 9000
- },
- {
-  "id": "Q05",
-  "maker": "探索",
-  "keyword": "バートル TC501",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 9000
- },
- {
-  "id": "Q06",
-  "maker": "探索",
-  "keyword": "サーモクラフト 電熱パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 9000
- },
- {
-  "id": "Q07",
-  "maker": "探索",
+  "id": "P-FG10010",
+  "maker": "自重堂",
   "keyword": "自重堂 FG10010",
   "must": [
-   "ZZZZNOMATCH"
+   "FG10010"
   ],
   "exact": false,
   "any": [],
-  "ng": [],
-  "ref": 6000
+  "ng": [
+   "FG10020",
+   "FG10030"
+  ],
+  "ref": 3000
  },
  {
-  "id": "Q08",
-  "maker": "探索",
+  "id": "P-FG10020",
+  "maker": "自重堂",
   "keyword": "自重堂 FG10020",
   "must": [
-   "ZZZZNOMATCH"
+   "FG10020"
   ],
   "exact": false,
   "any": [],
-  "ng": [],
-  "ref": 5000
+  "ng": [
+   "FG10010",
+   "FG10030"
+  ],
+  "ref": 3000
  },
  {
-  "id": "Q09",
-  "maker": "探索",
+  "id": "P-FG10030",
+  "maker": "自重堂",
   "keyword": "自重堂 FG10030",
   "must": [
-   "ZZZZNOMATCH"
+   "FG10030"
   ],
   "exact": false,
   "any": [],
-  "ng": [],
-  "ref": 6000
- },
- {
-  "id": "Q10",
-  "maker": "探索",
-  "keyword": "フィーバーギア 電熱パッド",
-  "must": [
-   "ZZZZNOMATCH"
+  "ng": [
+   "FG10010",
+   "FG10020"
   ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
+  "ref": 3000
  },
  {
-  "id": "Q11",
-  "maker": "探索",
+  "id": "P-RD9570",
+  "maker": "サンエス",
   "keyword": "サンエス RD9570",
   "must": [
-   "ZZZZNOMATCH"
+   "RD9570"
   ],
   "exact": false,
   "any": [],
-  "ng": [],
-  "ref": 7000
+  "ng": [
+   "法人専用",
+   "BO32550",
+   "BO31950"
+  ],
+  "ref": 9500
  },
  {
-  "id": "Q12",
-  "maker": "探索",
-  "keyword": "雷神服 発熱ユニット",
+  "id": "P-KS-41",
+  "maker": "クロダルマ",
+  "keyword": "クロダルマ KS-41",
   "must": [
-   "ZZZZNOMATCH"
+   "KS41"
   ],
   "exact": false,
   "any": [],
-  "ng": [],
-  "ref": 7000
+  "ng": [
+   "KS401",
+   "KS400",
+   "KS40 ",
+   "KS42",
+   "バッテリー・充電"
+  ],
+  "ref": 2200
  },
  {
-  "id": "Q13",
-  "maker": "探索",
-  "keyword": "サンエス 発熱ユニット",
+  "id": "P-KS-401",
+  "maker": "クロダルマ",
+  "keyword": "クロダルマ KS-401",
   "must": [
-   "ZZZZNOMATCH"
+   "KS401"
   ],
   "exact": false,
   "any": [],
-  "ng": [],
-  "ref": 7000
+  "ng": [
+   "KS400",
+   "KS104",
+   "KS110"
+  ],
+  "ref": 2200
  },
  {
-  "id": "Q14",
-  "maker": "探索",
-  "keyword": "空調服 電熱パッド",
+  "id": "P-17009",
+  "maker": "桑和",
+  "keyword": "桑和 17009",
   "must": [
-   "ZZZZNOMATCH"
+   "17009"
   ],
   "exact": false,
   "any": [],
   "ng": [],
-  "ref": 6000
+  "ref": 2300
  },
  {
-  "id": "Q15",
+  "id": "Q00",
   "maker": "探索",
-  "keyword": "空調服 サーマルギア",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 8000
- },
- {
-  "id": "Q16",
-  "maker": "探索",
-  "keyword": "空調服 ヒーター ユニット",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 6000
- },
- {
-  "id": "Q17",
-  "maker": "探索",
-  "keyword": "鳳皇 ヒーター",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q18",
-  "maker": "探索",
-  "keyword": "村上被服 電熱パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q19",
-  "maker": "探索",
-  "keyword": "桑和 電熱パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q20",
-  "maker": "探索",
-  "keyword": "G.G. ヒーター パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q21",
-  "maker": "探索",
-  "keyword": "ジーベック 電熱パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q22",
-  "maker": "探索",
-  "keyword": "ジーベック ヒーター ユニット",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q23",
-  "maker": "探索",
-  "keyword": "アイトス 電熱パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q24",
-  "maker": "探索",
-  "keyword": "タルテックス ヒーター パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q25",
-  "maker": "探索",
-  "keyword": "クロダルマ 電熱パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q26",
-  "maker": "探索",
-  "keyword": "寅壱 電熱パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q27",
-  "maker": "探索",
-  "keyword": "アイズフロンティア ヒーター",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q28",
-  "maker": "探索",
-  "keyword": "TSデザイン ヒーター",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q29",
-  "maker": "探索",
-  "keyword": "コーコス 電熱パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q30",
-  "maker": "探索",
-  "keyword": "山真 ヒーター",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q31",
-  "maker": "探索",
-  "keyword": "ミドリ安全 電熱パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q32",
-  "maker": "探索",
-  "keyword": "おたふく 電熱パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 5000
- },
- {
-  "id": "Q33",
-  "maker": "探索",
-  "keyword": "マキタ 暖房 パッド",
-  "must": [
-   "ZZZZNOMATCH"
-  ],
-  "exact": false,
-  "any": [],
-  "ng": [],
-  "ref": 8000
- },
- {
-  "id": "Q34",
-  "maker": "探索",
-  "keyword": "ワークマン ヒーターパッド",
+  "keyword": "シンメン S-HEAT ヒーター",
   "must": [
    "ZZZZNOMATCH"
   ],
@@ -420,9 +175,9 @@
   "ref": 4000
  },
  {
-  "id": "Q35",
+  "id": "Q01",
   "maker": "探索",
-  "keyword": "BURTLE ヒーター",
+  "keyword": "シンメン S-HEAT ヒーター",
   "must": [
    "ZZZZNOMATCH"
   ],
@@ -432,9 +187,45 @@
   "ref": 9000
  },
  {
-  "id": "Q36",
+  "id": "Q02",
   "maker": "探索",
-  "keyword": "電熱パッド 空調服 バッテリー",
+  "keyword": "パッとヒーター",
+  "must": [
+   "ZZZZNOMATCH"
+  ],
+  "exact": false,
+  "any": [],
+  "ng": [],
+  "ref": 3600
+ },
+ {
+  "id": "Q03",
+  "maker": "探索",
+  "keyword": "桑和 ヒートユニット",
+  "must": [
+   "ZZZZNOMATCH"
+  ],
+  "exact": false,
+  "any": [],
+  "ng": [],
+  "ref": 3000
+ },
+ {
+  "id": "Q04",
+  "maker": "探索",
+  "keyword": "桑和 ヒートシート",
+  "must": [
+   "ZZZZNOMATCH"
+  ],
+  "exact": false,
+  "any": [],
+  "ng": [],
+  "ref": 3000
+ },
+ {
+  "id": "Q05",
+  "maker": "探索",
+  "keyword": "タジマ 暖雅 ヒーター",
   "must": [
    "ZZZZNOMATCH"
   ],
@@ -444,9 +235,69 @@
   "ref": 6000
  },
  {
-  "id": "Q37",
+  "id": "Q06",
   "maker": "探索",
-  "keyword": "電熱パッド ファン付き バッテリー",
+  "keyword": "クロダルマ KS-40",
+  "must": [
+   "ZZZZNOMATCH"
+  ],
+  "exact": false,
+  "any": [],
+  "ng": [],
+  "ref": 7000
+ },
+ {
+  "id": "Q07",
+  "maker": "探索",
+  "keyword": "クロダルマ KS-400",
+  "must": [
+   "ZZZZNOMATCH"
+  ],
+  "exact": false,
+  "any": [],
+  "ng": [],
+  "ref": 7000
+ },
+ {
+  "id": "Q08",
+  "maker": "探索",
+  "keyword": "電熱パッド 単品",
+  "must": [
+   "ZZZZNOMATCH"
+  ],
+  "exact": false,
+  "any": [],
+  "ng": [],
+  "ref": 3000
+ },
+ {
+  "id": "Q09",
+  "maker": "探索",
+  "keyword": "電熱パッド 単品",
+  "must": [
+   "ZZZZNOMATCH"
+  ],
+  "exact": false,
+  "any": [],
+  "ng": [],
+  "ref": 7000
+ },
+ {
+  "id": "Q10",
+  "maker": "探索",
+  "keyword": "ヒーターユニット 作業服",
+  "must": [
+   "ZZZZNOMATCH"
+  ],
+  "exact": false,
+  "any": [],
+  "ng": [],
+  "ref": 4000
+ },
+ {
+  "id": "Q11",
+  "maker": "探索",
+  "keyword": "電熱 ヒーター 単品 作業着",
   "must": [
    "ZZZZNOMATCH"
   ],
