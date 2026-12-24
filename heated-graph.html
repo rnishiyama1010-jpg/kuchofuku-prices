@@ -125,7 +125,7 @@ function draw(){
  unpin();
  const c=V[view];
  document.getElementById("q").textContent=c.q;document.getElementById("qs").textContent=c.qs;
- W=Math.max(220,Math.min(980,svg.parentNode.clientWidth-20));H=W<600?Math.round(W*2.1):760;
+ W=Math.max(220,Math.min(980,svg.parentNode.clientWidth-20));H=W<600?Math.round(W*(view==="zone"?2.7:2.1)):760;
  const nar=W<600;P=nar?PN:P0;
  const S=nar?60:66,LH=nar?17:18,MH=nar?15:15;
  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
@@ -155,11 +155,11 @@ function draw(){
   const vx=-(P.l-14),stp=fs2+3,ch=[...c.y.lab,"（",...c.y.unit,"）"],tot=ch.length*stp,y0=top/2-tot/2;
   ch.forEach((t,i)=>{const pr=t==="（"||t==="）";s+=pr?`<text transform="translate(${vx},${y0+i*stp+fs2/2}) rotate(90)" text-anchor="middle" dominant-baseline="central" font-size="${fs2}" fill="var(--text-primary)">${t}</text>`:`<text x="${vx}" y="${y0+i*stp+fs2}" text-anchor="middle" font-size="${fs2}" fill="var(--text-primary)">${t}</text>`;});}
  if(!nar)for(const [zx,zy,an,t] of c.zones)s+=`<text class="zone" x="${zx*pw0+60}" y="${zy*top+10}" text-anchor="${an}">${t}</text>`;
- s+=`<g id="lines"></g><g id="dots"></g><g id="cards"></g></g>`;svg.innerHTML=s;
+ s+=`<g id="cards"></g><g id="lines" style="pointer-events:none"></g><g id="dots" style="pointer-events:none"></g></g>`;svg.innerHTML=s;
  const gl=svg.querySelector("#lines"),gd=svg.querySelector("#dots"),gc=svg.querySelector("#cards");
   // 同じ帯・同じ列で重なる点は少しずらす
  const pts=D.map(d=>({d,x:sx(priceOf(d)),y:sy(d[c.y.k])}));
- pts.forEach((p,i)=>{let k=0;for(let j=0;j<i;j++){const q=pts[j];if(Math.abs(q.x-p.x)<8&&Math.abs(q.y-p.y)<8)k++;}if(k)p.x+=k*10;});
+ pts.forEach((p,i)=>{let k=0;for(let j=0;j<i;j++){const q=pts[j];if(Math.abs(q.x-p.x)<3&&Math.abs(q.y-p.y)<3)k++;}if(k)p.y-=k*9;});
  const segs=[],boxes=[],ov=(a,b)=>a.x1<b.x2&&b.x1<a.x2&&a.y1<b.y2&&b.y1<a.y2;
  for(const p of pts)boxes.push({x1:p.x-5,y1:p.y-5,x2:p.x+5,y2:p.y+5});
  svg.querySelectorAll(".zone,.cat").forEach(z=>{const r=z.getBBox();boxes.push({x1:r.x-2,y1:r.y-2,x2:r.x+r.width+2,y2:r.y+r.height+2});});
@@ -193,15 +193,18 @@ function draw(){
    for(const l of segs)if(segX(p,e,l[0],l[1]))sc0+=400;
    for(const o of boxes.slice(nb))if(segBox(p,e,o))sc0+=400;
    for(const l of segs)if(segBox(l[0],l[1],b))sc0+=400;
-   for(const q of pts)if(q!==p&&segBox(p,e,{x1:q.x-5,y1:q.y-5,x2:q.x+5,y2:q.y+5}))sc0+=200;
+   for(const q of pts)if(q!==p&&segBox(p,e,{x1:q.x-6,y1:q.y-6,x2:q.x+6,y2:q.y+6}))sc0+=900;
+   // ほかの品番の点のすぐそばにカードを置かない（取りちがえ防止）
+   for(const q of pts)if(q!==p&&q.x>b.x1-14&&q.x<b.x2+14&&q.y>b.y1-14&&q.y<b.y2+14)sc0+=150;
    if(sc0<bs){bs=sc0;best=b;}}}
   if(!best){const bx=Math.min(Math.max(p.x+g,2),iw-cw-2),by=Math.min(Math.max(p.y-chh/2,2),ih-chh-2);best={x1:bx,y1:by,x2:bx+cw,y2:by+chh};}
   boxes.push(best);
   const cx=(best.x1+best.x2)/2,ix=cx-S/2,iy=best.y1;
   const tx=Math.min(Math.max(p.x,ix),ix+S),ty=Math.min(Math.max(p.y,iy),iy+S);
   segs.push([{x:p.x,y:p.y},{x:tx,y:ty}]);
-  if(Math.hypot(tx-p.x,ty-p.y)>4)gl.insertAdjacentHTML("beforeend",`<line x1="${p.x}" y1="${p.y}" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="1.5"/>`);
-  gd.insertAdjacentHTML("beforeend",`<circle cx="${p.x}" cy="${p.y}" r="5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`);
+  const noDot=priceOf(d)==null;
+  if(!noDot&&Math.hypot(tx-p.x,ty-p.y)>4)gl.insertAdjacentHTML("beforeend",`<line x1="${p.x}" y1="${p.y}" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="1.5"/>`);
+  if(!noDot)gd.insertAdjacentHTML("beforeend",`<circle cx="${p.x}" cy="${p.y}" r="5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`);
   const img=d.logo?`<image href="img/logo/${d.logo}" x="${ix+6}" y="${iy+S*0.3}" width="${S-12}" height="${S*0.4}" preserveAspectRatio="xMidYMid meet"/>`:d.ph?`<image href="img/p/${encodeURIComponent(d.ph)}.jpg" x="${ix+3}" y="${iy+3}" width="${S-6}" height="${S-6}" preserveAspectRatio="xMidYMid meet"/>`:`<text x="${cx}" y="${iy+S/2+4}" text-anchor="middle" class="mk"${nar?` style="font-size:9px"`:""}>写真なし</text>`;
   gc.insertAdjacentHTML("beforeend",`<g class="pt" data-md="${esc(d.md)}" tabindex="0" role="button" aria-label="${esc(d.mk+" "+d.md)}"><rect x="${best.x1-2}" y="${best.y1-2}" width="${cw+4}" height="${chh+4}" rx="6" fill="#fff" fill-opacity=".92"/><rect class="frame" x="${ix}" y="${iy}" width="${S}" height="${S}" rx="6" fill="#fff" stroke="${col}" stroke-width="2.5"/>${img}${d.kind==="bat"||d.body?`<rect x="${ix+3}" y="${iy+S-18}" width="${S-6}" height="15" rx="3" fill="${d.body?"#8a5a12":"#1f5fae"}"/><text x="${cx}" y="${iy+S-6.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${d.body?"パッド別":"電池つき"}</text>`:""}<text class="mk" x="${cx}" y="${iy+S+MH}" text-anchor="middle">${esc(mkl)}</text><text class="md" x="${cx}" y="${iy+S+MH+LH}" text-anchor="middle">${esc(lab)}</text>${nal?`<text class="mk" x="${cx}" y="${iy+S+MH*2+LH}" text-anchor="middle">${esc(nal)}</text>`:""}</g>`);
  }
