@@ -99,6 +99,7 @@ function draw(){
  const gl=svg.querySelector("#lines"),gd=svg.querySelector("#dots"),gc=svg.querySelector("#cards");
  // 写真カード（縦長）：本当の位置に点、そばに写真＋品番。重ならず、線が短く交わらない場所を選ぶ
  const S=nar?32:70,SH=Math.round(S*1.2),LH=nar?13:15;
+ const MOB={AC2121:[-31,45],AC2041:[-28,45],AC2111:[-50,128],AC7141:[14,128]};
  const pts=D.map(d=>({d,x:sx(d.price),y:sy(d)}));
  // 同じ場所の点（AC2091とAC2091HBなど）は少し左右にずらす
  pts.forEach((p,i)=>{const same=pts.filter(q=>Math.abs(q.x-p.x)<1&&Math.abs(q.y-p.y)<1);if(same.length>1){const j=same.indexOf(p);p.x+=(j-(same.length-1)/2)*10;}});
@@ -106,13 +107,13 @@ function draw(){
  for(const p of pts)boxes.push({x1:p.x-5,y1:p.y-5,x2:p.x+5,y2:p.y+5});
  const meas=t=>{const e=document.createElementNS(NS,"text");e.setAttribute("class","md");e.textContent=t;gc.appendChild(e);const w=e.getComputedTextLength();e.remove();return w;};
  const segX=(a,b,c,d)=>{const o=(p,q,r)=>Math.sign((q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x));return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0;};
- const segBox=(a,b,o)=>{for(let i=1;i<10;i++){const x=a.x+(b.x-a.x)*i/10,y=a.y+(b.y-a.y)*i/10;if(x>o.x1&&x<o.x2&&y>o.y1&&y<o.y2)return true;}return false;};
+ const segBox=(a,b,o)=>{for(let i=1;i<40;i++){const x=a.x+(b.x-a.x)*i/40,y=a.y+(b.y-a.y)*i/40;if(x>o.x1-3&&x<o.x2+3&&y>o.y1-3&&y<o.y2+3)return true;}return false;};
  // 段の中に収める（案1は段、案2は数字の所と帯）
  const lim=p=>{if(view==="pos"){const r=rowsY.find(r=>r.k===p.d.pos);return [r.y1+2,r.y2-2];}const {top}=rowsY;return p.d.sh==null?[top+2,ih-2]:[2,top-2];};
  const nearX=0,near=a=>pts.filter(q=>Math.hypot(q.x-a.x,q.y-a.y)<S*1.8).length;
  for(const p of [...pts.filter(q=>q.d.sh!=null).sort((a,b)=>a.x-b.x),...pts.filter(q=>q.d.sh==null).sort((a,b)=>a.x-b.x)]){
   const d=p.d,cw=Math.max(S,meas(d.md)+4,d.tag?meas(d.tag)*0.92+4:0),chh=SH+LH*(d.tag?2:1)+3,[ly1,ly2]=lim(p);
-  let best=null,bs=1e9;const st=3,R=S*5;
+  let best=null,bs=1e9;const st=3,R=(nar&&d.sh==null&&MOB[d.md])?-1:S*5;
   for(let dx=-R;dx<=R;dx+=st)for(let dy=-R;dy<=R;dy+=st){
    const b={x1:p.x+dx-cw/2,y1:p.y+dy-chh/2,x2:p.x+dx+cw/2,y2:p.y+dy+chh/2};
    if(b.x1<2||b.x2>iw-2||b.y1<ly1||b.y2>ly2)continue;
@@ -120,10 +121,13 @@ function draw(){
    const ix0=(b.x1+b.x2)/2-S/2,e={x:Math.min(Math.max(p.x,ix0),ix0+S),y:Math.min(Math.max(p.y,b.y1),b.y1+SH)};
    let sc=Math.hypot(e.x-p.x,e.y-p.y);
    for(const l of segs){if(segX(p,e,l[0],l[1]))sc+=400;if(segBox(l[0],l[1],b))sc+=400;}
-   for(const o of boxes.slice(pts.length))if(segBox(p,e,o))sc+=400;
+   for(const o of boxes.slice(pts.length))if(segBox(p,e,o))sc+=2000;
    for(const q of pts)if(q!==p&&segBox(p,e,{x1:q.x-6,y1:q.y-6,x2:q.x+6,y2:q.y+6}))sc+=400;
    {const own=Math.hypot(e.x-p.x,e.y-p.y),bd=q=>{const x=Math.min(Math.max(q.x,ix0),ix0+S),y=Math.min(Math.max(q.y,b.y1),b.y1+SH);return Math.hypot(x-q.x,y-q.y);};for(const q of pts)if(q!==p&&bd(q)<own+4)sc+=150;}
    if(sc<bs){bs=sc;best=b;}}
+
+  // スマホでは右の2つ（AC2111とAC7141）の点がほぼ同じ所に来るので、帯の写真は手で置く（点からのずれ。幅に合わせて伸び縮み）
+  if(nar&&d.sh==null&&MOB[d.md]){const m=MOB[d.md],k=iw/240,cx0=p.x+m[0]*k,cy0=p.y+m[1];best={x1:cx0-cw/2,y1:cy0-chh/2,x2:cx0+cw/2,y2:cy0+chh/2};}
   if(!best){const bx=Math.min(Math.max(p.x+6,2),iw-cw-2),by=Math.min(Math.max(p.y-chh/2,ly1),ly2-chh);best={x1:bx,y1:by,x2:bx+cw,y2:by+chh};}
   boxes.push(best);
   const cx=(best.x1+best.x2)/2,ix=cx-S/2,iy=best.y1,tx=Math.min(Math.max(p.x,ix),ix+S),ty=Math.min(Math.max(p.y,iy),iy+SH);
