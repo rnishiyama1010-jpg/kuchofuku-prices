@@ -1,4 +1,4 @@
-name: 最安値の毎日更新
+name: 最安値の毎日更新（探索ブランチ fan-set-probe）
 
 on:
   schedule:
@@ -31,15 +31,11 @@ jobs:
           AMAZON_CREDENTIAL_ID: ${{ secrets.AMAZON_CREDENTIAL_ID }}
           AMAZON_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREDENTIAL_SECRET }}
           AMAZON_CREDENTIAL_VERSION: ${{ secrets.AMAZON_CREDENTIAL_VERSION }}
-        run: python fetch_prices.py
+        run: python probe/probe_sets.py
       - name: 変更があれば保存
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add prices.json diagnostics.json
-          git diff --cached --quiet || git commit -m "最安値を更新 $(TZ=Asia/Tokyo date '+%F %H:%M')"
+          git add probe/out.json
+          git diff --cached --quiet || git commit -m "探索結果 $(TZ=Asia/Tokyo date '+%F %H:%M')"
           git push
-      - name: 値下がりのお知らせ（alerts.json の金額を切ったら Issue）
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python check_alerts.py
