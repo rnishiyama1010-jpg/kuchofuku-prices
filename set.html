@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, indexifembedded">
+<title>空調服・ファン付きウェアのファン＋バッテリーのセット比較表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap"></noscript>
+<style>
+/* Layout: 白基調のカタログ。上に条件バー、下に仕様表（狭い画面ではカード）。数値は等幅で揃える */
+:root{
+  --bg:#FFFFFF; --panel:#EDF1F6; --ink:#14181D; --body:#4A545F; --mute:#8E959D;
+  --line:#E2E4E6; --accent:#1B3A5C; --accent-soft:#DCE6F1; --new:#2F6B4F; --new-soft:#E3F0E8; --warn:#8A5A12;
+  --display:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --amazon:#FF9900; --rakuten:#BF0000; --yahoo:#FF0033;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161B; --panel:#1A2029; --ink:#EEF1F4; --body:#B9C1CA; --mute:#7F8893;
+  --line:#2A323D; --accent:#8FB4DA; --accent-soft:#1F2D3D; --new:#7CC79E; --new-soft:#1B2C23; --warn:#E0B25F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161B; --panel:#1A2029; --ink:#EEF1F4; --body:#B9C1CA; --mute:#7F8893;
+  --line:#2A323D; --accent:#8FB4DA; --accent-soft:#1F2D3D; --new:#7CC79E; --new-soft:#1B2C23; --warn:#E0B25F; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--body);font-family:var(--sans);font-size:15px;line-height:1.75}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:8px 8px}
+.pr{font-size:12px;color:var(--mute);border:1px solid var(--line);display:inline-block;padding:2px 10px;border-radius:2px;letter-spacing:.04em}
+header{display:grid;gap:12px;padding-block:20px 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-family:var(--display);color:var(--ink);font-size:clamp(28px,4.4vw,42px);line-height:1.3;margin:0;text-wrap:balance;letter-spacing:.02em}
+.lead{max-width:62ch;margin:0}
+.meta{font-size:12.5px;color:var(--mute)}
+h2{font-family:var(--display);color:var(--ink);font-size:24px;margin:0;text-wrap:balance}
+section{display:grid;gap:14px;padding-block:8px}
+
+/* 選び方 */
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.point{background:var(--bg);padding:18px 20px;display:grid;gap:6px;min-width:0}
+.point b{color:var(--ink);font-size:15.5px}
+.point .unit{font-family:var(--mono);color:var(--accent);font-size:13px}
+.point p{margin:0;font-size:14px}
+
+/* 条件バー */
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;background:var(--panel);padding:16px 18px;border-radius:4px}
+.ctl{display:grid;gap:6px}
+.ctl>span{font-size:12px;color:var(--mute);letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--body);padding:4px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chip:focus-visible,select:focus-visible,a:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+select{font:inherit;font-size:13.5px;padding:5px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink);cursor:pointer}
+.count{margin-left:auto;font-size:13px;color:var(--mute)}
+.count b{font-family:var(--mono);color:var(--ink)}
+
+/* 表 */
+.tablebox{overflow-x:auto;border-top:2px solid var(--ink)}
+table{width:100%;border-collapse:collapse;min-width:900px;font-size:13.5px;line-height:1.55}
+th{font-size:12px;font-weight:500;color:var(--mute);text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap;letter-spacing:.04em}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{padding:8px 8px}
+td.name{width:38%}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+td .sub{display:block;font-family:var(--sans);font-size:11.5px;color:var(--mute);white-space:normal;text-align:right}
+.name b{display:block;color:var(--ink);font-size:14.5px;line-height:1.45}
+.name .model{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.name .maker{font-size:12px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{font-size:11px;padding:0 7px;border-radius:2px;background:var(--accent-soft);color:var(--accent);line-height:1.8}
+.tag.new{background:var(--new-soft);color:var(--new);font-weight:700}
+.compat{font-size:12px;display:block;margin-top:4px;color:var(--body)}
+.compat .warn{color:var(--warn)}
+.compat .warn::before{content:"／"}
+.buy{display:flex;justify-content:space-between;align-items:baseline;gap:10px;white-space:nowrap;font-size:13px;font-weight:700;line-height:1.5;color:var(--ink);text-decoration:none;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--shop);padding:5px 10px 5px 9px;border-radius:4px;box-shadow:0 1px 2px rgba(20,24,29,.08);transition:background .15s,box-shadow .15s;text-align:left}
+.buy .bp{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14px;font-weight:700}
+.buy .bp small{font-family:var(--sans);font-size:10.5px;font-weight:400;color:var(--mute);margin-left:2px}
+.buy .bp small.at{display:block;margin-left:0;font-size:9.5px;letter-spacing:0}
+.buy .bp.go{font-family:var(--sans);font-size:11.5px;font-weight:400;color:var(--mute)}
+.buy:hover{background:var(--panel);box-shadow:0 2px 6px rgba(20,24,29,.14)}
+.buy .ys{margin-left:-10px;margin-right:auto}.buy.amazon{--shop:var(--amazon)}.buy.rakuten{--shop:var(--rakuten)}.buy.yahoo{--shop:var(--yahoo)}
+.low{display:block;font-size:11.5px;font-family:var(--sans);color:var(--mute);white-space:nowrap;text-align:right}
+.low b{color:var(--ink);font-weight:500}
+.site-r{color:var(--rakuten)}.site-y{color:var(--yahoo)}
+.shops{display:grid;gap:5px;min-width:210px}
+@media (max-width:760px){.shops{grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;gap:4px}.shops .buy{flex-direction:column;align-items:flex-start;gap:0;padding:8px 4px 8px 7px;font-size:12px;white-space:normal;line-height:1.35}.buy .bp{font-size:12px;letter-spacing:-.02em}.buy .bp.go{font-size:10.5px}.ys{display:none}}
+.bar{height:3px;background:var(--line);margin-top:6px;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+
+/* 狭い画面はカード */
+.cards{display:none}
+@media (max-width:760px){
+  .tablebox{display:none}
+  .cards{display:grid;gap:8px}
+  .card{border:1px solid var(--line);border-radius:4px;padding:10px 12px;display:grid;gap:6px;min-width:0}
+  .card dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;margin:0}
+  .card dl .wide{grid-column:span 2}
+  .card dd{font-size:13px}
+  .card dt{font-size:11.5px;color:var(--mute)}
+  .card dd{margin:0;font-family:var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+  .card .compat{margin-top:0}
+  .card .low{text-align:left}
+  .count{margin-left:0;width:100%}
+}
+.empty{padding:24px;text-align:left;color:var(--mute)}
+
+.notice{font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:16px;display:grid;gap:2px}
+.notice p{margin:0}
+.biz{margin-top:16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.biz p{margin:0;flex:1 1 320px;font-size:13px;color:var(--body)}
+.biz b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.biz a{font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:4px;padding:8px 14px;text-decoration:none;white-space:nowrap}
+.biz small{font-size:11px;color:var(--mute);margin-left:4px}
+.related{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.related b{color:var(--ink);font-size:12.5px}
+.related a{color:var(--accent)}
+
+@media (max-width:560px){.wrap{padding-inline:8px}.controls{padding:12px;gap:12px 16px}.chips{gap:5px}.chip{font-size:12px;padding:3px 9px;letter-spacing:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.nextread{margin:8px 0 0;text-align:left;line-height:1.5}.nextread a{display:inline-block;padding:6px 14px;border-radius:4px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;text-decoration:none}.nextread a:hover{opacity:.9}@media (max-width:760px){.nextread a{font-size:12px;padding:5px 10px}.biz,.notice{margin-top:8px}.related{margin-top:4px}}
+.buy.na{opacity:.45;cursor:default}
+/* 商品写真とメーカーロゴ */
+.prod{display:flex;gap:12px;align-items:flex-start}
+.prod .txt{min-width:0;flex:1}
+.pic{flex:0 0 76px;width:76px;height:76px;border:1px solid var(--line);border-radius:4px;background:#fff;object-fit:contain;display:block}
+.pic.nopic{display:flex;align-items:center;justify-content:center;padding:8px;background:#F7F8FA}
+.pic.nopic img{max-width:100%;max-height:26px}
+.pic.nopic.dk{background:#2B2F35}
+.mk{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mlogo{height:16px;width:auto;max-width:92px;display:block}
+.mlogo.dk{background:#2B2F35;padding:2px 4px;border-radius:2px;height:18px}
+@media (max-width:760px){.pic{flex-basis:64px;width:64px;height:64px}}
+.vk{display:block;font-size:11.5px;font-weight:400;color:var(--mute);line-height:1.4}
+.cnt{display:block;font-size:11.5px;color:var(--mute);font-family:var(--sans);white-space:normal;text-align:right}
+td.name{width:40%}
+/* セット：写真2枚・ばらで買うと */
+.pair{display:flex;gap:4px;flex:0 0 140px}
+.pair .pic{flex:0 0 68px;width:68px;height:68px}
+@media (max-width:760px){.pair{flex-basis:116px}.pair .pic{flex-basis:56px;width:56px;height:56px}}
+td.bara{text-align:right;white-space:nowrap;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.bara .sub,.bara-sub{display:block;font-family:var(--sans);font-size:11.5px;color:var(--mute);white-space:normal}
+.diff{display:inline-block;margin-top:4px;font-family:var(--sans);font-size:12px;font-weight:700;padding:1px 8px;border-radius:2px;line-height:1.7;white-space:nowrap}
+.diff.b{background:#FDF0E1;color:#8A5A12}.diff.s{background:var(--new-soft);color:var(--new)}.diff.e{background:var(--panel);color:var(--body)}
+.tag.yoyaku{background:#FDF0E1;color:#8A5A12;font-weight:700}
+.inc{display:block;font-size:12px;color:var(--body);margin-top:4px}
+</style>
+
+<div class="wrap">
+
+  <section aria-labelledby="h-list">
+    <h2 id="h-list">ファン＋バッテリーのセット一覧</h2>
+    <span class="meta" style="font-size:12.5px;color:var(--mute)">最安値：<span id="upd">楽天市場・Yahoo!ショッピングから1日数回更新</span></span>
+    <div class="controls">
+      <div class="ctl"><span>メーカー</span><div class="chips" id="makerChips"></div></div>
+      <div class="ctl"><span>バッテリーの最大電圧</span><div class="chips" id="voltChips"></div></div>
+      <label class="ctl" for="sort"><span>並び順</span>
+        <select id="sort">
+          <option value="price">セットの最安値が安い順</option>
+          <option value="diff">ばらで買うより安い順</option>
+          <option value="air">最大風量が大きい順</option>
+        </select>
+      </label>
+      <label class="toggle" for="only26"><input type="checkbox" id="only26"> 2026年・2027年モデルのみ</label>
+      <span class="count"><b id="cnt">0</b> 件</span>
+    </div>
+    <div class="tablebox">
+      <table>
+        <thead><tr>
+          <th>セットの中身（バッテリー＋ファン）</th><th class="num">最大風量</th><th class="num">ばらで買うと</th><th>セットの販売店ごとの最安値（税込）</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <aside class="biz" aria-label="法人・まとめ買いの方へ"><p><b>会社・現場でまとめて購入する方へ</b>社員分の空調服やファン・バッテリーをまとめて揃えるなら、作業服通販「フクくる」もご検討ください。</p><a href="https://x.gd/0n7uS" target="_blank" rel="nofollow sponsored noopener">フクくるを見る</a><small>PR</small></aside>
+
+  <div class="notice">
+    <p>「ばらで買うと」は、このサイトのバッテリーの最安値とファンの最安値を足した金額です。別々の店で買うと、送料が2回かかることがあります。バッテリーかファンの単品をこのサイトで扱っていないセットは「—」です。</p>
+    <p>セットの最安値は、メーカーのセット品番か、バッテリーとファンの品番が2つとも商品名に入っている新品だけを集めています。服が付いた一式セット、中古品・未使用品は入れていません。</p>
+    <p>最大風量は、セットのバッテリーとファンを組み合わせたときのメーカー公称値（ファン2個の合計）です。測り方はメーカーごとに違うので、メーカーをまたいだ比べ方は目安にしてください。</p>
+    <p>2027年モデル（バートル AC11・AC11-1・AC11-2・IC11-1）は発売前のため、予約販売の値段です。数字は販売店の予約ページに載っているもので（2026年12月時点）、お届けの予定は店によって4月末〜5月末と書かれています。</p>
+    <p>「同じ色でそろえる」行のセットの値段は、バッテリーとファンの色を選べる AC11＋AC11-2 のセットの最安値です（確かめた店では、色で値段は変わりませんでした）。同じ色にそろえられるのは、パイソングリーン・メタリックブラック・メタリックゴールドの3色です。「ばらで買うと」は同じ色のバッテリーとファンの最安値の合計です。</p>
+    <p>価格は変動します。表示は調査・取得時点の販売店の掲載値です。購入前に販売ページで最新の価格と中身をご確認ください。</p>
+    <p>楽天市場・Yahoo!ショッピングの価格は、それぞれの新品の税込最安値を1日数回取得したもので、送料は含みません（「＋送料」は送料別の店です）。最安値が取れなかった店は「価格を見る」と表示しています。</p>
+    <p class="amzn" hidden>Amazonの価格はカートに表示される新品の税込価格で、1日数回取得しています（送料が別にかかる場合があります）。価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。</p>
+    <p class="amzn" hidden>本サイト上で表示されるコンテンツの一部は、アマゾンジャパン合同会社またはその関連会社により提供されたものです。これらのコンテンツは「現状有姿」で提供されており、随時変更または削除される場合があります。</p>
+  </div>
+  <p class="nextread"><a href="https://www.stockmedia.biz/battery" target="_top">次に見る：バッテリーの最安値</a> <a href="https://www.stockmedia.biz/fan" target="_top">ファンの最安値</a></p>
+  <nav class="related" aria-label="関連記事"><b>あわせて読みたい</b><a href="https://www.stockmedia.biz/battery-shindan" target="_top">30秒バッテリー診断</a><a href="https://www.stockmedia.biz/post/battery-compatibility" target="_top">メーカー別 互換性まとめ</a><a href="https://www.stockmedia.biz/post/how-to-choose-battery" target="_top">空調服バッテリーの選び方</a></nav>
+</div>
+
+<script>
+// id: prices.json のキー / bat・fan: 「ばらで買うと」に使う単品のキー（fan は色違いのうち一番安いもの）/ bi・fi: 写真（img/ からの場所）
+// air: 最大風量L/秒（ファン2個・セットのバッテリーで） v: バッテリーの最大電圧 y: 年式
+const D=[
+ {id:"S-AC11+AC11-1",mk:"バートル",nm:"エアークラフト バッテリー＋ファン（2027年 34V・ブラック）",md:"AC11 ＋ AC11-1",bi:"p/AC11-39.jpg",fi:"f/AC11-1.jpg",y:2027,v:34,air:130,airN:"34V時（45分で自動25V）",bat:"AC11",fan:["F-AC11-1"],pre:true,q:"バートル AC11 AC11-1 セット"},
+ {id:"S-AC11+AC11-2",mk:"バートル",nm:"エアークラフト バッテリー＋カラーファン（2027年 34V）",md:"AC11 ＋ AC11-2",inc:"バッテリーとファンの色を別々に選べる店が多い",bi:"p/AC11-39.jpg",fi:"f/AC11-2-39.jpg",y:2027,v:34,air:130,airN:"34V時（45分で自動25V）",bat:"AC11",fan:["F-AC11-2-39","F-AC11-2-16","F-AC11-2-48","F-AC11-2-54","F-AC11-2-72","F-AC11-2-96"],pre:true,q:"バートル AC11 AC11-2 セット"},
+ {id:"S-AC11+AC11-2",mk:"バートル",nm:"エアークラフト バッテリー＋カラーファン（2027年 34V・メタリックブラックでそろえる）",md:"AC11 ＋ AC11-2",bi:"p/AC11-39.jpg",fi:"f/AC11-2-39.jpg",y:2027,v:34,air:130,airN:"34V時（45分で自動25V）",bat:"AC11-39",fan:["F-AC11-2-39"],pre:true,inc:"バッテリーもファンもメタリックブラック（色番号39）",same:true,q:"バートル AC11 AC11-2 セット"},
+ {id:"S-AC11+AC11-2",mk:"バートル",nm:"エアークラフト バッテリー＋カラーファン（2027年 34V・パイソングリーンでそろえる）",md:"AC11 ＋ AC11-2",bi:"p/AC11-16.jpg",fi:"f/AC11-2-16.jpg",y:2027,v:34,air:130,airN:"34V時（45分で自動25V）",bat:"AC11-16",fan:["F-AC11-2-16"],pre:true,inc:"バッテリーもファンもパイソングリーン（色番号16）",same:true,q:"バートル AC11 AC11-2 セット"},
+ {id:"S-AC11+AC11-2",mk:"バートル",nm:"エアークラフト バッテリー＋カラーファン（2027年 34V・メタリックゴールドでそろえる）",md:"AC11 ＋ AC11-2",bi:"p/AC11-72.jpg",fi:"f/AC11-2-72.jpg",y:2027,v:34,air:130,airN:"34V時（45分で自動25V）",bat:"AC11-72",fan:["F-AC11-2-72"],pre:true,inc:"バッテリーもファンもメタリックゴールド（色番号72）",same:true,q:"バートル AC11 AC11-2 セット"},
+ {id:"S-AC11+IC11-1",mk:"バートル",nm:"アイスクラフト バッテリー＋ペルチェファン（2027年 34V）",md:"AC11 ＋ IC11-1",bi:"p/AC11-39.jpg",fi:null,y:2027,v:34,air:null,airN:"",bat:null,fan:null,pre:true,tag:"ペルチェ",q:"バートル AC11 IC11-1 セット"},
+ {id:"S-AC10+AC10-1",mk:"バートル",nm:"エアークラフト バッテリー＋ファン（30V・ブラック）",md:"AC10 ＋ AC10-1",bi:"p/AC10.jpg",fi:"f/AC10-1.jpg",y:2026,v:30,air:120,airN:"30V時（1時間で自動23V）",bat:"AC10",fan:["F-AC10-1"],q:"バートル AC10 AC10-1 セット"},
+ {id:"S-AC10+AC10-2",mk:"バートル",nm:"エアークラフト バッテリー＋カラーファン（30V）",md:"AC10 ＋ AC10-2",bi:"p/AC10.jpg",fi:"f/AC10-2-64.jpg",y:2026,v:30,air:120,airN:"30V時（1時間で自動23V）",bat:"AC10",fan:["F-AC10-2-70","F-AC10-2-90","F-AC10-2-67","F-AC10-2-99","F-AC10-2-64","F-AC10-2-72"],q:"バートル AC10 AC10-2 セット"},
+ {id:"S-AC10+IC10-1",mk:"バートル",nm:"アイスクラフト バッテリー＋ペルチェファン（30V）",md:"AC10 ＋ IC10-1",bi:"p/AC10.jpg",fi:"f/IC10-1.jpg",y:2026,v:30,air:60,airN:"30V時",bat:"AC10",fan:["F-IC10-1"],tag:"ペルチェ −23℃",q:"バートル AC10 IC10-1 セット"},
+ {id:"SK25012K90",mk:"株式会社空調服",nm:"空調服® スターターキット 25V（ロングケーブル）",md:"SK25012",bi:"p/SK25012K90.jpg",fi:"f/FA25112.jpg",y:2025,v:25,air:103,airN:"25V時（約2時間）",bat:null,fan:null,inc:"バッテリー・ファン2個・ケーブル",q:"空調服 スターターキット SK25012"},
+ {id:"S-SK23011",mk:"株式会社空調服",nm:"空調服® スターターキット 18V",md:"SK23011",bi:"p/BT23211.jpg",fi:"f/FA23112.jpg",y:2023,v:18,air:106,airN:"18Vターボ時（20秒）",bat:null,fan:null,inc:"バッテリー・ファン2個・ケーブル",q:"空調服 スターターキット SK23011"},
+ {id:"S-SK23021",mk:"株式会社空調服",nm:"空調服® スターターキット 14.4V",md:"SK23021",bi:null,fi:"f/FA01012.jpg",y:2023,v:14.4,air:76,airN:"14.4Vターボ時（5分）",bat:null,fan:null,inc:"バッテリー・ファン2個・ケーブル",q:"空調服 スターターキット SK23021"},
+ {id:"S-RD9690PJ+RD9610PH",mk:"サンエス",nm:"空調風神服 JapanLabel 24V バッテリー＋ファン（ななめ）",md:"RD9690PJ ＋ RD9610PH",bi:"p/RD9690PJ.jpg",fi:"f/RD9610PH.jpg",y:2026,v:24,air:100,airN:"TURBO 24V時（約5分）",bat:"RD9690PJ",fan:["F-RD9610PH"],q:"空調風神服 RD9690PJ RD9610PH"},
+ {id:"S-RD9690PJ+RD9620PH",mk:"サンエス",nm:"空調風神服 JapanLabel 24V バッテリー＋ファン（フラット）",md:"RD9690PJ ＋ RD9620PH",bi:"p/RD9690PJ.jpg",fi:"f/RD9620PH.jpg",y:2026,v:24,air:100,airN:"TURBO 24V時（約5分）",bat:"RD9690PJ",fan:["F-RD9620PH"],q:"空調風神服 RD9690PJ RD9620PH"},
+ {id:"S-RD9680G+RD9630H",mk:"サンエス",nm:"空調風神服 GlobalLabel 30V バッテリー＋ファン",md:"RD9680G ＋ RD9630H",bi:"p/RD9680G.jpg",fi:"f/RD9630H.jpg",y:2026,v:30,air:108,airN:"30V時（約15分）",bat:"RD9680G",fan:["F-RD9630H"],q:"空調風神服 RD9680G RD9630H"},
+ {id:"S-RD9580G+RD9530H",mk:"サンエス",nm:"空調風神服 GlobalLabel 24V デバイスセット",md:"RD9580G ＋ RD9530H",bi:null,fi:"f/RD9530H.jpg",y:2025,v:24,air:100,airN:"24V時（約15分）",bat:null,fan:null,q:"空調風神服 RD9580G RD9530H"},
+ {id:"S-RD9292J+RD9211H",mk:"サンエス",nm:"空調風神服 JapanLabel 12V バッテリー＋ファン（ななめ）",md:"RD9292J ＋ RD9211H",bi:null,fi:"f/RD9211H.jpg",y:2026,v:15,air:68.3,airN:"強（15V）時",bat:null,fan:null,q:"空調風神服 RD9292J RD9211H"},
+ {id:"S-V3001+V3002",mk:"村上被服",nm:"鳳皇 V30 バッテリー＋ファン（30V）",md:"V3001 ＋ V3002",bi:"p/V3001.jpg",fi:"f/V3002.jpg",y:2026,v:30,air:120,airN:"30V時",bat:"V3001",fan:["F-V3002"],q:"鳳皇 V3001 V3002 セット"},
+ {id:"SV900",mk:"村上被服",nm:"鳳皇 コンプリートセット 19V",md:"SV900",bi:"p/SV900.jpg",fi:null,y:2026,v:19,air:82,airN:"19V時（約30分で自動12V）",bat:null,fan:null,warn:"充電用のUSB-C電源アダプターは別売り",q:"鳳皇 SV900",aq:"村上被服 SV900"},
+ {id:"S-18302+18301",mk:"桑和",nm:"G.GROUND バッテリー＋ハイパワーファン（20V）",md:"18302 ＋ 18301",bi:"p/18302.jpg",fi:"f/18301.jpg",y:2024,v:20,air:97,airN:"20V時（2分）",bat:"18302",fan:["F-18301"],q:"桑和 18302 18301 セット"},
+ {id:"16108",mk:"桑和",nm:"G.G. 16108機器セット 15V",md:"16108",bi:"p/16108.jpg",fi:null,y:2025,v:15,air:80,airN:"15V時",bat:null,fan:null,q:"桑和 16108"},
+ {id:"S-KS-300",mk:"クロダルマ",nm:"エアーセンサーneo ファン・バッテリーフルセット 36V（ブラック）",md:"KS-300",bi:"p/S-KS-300.jpg",fi:"f/S-KS-300.jpg",y:2026,v:36,air:150,airN:"36V時（30分で自動21V）",bat:null,fan:null,inc:"バッテリー・ファン2個・二股ケーブル・急速充電器",q:"クロダルマ KS-300"},
+ {id:"S-KS-300-1",mk:"クロダルマ",nm:"エアーセンサーneo ファン・バッテリーフルセット 36V（カラーファン）",md:"KS-300-1",bi:"p/S-KS-300-1.jpg",fi:"f/S-KS-300-1.jpg",y:2026,v:36,air:150,airN:"36V時（30分で自動21V）",bat:null,fan:null,inc:"ゴールド・シルバー・レッド",q:"クロダルマ KS-300-1"},
+ {id:"S-KS-100",mk:"クロダルマ",nm:"エアーセンサーneo ファン・バッテリーフルセット 15V",md:"KS-100",bi:"p/S-KS-100.jpg",fi:"f/S-KS-100.jpg",y:null,v:15,air:86,airN:"15V時（1時間で自動12V）",bat:null,fan:null,inc:"バッテリー・ファン2個・二股ケーブル・充電器",q:"クロダルマ KS-100"},
+ {id:"S-KS-60",mk:"クロダルマ",nm:"エアーセンサー1 ファン・バッテリーフルセット 12V",md:"KS-60",bi:"p/S-KS-60.jpg",fi:"f/S-KS-60.jpg",y:2024,v:12,air:72,airN:"12V時（30分で自動8V）",bat:null,fan:null,inc:"バッテリー・ファン2個・二股ケーブル・充電器（単品の販売なし）",q:"クロダルマ KS-60"},
+ {id:"S-KBTM30V+HP30V",mk:"山真",nm:"アイスマン ワイヤレスハイパワーバッテリー30V＋ハイパワーファン",md:"KBTM30V-SET ＋ HP30V-SET",bi:null,fi:null,y:2026,v:30,air:120,airN:"30V時（1時間で自動16V）",bat:null,fan:null,q:"山真 KBTM30V-SET HP30V-SET"},
+ {id:"S-90023+90022",mk:"アイズフロンティア",nm:"A.C.C. バッテリー＋ファン（32V）",md:"90023 ＋ 90022",bi:"p/90023.jpg",fi:"f/90022.jpg",y:2026,v:32,air:105,airN:"32V時（15分）",bat:null,fan:null,q:"アイズフロンティア 90023 90022"},
+];
+const CHIPLBL={"株式会社空調服":"空調服","アイズフロンティア":"アイズ"};
+const MAKERS=["すべて",...new Set(D.map(d=>d.mk))];
+const VOLTS=[["すべて",()=>true],["30V以上",v=>v>=30],["24〜28V",v=>v>=24&&v<30],["20V以下",v=>v<24]];
+const st={mk:"すべて",vc:"すべて",sort:"price",only26:false};
+const maxAir=Math.max(...D.map(d=>d.air||0));
+const LOGO={"バートル":{f:"burtle.png"},"サンエス":{f:"sun-s.png"},"株式会社空調服":{f:"kuchofuku.svg"},"桑和":{f:"sowa.svg"},"村上被服":{f:"hooh.png"},"アイズフロンティア":{f:"izfrontier.svg",dk:1}};
+
+const yen=n=>"¥"+n.toLocaleString("ja-JP");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const amz=q=>"https://www.amazon.co.jp/s?k="+encodeURIComponent(q)+"&tag=stockmedia-22";
+// 楽天市場は楽天アフィリエイト（直接リンク）経由
+const RK_A="https://hb.afl.rakuten.co.jp/hgc/1f275f02.4e7ba978.1f275f03.e4d24174/?pc=",RK_B="&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9";
+const msmR=u=>RK_A+encodeURIComponent(u)+RK_B;
+const rkt=q=>msmR("https://search.rakuten.co.jp/search/mall/"+encodeURIComponent(q)+"/");
+// Yahoo!ショッピングはバリューコマース（MyLink）経由
+const VC_Y="https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791011&pid=892765958&vc_url=";
+const vcY=u=>VC_Y+encodeURIComponent(u);
+const yhs=q=>vcY("https://shopping.yahoo.co.jp/search?p="+encodeURIComponent(q));
+const R='target="_blank" rel="nofollow sponsored noopener"';
+const PRICE_URL="https://rnishiyama1010-jpg.github.io/kuchofuku-prices/prices.json";
+let LIVE={};
+const live=d=>LIVE[d.id]||{};
+// Amazon（Creators API）の価格。規約で、取得から24時間を過ぎた値は使えない・価格の横に取得時刻と注意書きが要る。
+const AMZ_TTL=24*3600e3;
+let HAS_AMZ=false;
+function freshen(items){HAS_AMZ=false;for(const k in items){const r=items[k];if(!r)continue;const a=r.amazon;if(a&&!(a.price&&a.url&&a.at&&Date.now()-new Date(a.at).getTime()<AMZ_TTL))r.amazon=null;if(r.amazon)HAS_AMZ=true;const c=["amazon","rakuten","yahoo"].filter(s=>r[s]&&r[s].price).map(s=>[r[s].price,s]).sort((x,y)=>x[0]-y[0]);r.lowest=c.length?{site:c[0][1],price:c[0][0]}:null;}return items;}
+const jst=s=>{const t=new Date(new Date(s).getTime()+9*3600e3);return `${t.getUTCMonth()+1}/${t.getUTCDate()} ${t.getUTCHours()}:${String(t.getUTCMinutes()).padStart(2,"0")}`;};
+const AMZ_NOTE="価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。";
+const amzBtn=(d,q)=>{const a=live(d).amazon;return a&&a.price?`<a class="buy amazon" href="${esc(a.url)}" ${R} title="${AMZ_NOTE}">Amazon<span class="bp">${yen(a.price)}<small class="at">${jst(a.at)}時点</small></span></a>`:`<a class="buy amazon" href="${amz(q)}" ${R}>Amazon<span class="bp go">価格を見る</span></a>`;};
+const shopUrl=(d,site,fb)=>{const u=live(d)[site]&&live(d)[site].url;if(!u)return fb(d.q);if(site==="yahoo"&&/^https?:\/\/([a-z]+\.)?shopping\.yahoo\.co\.jp\//.test(u))return vcY(u);if(site==="rakuten"&&/^https?:\/\/item\.rakuten\.co\.jp\//.test(u))return msmR(u);return u;};
+function sitePrice(d,k){
+  const x=live(d)[k];
+  return x&&x.price?`<span class="bp">${yen(x.price)}${x.freeShipping?"":"<small>＋送料</small>"}</span>`:'<span class="bp go">価格を見る</span>';
+}
+const shops=d=>`<div class="shops">${amzBtn(d,d.aq||d.q)}<a class="buy rakuten" href="${shopUrl(d,"rakuten",rkt)}" ${R}>楽天市場${sitePrice(d,"rakuten")}</a><a class="buy yahoo" href="${shopUrl(d,"yahoo",yhs)}" ${R}>Yahoo!<span class="ys">ショッピング</span>${sitePrice(d,"yahoo")}</a></div>`;
+
+function chips(el,list,key){
+  el.innerHTML="";
+  list.forEach(item=>{
+    const label=Array.isArray(item)?item[0]:item;
+    const b=document.createElement("button");
+    b.type="button";b.className="chip";b.textContent=CHIPLBL[label]||label;
+    b.setAttribute("aria-pressed",String(st[key]===label));
+    b.addEventListener("click",()=>{st[key]=label;chips(el,list,key);render()});
+    el.appendChild(b);
+  });
+}
+const lg=(d,c)=>{const l=LOGO[d.mk];return l?`<img class="${c}${l.dk?" dk":""}" src="img/logo/${l.f}" alt="${esc(d.mk)}のロゴ" loading="lazy">`:"";};
+const one=(d,src,what)=>src?`<img class="pic" src="img/${src}" alt="${esc(d.mk+" "+d.md+"の"+what)}" width="68" height="68" loading="lazy">`:`<span class="pic nopic" title="写真なし">${lg(d,"")||esc(CHIPLBL[d.mk]||d.mk)}</span>`;
+const pic=d=>`<span class="pair">${one(d,d.bi,"バッテリー")}${one(d,d.fi,"ファン")}</span>`;
+const mkr=d=>`<span class="mk">${lg(d,"mlogo")}<span class="maker">${esc(d.mk)}</span><span class="model">${esc(d.md)}</span></span>`;
+const low=id=>((LIVE[id]||{}).lowest||{}).price||null;
+// ばらで買うと：バッテリーの最安値＋ファンの最安値（色違いは一番安いもの）
+function bara(d){
+  if(!d.bat||!d.fan)return null;
+  const b=low(d.bat),f=d.fan.map(low).filter(Boolean);
+  return b&&f.length?{b,f:Math.min(...f),sum:b+Math.min(...f)}:null;
+}
+const setLow=d=>(live(d).lowest||{}).price||null;
+function diffOf(d){const x=bara(d),s=setLow(d);return x&&s?s-x.sum:null;}
+function baraH(d,card){
+  const x=bara(d),df=diffOf(d);
+  if(!x)return card?"—":'—<span class="sub">単品の比較なし</span>';
+  const dh=df==null?"":df>0?`<span class="diff b">ばらの方が ${yen(df)} 安い</span>`:df<0?`<span class="diff s">セットの方が ${yen(-df)} 安い</span>`:'<span class="diff e">同じ</span>';
+  return `${yen(x.sum)}<span class="${card?"bara-sub":"sub"}">電池 ${yen(x.b)}＋ファン ${yen(x.f)}</span>${dh}`;
+}
+function tags(d){
+  let t=d.pre?'<span class="tag yoyaku">2027年・予約</span>':d.y>=2026?'<span class="tag new">'+d.y+'年モデル</span>':(d.y?'<span class="tag">'+d.y+'年モデル</span>':'');
+  if(d.tag)t+='<span class="tag">'+esc(d.tag)+'</span>';
+  return '<div class="tags">'+t+'</div>';
+}
+const incH=d=>(d.inc?`<span class="inc">中身：${esc(d.inc)}</span>`:"")+(d.warn?`<span class="compat"><span class="warn" style="color:var(--warn)">${esc(d.warn)}</span></span>`:"");
+const airH=d=>d.air?`${d.air} L/秒<span class="sub">${esc(d.airN)}</span>`:'—<span class="sub">未発表</span>';
+function rowsData(){
+  const vf=VOLTS.find(x=>x[0]===st.vc)[1];
+  let r=D.filter(d=>(st.mk==="すべて"||d.mk===st.mk)&&vf(d.v)&&(!st.only26||d.y>=2026));
+  const k={air:d=>-(d.air??-1),price:d=>setLow(d)??1e9,diff:d=>diffOf(d)??1e9}[st.sort];
+  return r.sort((a,b)=>k(a)-k(b));
+}
+function render(){
+  const r=rowsData();
+  document.getElementById("cnt").textContent=r.length;
+  const tb=document.getElementById("rows"),cd=document.getElementById("cards");
+  if(!r.length){
+    tb.innerHTML='<tr><td colspan="4" class="empty">条件に合うセットはありません。条件を変えてください。</td></tr>';
+    cd.innerHTML='<div class="empty">条件に合うセットはありません。条件を変えてください。</div>';return;
+  }
+  tb.innerHTML=r.map(d=>`<tr>
+    <td class="name"><div class="prod">${pic(d)}<div class="txt">${mkr(d)}<b>${esc(d.nm)}</b>${incH(d)}${tags(d)}</div></div></td>
+    <td class="num">${airH(d)}${d.air?`<div class="bar"><i style="width:${d.air/maxAir*100}%"></i></div>`:""}</td>
+    <td class="bara">${baraH(d)}</td>
+    <td>${shops(d)}</td>
+  </tr>`).join("");
+  cd.innerHTML=r.map(d=>`<article class="card">
+    <div class="name prod">${pic(d)}<div class="txt">${mkr(d)}<b>${esc(d.nm)}</b>${tags(d)}</div></div>
+    <dl>
+      <div><dt>最大風量</dt><dd>${d.air?d.air+" L/秒":"—"}${d.air?`<small class="vk">${esc(d.airN)}</small>`:""}</dd></div>
+      <div class="wide"><dt>ばらで買うと</dt><dd>${baraH(d,true)}</dd></div>
+    </dl>
+    ${incH(d)}
+    ${shops(d)}
+  </article>`).join("");
+}
+chips(document.getElementById("makerChips"),MAKERS,"mk");
+chips(document.getElementById("voltChips"),VOLTS,"vc");
+document.getElementById("sort").addEventListener("change",e=>{st.sort=e.target.value;render()});
+document.getElementById("only26").addEventListener("change",e=>{st.only26=e.target.checked;render()});
+render();
+
+fetch(PRICE_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||!j.items) return;
+  LIVE=freshen(j.items);
+  if(j.updated){const t=new Date(j.updated);document.getElementById("upd").textContent=`${t.getMonth()+1}月${t.getDate()}日 ${t.getHours()}:${String(t.getMinutes()).padStart(2,"0")} 更新（${HAS_AMZ?"Amazon・":""}楽天市場・Yahoo!ショッピング）`;}
+  document.querySelectorAll(".amzn").forEach(e=>e.hidden=!HAS_AMZ);
+  render();
+}).catch(()=>{});
+</script>
