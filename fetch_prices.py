@@ -63,6 +63,9 @@ def exact_model(name, model):
 
 def matches(name, p):
     n = norm(name)
+    # compat_ok: 純正品の「2024年モデルのバッテリー互換性あり」という説明は、互換品（COMMON_NG）とみなさない
+    if p.get("compat_ok"):
+        n = n.replace(norm("互換性あり"), "")
     if not all(norm(t) in n for t in p["must"]):
         return False
     # exact: 型番のあとに枝番（-1, -2 など）が続くものだけの商品は別品番として外す
@@ -265,7 +268,8 @@ def yahoo(p):
                 "price": price,
                 "url": it.get("url"),  # バリューコマースのリンクはページ側で付ける
                 "shop": (it.get("seller") or {}).get("name"),
-                "freeShipping": "無料" in str(ship.get("name", "")),
+                # 「条件付き送料無料」（いくら以上で無料）は、1つだけ買うと送料がかかるので無料とみなさない
+                "freeShipping": "無料" in str(ship.get("name", "")) and "条件" not in str(ship.get("name", "")),
                 "name": it.get("name"),
             }
     return best
