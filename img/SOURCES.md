@@ -71,6 +71,7 @@
 |---|---|---|
 | AC10-1.jpg | https://burtle.jp/new_arrival/ss_ac10-1/ | ac10_1_col.jpg の下の色名を切った |
 | AC10-2-70/90/67/99/64/72.jpg | https://burtle.jp/new_arrival/ss_ac10-1/ | ac10_2_col.jpg（6色の一覧）から色ごとに切り出し、色名の文字は切った |
+| AC09-1.jpg / AC09-2-64/72/86/56/19.jpg | 販売店の画像 https://img17.shop-pro.jp/PA01271/064/product/184335640_o3〜o8.jpg | 2025年モデル。公式サイトにページが残っていないため販売店の画像（12-24）。下の色名を切った |
 | IC10-1.jpg | https://burtle.jp/new_arrival/ss_ic10-1/ | ic10_1col.jpg の下の色名を切った |
 | FA25112.jpg | https://9229.co.jp/products/slug-products-4758/ | FA25112 のページのメイン画像 |
 | FA23112.jpg | https://9229.co.jp/products/fa23112/ | メイン画像（ファイル名は FA23111R70＝レッド） |
