@@ -14,6 +14,8 @@
 body{margin:0;background:var(--bg);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic","Meiryo","WenQuanYi Zen Hei",sans-serif;color:var(--text-primary)}
 .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 32px}
 h1{font-size:22px;margin:0 0 4px}
+.nw{display:inline-block}
+@media (max-width:360px){h1{font-size:18px}.lead{font-size:13px}.q{font-size:15.5px}.qs{font-size:12.5px}.notes{font-size:11.5px}}
 .lead{color:var(--text-secondary);font-size:14px;margin:0 0 14px;line-height:1.6}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .tabs button{font:inherit;font-size:14px;padding:9px 15px;border-radius:999px;border:1px solid #c9cdd2;background:#fff;color:var(--text-primary);cursor:pointer;min-height:40px}
@@ -39,7 +41,7 @@ th{color:var(--text-secondary);font-weight:600}
 </head>
 <body class="viz-root">
 <div class="wrap">
-  <h1>バートルのファン付ウェア、どれにする？</h1>
+  <h1><span class="nw">バートルのファン付ウェア、</span><span class="nw">どれにする？</span></h1>
   <p class="lead">エアークラフト（2026春夏カタログ）の服を、後ろ姿の写真で並べました。写真にさわると中身が出ます。値段は、M・Lの在庫がそろっているお店の中でいちばん安い長袖の値段です（楽天・Yahoo!ショッピング・ユニフォームタウン、税込・S〜XL・送料別、2026年12月24日に確認）。</p>
   <div class="card">
     <div class="q" id="q"></div>
