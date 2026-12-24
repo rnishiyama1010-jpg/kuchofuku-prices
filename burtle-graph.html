@@ -94,7 +94,7 @@ function draw(){
    s+=`<text class="cat" x="-8" y="${top+20}" text-anchor="end">記載なし</text>`;}
  s+=`<line x1="0" x2="${iw}" y1="${ih}" y2="${ih}" stroke="var(--axis)"/><line x1="0" x2="0" y1="0" y2="${ih}" stroke="var(--axis)"/>`;
  s+=`<text x="${xw/2}" y="${ih+46}" text-anchor="middle" font-size="13">${nar?"長袖のお店の値段（税込）":"長袖のお店の値段（在庫がそろう店の中で最安・税込）"}</text>`;
- if(view==="shade")s+=`<text transform="translate(${-P.l+16},${rowsY.top/2}) rotate(-90)" text-anchor="middle" font-size="13">${c.lab}</text>`;
+ if(view==="shade")s+=`${[...c.lab].map((ch,i,a)=>`<text x="${-P.l+18}" y="${rowsY.top/2-(a.length-1)*8+i*16+5}" text-anchor="middle" font-size="13">${ch}</text>`).join("")}`;
  s+=`<g id="lines"></g><g id="dots"></g><g id="cards"></g></g>`;svg.innerHTML=s;
  const gl=svg.querySelector("#lines"),gd=svg.querySelector("#dots"),gc=svg.querySelector("#cards");
  // 写真カード（縦長）：本当の位置に点、そばに写真＋品番。重ならず、線が短く交わらない場所を選ぶ
