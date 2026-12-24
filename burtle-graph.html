@@ -93,7 +93,7 @@ function draw(){
    for(const v of [-15,-9,-8]){const y=f(v);s+=`<line x1="0" x2="${iw}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="-8" y="${y+4}" text-anchor="end" font-size="12" fill="var(--text-secondary)">${v}℃</text>`;}
    s+=`<text class="cat" x="-8" y="${top+20}" text-anchor="end">記載なし</text>`;}
  s+=`<line x1="0" x2="${iw}" y1="${ih}" y2="${ih}" stroke="var(--axis)"/><line x1="0" x2="0" y1="0" y2="${ih}" stroke="var(--axis)"/>`;
- s+=`<text x="${xw/2}" y="${ih+46}" text-anchor="middle" font-size="13">長袖のお店の値段（在庫がそろう店の中で最安・税込）</text>`;
+ s+=`<text x="${xw/2}" y="${ih+46}" text-anchor="middle" font-size="13">${nar?"長袖のお店の値段（税込）":"長袖のお店の値段（在庫がそろう店の中で最安・税込）"}</text>`;
  if(view==="shade")s+=`<text transform="translate(${-P.l+16},${rowsY.top/2}) rotate(-90)" text-anchor="middle" font-size="13">${c.lab}</text>`;
  s+=`<g id="lines"></g><g id="dots"></g><g id="cards"></g></g>`;svg.innerHTML=s;
  const gl=svg.querySelector("#lines"),gd=svg.querySelector("#dots"),gc=svg.querySelector("#cards");
