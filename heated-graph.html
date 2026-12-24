@@ -126,7 +126,7 @@ const P0={l:70,r:14,t:14,b:62},PN={l:50,r:6,t:10,b:60};let P=P0;
 let view=location.hash.startsWith("#temp")?"temp":"zone";
 const svg=document.getElementById("chart"),tip=document.getElementById("tip");
 const NS="http://www.w3.org/2000/svg";
-const redraw=()=>{const m=PIN;draw();if(m){const g=[...svg.querySelectorAll(".pt")].find(x=>x.dataset.md===m);if(g)g.dispatchEvent(new Event("click"));}};
+const redraw=()=>{const m=PIN;draw();if(m){const g=[...svg.querySelectorAll(".pt")].find(x=>x.dataset.md===m);if(g){g.dataset.nf="1";g.dispatchEvent(new Event("click"));delete g.dataset.nf;}}};
 const unpin=()=>{PIN=null;tip.classList.remove("pin");tip.setAttribute("role","tooltip");tip.style.opacity=0;};
 document.addEventListener("click",e=>{if(PIN&&!tip.contains(e.target))unpin();});document.addEventListener("keydown",e=>{if(e.key==="Escape")unpin();});
 function draw(){
@@ -216,7 +216,7 @@ function draw(){
   if(!best){const bx=Math.min(Math.max(p.x+g,2),iw-cw-2),by=Math.min(Math.max(p.y-chh/2,2),ih-chh-2);best={x1:bx,y1:by,x2:bx+cw,y2:by+chh};}
   boxes.push(best);
   const cx=(best.x1+best.x2)/2,ix=cx-S/2,iy=best.y1;
-  const tx=Math.min(Math.max(p.x,ix),ix+S),ty=Math.min(Math.max(p.y,iy),iy+S);
+  const tx=Math.min(Math.max(p.x,best.x1),best.x2),ty=Math.min(Math.max(p.y,best.y1),best.y2);
   segs.push([{x:p.x,y:p.y},{x:tx,y:ty}]);
   const noDot=priceOf(d)==null;
   if(!noDot&&Math.hypot(tx-p.x,ty-p.y)>4)gl.insertAdjacentHTML("beforeend",`<line x1="${p.x}" y1="${p.y}" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="1.5"/>`);
@@ -232,7 +232,7 @@ function draw(){
   const place=e=>{const r=g.getBoundingClientRect(),bx=e&&e.clientX!==undefined?e.clientX:r.right,by=e&&e.clientY!==undefined?e.clientY:r.top;
    tip.style.left=Math.max(8,Math.min(bx+14,innerWidth-tip.offsetWidth-8))+"px";tip.style.top=Math.max(8,Math.min(by+14,innerHeight-tip.offsetHeight-8))+"px";};
   const peek=e=>{if(PIN)return;tip.innerHTML=body()+(links()?`<div class="hint">クリック（タップ）でお店へのリンク</div>`:"");tip.style.opacity=1;place(e);};
-  const pin=e=>{e&&e.stopPropagation&&e.stopPropagation();PIN=d.md;tip.innerHTML=`<button class="x" aria-label="閉じる">×</button>`+body()+links();tip.classList.add("pin");tip.setAttribute("role","dialog");tip.style.opacity=1;place(e);tip.querySelector(".x").onclick=unpin;if(!(e&&e.clientX!==undefined))(tip.querySelector(".go")||tip.querySelector(".x")).focus();};
+  const pin=e=>{e&&e.stopPropagation&&e.stopPropagation();PIN=d.md;tip.innerHTML=`<button class="x" aria-label="閉じる">×</button>`+body()+links();tip.classList.add("pin");tip.setAttribute("role","dialog");tip.style.opacity=1;place(e);tip.querySelector(".x").onclick=unpin;if(!(e&&e.clientX!==undefined)&&!g.dataset.nf)(tip.querySelector(".go")||tip.querySelector(".x")).focus();};
   g.addEventListener("mousemove",peek);g.addEventListener("focus",()=>peek());g.addEventListener("click",pin);
   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pin();}});
   g.addEventListener("mouseleave",()=>{if(!PIN)tip.style.opacity=0;});g.addEventListener("blur",()=>{if(!PIN)tip.style.opacity=0;});});
@@ -249,9 +249,9 @@ function draw(){
   "数字の出どころ：各メーカーの公式サイト・カタログ（2026年10月〜12月に確認）。ワークマン WZ9200A は商品写真の代わりにロゴを出しています。",
   "お店へのリンクは広告（アフィリエイト）です。リンク先で買うと、このサイトに紹介料が入ることがあります。");
  document.getElementById("leadn").textContent=INC?`バッテリー込みの値段を決められる${VD.reduce((a,d)=>a+(d.sub?d.sub.length:1),0)}品番を、写真で並べました（バートル 3214 と、下の注記の3品番は出していません）。`:"比較表の電熱ベスト9メーカー16品番のうち15品番を、写真で並べました（バートル 3214 は下の注記へ）。";
+ document.getElementById("legend").innerHTML=Object.keys(KC).filter(k=>VD.some(d=>d.kind===k)).map(k=>`<span><i class="sw" style="border-color:${KC[k][0]}"></i>${KC[k][1]}</span>`).join("")+`<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#5f6368"></i>点＝本当の位置（写真は線の先）</span>`;
  document.getElementById("notes").innerHTML=notes.map(n=>`<li>${n}</li>`).join("");
 }
-document.getElementById("legend").innerHTML=Object.keys(KC).map(k=>`<span><i class="sw" style="border-color:${KC[k][0]}"></i>${KC[k][1]}</span>`).join("")+`<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#5f6368"></i>点＝本当の位置（写真は線の先）</span>`;
 const rowsT=()=>D.flatMap(d=>d.sub?d.sub.map(s=>({...d,...s,sub:null})):[d]);
 const tbl=()=>{document.getElementById("tbl").innerHTML="<tr><th>品番</th><th>値段</th><th>お店（リンク）</th><th>温まる場所</th><th>温度</th><th>電源</th></tr>"+rowsT().map(d=>`<tr><td class="main">${esc(d.mk)} ${esc(d.md)}${d.eol?"（廃番）":""}</td><td>${d.price?yen(d.price):"—"}</td><td>${d.official?`<a href="${d.official}" target="_blank" rel="noopener">ワークマン公式</a>`:d.url?`<a href="${aff(d.url)}" ${R}>${esc(d.shop)}</a>（${d.mall}）`:"—"}</td><td>${d.z==null?"記載なし":d.z+"か所"}</td><td>${d.t==null?"記載なし":(d.tT.match(/^約?[\d〜]+℃/)||[d.t+"℃"])[0]}</td><td>${esc(KC[d.kind][1].replace(/（.*/,""))}</td></tr>`).join("");};tbl();
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.v;history.replaceState(null,"","#"+view);document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));tip.style.opacity=0;draw();}));
@@ -270,7 +270,7 @@ const PURL=window.PRICES_URL||"https://rnishiyama1010-jpg.github.io/kuchofuku-pr
  {if(n){const t=new Date(new Date(j.updated).getTime()+9*3600e3);PAT=`${t.getUTCMonth()+1}/${t.getUTCDate()} ${t.getUTCHours()}:${String(t.getUTCMinutes()).padStart(2,"0")}時点`;}redraw();tbl();}}).catch(()=>{});
 // 文字のフォントが後から読みこまれたら、幅が変わるので置き直す
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
-let rt,lastW=svg.parentNode.clientWidth;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=svg.parentNode.clientWidth;if(w!==lastW){lastW=w;draw();}},150);});
+let rt,lastW=svg.parentNode.clientWidth;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=svg.parentNode.clientWidth;if(w!==lastW){lastW=w;redraw();}},150);});
 }
 </script>
 </body>
