@@ -36,9 +36,23 @@ AMZ_NOT_IN_STOCK = ("OUT_OF_STOCK", "UNAVAILABLE", "PREORDER")
 AMZ_TOKEN_URLS = {"3.1": "https://api.amazon.com/auth/o2/token", "3.2": "https://api.amazon.co.uk/auth/o2/token", "3.3": "https://api.amazon.co.jp/auth/o2/token"}
 # 参考価格からこの範囲を外れる結果は、付属品やウェア込みセットとみなして除外する
 FLOOR, CEIL = 0.6, 1.6
+
+
+def lo(p):
+    """製品ごとに下限を上げられる（セットはバッテリー単品の値段を拾わないよう、lo を大きくする）。"""
+    return p["ref"] * p.get("lo", FLOOR)
+
+
+def hi(p):
+    return p["ref"] * p.get("hi", CEIL)
 COMMON_NG = ["中古", "新古", "未使用品", "【未使用】", "USED", "箱無し", "フルセット", "ブルゾン", "ジャケット", "ベスト付", "訳あり", "ジャンク", "互換", "保護フィルム", "交換用ケーブルのみ"]
 # ファン単体（id が F- の製品）は、バッテリーや服とのセット品を除く
 FAN_NG = ["バッテリーセット", "ファンバッテリー", "バッテリーファン", "ファンなし", "バッテリー付", "バッテリー+", "+バッテリー", "スターターキット", "フルセット", "ウェア付", "服付"]
+# ファン＋バッテリーのセット（id が S- の製品）は、服つきの一式セットとバッテリー・ファンの単品を除く
+SET_NG = ["ブルゾン", "ベスト", "半袖", "長袖", "パーカー", "ジャケット", "つなぎ", "ツナギ", "ポロ", "ウェア1点", "ウェアセット", "服+", "服＋", "ウェア付", "服付",
+          "3点セット", "三点セット", "ファン別売", "ファンは別売", "バッテリー別売", "バッテリーは別売", "ファンのみ対応", "ファンなし", "バッテリーなし", "バッテリーのみ", "ファンのみ", "単品", "単体", "未使用", "2個セット"]
+# S- の製品では「フルセット」は「ファン・バッテリーフルセット」の意味でも使われるので、共通の除外語から外す
+SET_OK = ["フルセット"]
 # 電熱パッド単体（id が P- の製品）は、バッテリーや服とのセット品を除く
 PAD_NG = ["バッテリーセット", "バッテリー付", "バッテリー+", "+バッテリー", "フルセット", "ウェア付", "服付", "ベスト付", "セット販売", "3274", "サーモベスト", "防寒ベスト"]
 # 中古品を主に扱う店は除外する
@@ -63,7 +77,14 @@ def exact_model(name, model):
     return re.search(rf"(?<![A-Z0-9]){m}(?![\-‐－‑–—ー]?[0-9])", s) is not None
 
 
+def set_title(name):
+    """「ファン付きベスト用」「空調ウェア対応」のような用途の説明は服とみなさないよう、先に消す。"""
+    return re.sub(r"(ベスト|ウェア|ウエア|作業服|作業着|ジャケット|ブルゾン)(用|対応)", "", unicodedata.normalize("NFKC", name or ""))
+
+
 def matches(name, p):
+    if p["id"].startswith("S-"):
+        name = set_title(name)
     n = norm(name)
     # compat_ok: 純正品の「2024年モデルのバッテリー互換性あり」という説明は、互換品（COMMON_NG）とみなさない
     if p.get("compat_ok"):
@@ -75,7 +96,8 @@ def matches(name, p):
         return False
     if p["any"] and not any(norm(t) in n for t in p["any"]):
         return False
-    for t in p["ng"] + COMMON_NG + (FAN_NG if p["id"].startswith("F-") else []) + (PAD_NG if p["id"].startswith("P-") else []):
+    common = [t for t in COMMON_NG if t not in SET_OK] + SET_NG if p["id"].startswith("S-") else COMMON_NG
+    for t in p["ng"] + common + (FAN_NG if p["id"].startswith("F-") else []) + (PAD_NG if p["id"].startswith("P-") else []):
         nt = norm(t)
         # 型番のNGは「型番そのもの」が別型番の一部として出るのを防ぐ
         if nt and nt in n and not any(nt == norm(m) for m in p["must"]):
@@ -129,7 +151,7 @@ AMZ_FAN_SETS = ("SK25012K90", "16108", "SV900")
 def amz_fan_set(title, p):
     """バッテリー単体の製品に、ファンとのセット品が紛れているか。
     「ファン付き作業服用」「ファン取付可能な」などの用途の説明は除いてから、ファンの語が残るかで見る。"""
-    if p["id"] in AMZ_FAN_SETS or p["id"].startswith(("HV-", "F-", "P-")):
+    if p["id"] in AMZ_FAN_SETS or p["id"].startswith(("HV-", "F-", "P-", "S-")):
         return False
     t = re.sub(r"ファン(付|取付|取り付|対応)", "", unicodedata.normalize("NFKC", title or ""))
     return "ファン" in t
@@ -157,8 +179,8 @@ def amazon_page(p, page):
         "marketplace": AMZ_MARKET,
         "condition": "New",
         # 日本でも円の100分の1の単位で渡す（円のまま渡すと範囲が1/100になり0件になる。2026-12-22 実測）
-        "minPrice": int(p["ref"] * FLOOR) * 100,
-        "maxPrice": int(p["ref"] * CEIL) * 100,
+        "minPrice": int(lo(p)) * 100,
+        "maxPrice": int(hi(p)) * 100,
         "resources": [
             "itemInfo.title",
             "offersV2.listings.price",
@@ -189,7 +211,7 @@ def amazon_page(p, page):
             avail = (l.get("availability") or {}).get("type", "IN_STOCK")
             if not price or cond != "New" or avail in AMZ_NOT_IN_STOCK:
                 continue
-            if not (p["ref"] * FLOOR <= price <= p["ref"] * CEIL):
+            if not (lo(p) <= price <= hi(p)):
                 continue
             if best is None or price < best["price"]:
                 best = {
@@ -215,8 +237,8 @@ def rakuten(p):
         "formatVersion": 2,
         "usedExcludeFlag": 1,
         # 付属品（ケーブル・アダプター等）で上位が埋まらないよう、価格帯をAPI側で絞る
-        "minPrice": int(p["ref"] * FLOOR),
-        "maxPrice": int(p["ref"] * CEIL),
+        "minPrice": int(lo(p)),
+        "maxPrice": int(hi(p)),
         # 製品ごとの除外語（api_ng）も足す。安い別商品で上位30件が埋まり、本体が圏外になるのを防ぐ
         "NGKeyword": " ".join(["変換", "ケース", "ポーチ"] + p.get("api_ng", [])),
     }
@@ -230,7 +252,7 @@ def rakuten(p):
         price = int(it.get("itemPrice") or 0)
         if not price or not matches(it.get("itemName"), p) or ng_shop(it.get("shopName")):
             continue
-        if not (p["ref"] * FLOOR <= price <= p["ref"] * CEIL):
+        if not (lo(p) <= price <= hi(p)):
             continue
         if best is None or price < best["price"]:
             best = {
@@ -251,8 +273,8 @@ def yahoo(p):
         "results": 50,
         "in_stock": "true",
         "condition": "new",
-        "price_from": int(p["ref"] * FLOOR),
-        "price_to": int(p["ref"] * CEIL),
+        "price_from": int(lo(p)),
+        "price_to": int(hi(p)),
     }
     # アフィリエイトはバリューコマース経由。素の商品URLを保存し、ページ側で包む
     data = get_json(YAHOO_URL + "?" + urllib.parse.urlencode(params))
@@ -262,7 +284,7 @@ def yahoo(p):
         price = int(it.get("price") or 0)
         if not price or not matches(it.get("name"), p) or ng_shop((it.get("seller") or {}).get("name")):
             continue
-        if not (p["ref"] * FLOOR <= price <= p["ref"] * CEIL):
+        if not (lo(p) <= price <= hi(p)):
             continue
         if best is None or price < best["price"]:
             ship = it.get("shipping") or {}

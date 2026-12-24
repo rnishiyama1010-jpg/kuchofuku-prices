@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # 順番待ちの間に入った修正も含め、開始時点の最新を使う
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,12 +35,27 @@ jobs:
           AMAZON_CREDENTIAL_VERSION: ${{ secrets.AMAZON_CREDENTIAL_VERSION }}
         run: python fetch_prices.py
       - name: 変更があれば保存
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add prices.json diagnostics.json
-          git diff --cached --quiet || git commit -m "最安値を更新 $(TZ=Asia/Tokyo date '+%F %H:%M')"
-          git push
+          # 取得中に別の修正が入っても保存できるよう、最新の状態に価格データだけを載せ直す（最大5回）
+          tmp=$(mktemp -d)
+          cp prices.json diagnostics.json "$tmp/"
+          for i in 1 2 3 4 5; do
+            git fetch origin "$BRANCH"
+            git reset --hard FETCH_HEAD
+            cp "$tmp/prices.json" "$tmp/diagnostics.json" .
+            git add prices.json diagnostics.json
+            if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+            git commit -m "最安値を更新 $(TZ=Asia/Tokyo date '+%F %H:%M')"
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            echo "保存が競合したためやり直します（$i 回目）"
+            sleep 5
+          done
+          echo "::error::5回やり直しても保存できませんでした"
+          exit 1
       - name: 値下がりのお知らせ（alerts.json の金額を切ったら Issue）
         env:
           GH_TOKEN: ${{ github.token }}
