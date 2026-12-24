@@ -126,7 +126,8 @@ const P0={l:70,r:14,t:14,b:62},PN={l:50,r:6,t:10,b:60};let P=P0;
 let view=location.hash.startsWith("#temp")?"temp":"zone";
 const svg=document.getElementById("chart"),tip=document.getElementById("tip");
 const NS="http://www.w3.org/2000/svg";
-const redraw=()=>{const m=PIN;draw();if(m){const g=[...svg.querySelectorAll(".pt")].find(x=>x.dataset.md===m);if(g){g.dataset.nf="1";g.dispatchEvent(new Event("click"));delete g.dataset.nf;}}};
+const redraw=()=>{const m=PIN,ae=document.activeElement,kf=!!(ae&&(tip.contains(ae)||(ae.classList&&ae.classList.contains("pt")))),fm=kf&&ae.dataset&&ae.dataset.md;draw();const find=md=>[...svg.querySelectorAll(".pt")].find(x=>x.dataset.md===md);
+ if(m){const g=find(m);if(g){if(!kf)g.dataset.nf="1";g.dispatchEvent(new Event("click"));delete g.dataset.nf;}}else if(fm){const g=find(fm);if(g)g.focus();}};
 const unpin=()=>{PIN=null;tip.classList.remove("pin");tip.setAttribute("role","tooltip");tip.style.opacity=0;};
 document.addEventListener("click",e=>{if(PIN&&!tip.contains(e.target))unpin();});document.addEventListener("keydown",e=>{if(e.key==="Escape")unpin();});
 function draw(){
@@ -183,7 +184,7 @@ function draw(){
   const g=S*0.18;
   const cand=[[g,-chh/2],[-cw-g,-chh/2],[-cw/2,-chh-g],[-cw/2,g],[g,-chh+S/2],[g,-S/2],[-cw-g,-chh+S/2],[-cw-g,-S/2],[g,g],[-cw-g,g],[g,-chh-g],[-cw-g,-chh-g]];
   const segX=(a,b,c2,d2)=>{const o=(p1,q,r)=>Math.sign((q.x-p1.x)*(r.y-p1.y)-(q.y-p1.y)*(r.x-p1.x));return o(a,b,c2)*o(a,b,d2)<0&&o(c2,d2,a)*o(c2,d2,b)<0;};
-  const segBox=(a,b,o)=>{for(let i=1;i<10;i++){const x=a.x+(b.x-a.x)*i/10,y=a.y+(b.y-a.y)*i/10;if(x>o.x1&&x<o.x2&&y>o.y1&&y<o.y2)return true;}return false;};
+  const segBox=(a,b,o)=>{const k=Math.max(10,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/3));for(let i=1;i<k;i++){const x=a.x+(b.x-a.x)*i/k,y=a.y+(b.y-a.y)*i/k;if(x>o.x1&&x<o.x2&&y>o.y1&&y<o.y2)return true;}return false;};
   let best=null,bs=1e9;
   const stp=Math.max(4,S/6),Rr=nar?S*2.6:S*3.6,cs=cand.map(([ox,oy])=>[ox,oy,0]);
   for(let dx=-Rr;dx<=Rr;dx+=stp)for(let dy=-Rr;dy<=Rr;dy+=stp)cs.push([dx-cw/2,dy-chh/2,1]);
@@ -198,7 +199,7 @@ function draw(){
    if(priceOf(d)==null&&b.x1<pw0+4)continue;
    // ほかの点からの線にかぶらない（置き場がないときだけゆるめる）
    if(strict&&segs.some(l=>segBox(l[0],l[1],b)))continue;
-   const ix0=(b.x1+b.x2)/2-S/2,e={x:Math.min(Math.max(p.x,ix0),ix0+S),y:Math.min(Math.max(p.y,b.y1),b.y1+S)};
+   const e={x:Math.min(Math.max(p.x,b.x1),b.x2),y:Math.min(Math.max(p.y,b.y1),b.y2)};
    let sc0=Math.hypot((e.x-p.x)*(nar?2.2:1.3),(e.y-p.y)*1.3)+r*4;
    for(const l of segs)if(segX(p,e,l[0],l[1]))sc0+=400;
    for(const o of boxes.slice(nb))if(segBox(p,e,o))sc0+=400;
