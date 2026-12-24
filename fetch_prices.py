@@ -53,6 +53,8 @@ SET_NG = ["ブルゾン", "ベスト", "半袖", "長袖", "パーカー", "ジ�
           "3点セット", "三点セット", "ファン別売", "ファンは別売", "バッテリー別売", "バッテリーは別売", "ファンのみ対応", "ファンなし", "バッテリーなし", "バッテリーのみ", "ファンのみ", "単品", "単体", "未使用", "2個セット"]
 # S- の製品では「フルセット」は「ファン・バッテリーフルセット」の意味でも使われるので、共通の除外語から外す
 SET_OK = ["フルセット"]
+# 電熱パッド単体（id が P- の製品）は、バッテリーや服とのセット品を除く
+PAD_NG = ["バッテリーセット", "バッテリー付", "バッテリー+", "+バッテリー", "フルセット", "ウェア付", "服付", "ベスト付", "セット販売", "3274", "サーモベスト", "防寒ベスト"]
 # 中古品を主に扱う店は除外する
 NG_SHOPS = ["質屋", "質店", "セカンドストリート", "2nd STREET", "ボーダレス", "BORDERLESS", "ブックオフ", "ハードオフ", "トレジャーファクトリー"]
 
@@ -84,6 +86,9 @@ def matches(name, p):
     if p["id"].startswith("S-"):
         name = set_title(name)
     n = norm(name)
+    # compat_ok: 純正品の「2024年モデルのバッテリー互換性あり」という説明は、互換品（COMMON_NG）とみなさない
+    if p.get("compat_ok"):
+        n = n.replace(norm("互換性あり"), "")
     if not all(norm(t) in n for t in p["must"]):
         return False
     # exact: 型番のあとに枝番（-1, -2 など）が続くものだけの商品は別品番として外す
@@ -92,7 +97,7 @@ def matches(name, p):
     if p["any"] and not any(norm(t) in n for t in p["any"]):
         return False
     common = [t for t in COMMON_NG if t not in SET_OK] + SET_NG if p["id"].startswith("S-") else COMMON_NG
-    for t in p["ng"] + common + (FAN_NG if p["id"].startswith("F-") else []):
+    for t in p["ng"] + common + (FAN_NG if p["id"].startswith("F-") else []) + (PAD_NG if p["id"].startswith("P-") else []):
         nt = norm(t)
         # 型番のNGは「型番そのもの」が別型番の一部として出るのを防ぐ
         if nt and nt in n and not any(nt == norm(m) for m in p["must"]):
@@ -139,14 +144,14 @@ def amazon_token():
     return AMZ_TOKEN["v"]
 
 
-# ファン込みのセットが正しい製品（比較表の kind が「ファン付きセット」）。電熱ベスト（HV-）はファンと無関係、ファン単体（F-）はファンそのもの
+# ファン込みのセットが正しい製品（比較表の kind が「ファン付きセット」）。電熱ベスト（HV-）と電熱パッド（P-）はファンと無関係、ファン単体（F-）はファンそのもの
 AMZ_FAN_SETS = ("SK25012K90", "16108", "SV900")
 
 
 def amz_fan_set(title, p):
     """バッテリー単体の製品に、ファンとのセット品が紛れているか。
     「ファン付き作業服用」「ファン取付可能な」などの用途の説明は除いてから、ファンの語が残るかで見る。"""
-    if p["id"] in AMZ_FAN_SETS or p["id"].startswith(("HV-", "F-", "S-")):
+    if p["id"] in AMZ_FAN_SETS or p["id"].startswith(("HV-", "F-", "P-", "S-")):
         return False
     t = re.sub(r"ファン(付|取付|取り付|対応)", "", unicodedata.normalize("NFKC", title or ""))
     return "ファン" in t
@@ -287,7 +292,8 @@ def yahoo(p):
                 "price": price,
                 "url": it.get("url"),  # バリューコマースのリンクはページ側で付ける
                 "shop": (it.get("seller") or {}).get("name"),
-                "freeShipping": "無料" in str(ship.get("name", "")),
+                # 「条件付き送料無料」（いくら以上で無料）は、1つだけ買うと送料がかかるので無料とみなさない
+                "freeShipping": "無料" in str(ship.get("name", "")) and "条件" not in str(ship.get("name", "")),
                 "name": it.get("name"),
             }
     return best
