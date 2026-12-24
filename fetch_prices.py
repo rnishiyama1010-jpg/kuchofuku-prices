@@ -271,6 +271,28 @@ def yahoo(p):
     return best
 
 
+def add_all_color_pages(items, products):
+    """色ごとの行に、商品名に色が書かれていない「全色同じ値段」のページの値段も入れる。
+    色なしの行（from）が拾ったページのうち、全色を選べると目で確かめたURL（pages）だけを使う。"""
+    for p in products:
+        rule = p.get("all_color")
+        if not rule:
+            continue
+        row = items[p["id"]]
+        for site in ("rakuten", "yahoo"):
+            hit = (items.get(rule["from"]) or {}).get(site)
+            if not hit or not any(u in (hit.get("url") or "") for u in rule["pages"]):
+                continue
+            if not row.get(site) or hit["price"] < row[site]["price"]:
+                row[site] = dict(hit)
+        row["lowest"] = lowest(row)
+
+
+def lowest(row):
+    cands = [(v["price"], k) for k, v in row.items() if k != "lowest" and v]
+    return {"site": min(cands)[1], "price": min(cands)[0]} if cands else None
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     products = json.load(open(os.path.join(here, "products.json"), encoding="utf-8"))
@@ -304,9 +326,9 @@ def main():
                 else:
                     row[site] = (prev.get(p["id"]) or {}).get(site)
             time.sleep(1.1)  # 各APIの1秒1回の制限を守る
-        cands = [(v["price"], k) for k, v in row.items() if v]
-        row["lowest"] = {"site": min(cands)[1], "price": min(cands)[0]} if cands else None
+        row["lowest"] = lowest(row)
         items[p["id"]] = row
+    add_all_color_pages(items, products)
 
     out = {
         "updated": datetime.now(JST).strftime("%Y-%m-%dT%H:%M:%S+09:00"),
