@@ -89,7 +89,7 @@ const D=[
  {id:"HV-EH32490",runH:8,mk:"サンエス",nm:"EXHEAT カーボンヒートベスト",md:"EH32490",z:5,zd:"首・背中・腰・お腹など5か所",t:null,bat:false,fan:false,usb:true,pw:"USBモバイルバッテリー（別売・推奨RD9241）",run:"強 約5時間／弱 約8時間",wash:"手洗い",p:10000,q:"サンエス EH32490",tag:"プレヒート"},
  {id:"HV-BO32550",runH:11,mk:"サンエス",nm:"雷神服 インナーベスト＋発熱ユニット",md:"BO32550＋RD9570",z:2,zd:"背中に2枚",t:null,bat:false,fan:true,usb:true,pw:"空調風神服の24V・12Vバッテリー、またはUSB 2A以上（別売）",run:"弱で約11時間（24V系）",wash:"—",p:12000,q:"雷神服 BO32550 RD9570",tag:"インナー"},
  {id:"HV-17029",runH:null,mk:"桑和",nm:"G.G. ヒートベスト コンプリートセット",md:"17029",z:null,zd:"前後を切替",t:60,bat:true,fan:false,usb:false,pw:"専用10,000mAh付属（PSE）",run:"—",wash:"—",p:6500,q:"桑和 17029",warn:"在庫限りの店が多い"},
- {id:"HV-17019",runH:6,mk:"桑和",nm:"G.G. ヒートベスト（シート脱着式）",md:"17019",z:2,zd:"取り外せるシート2枚",t:null,bat:false,batU:true,fan:false,usb:false,pw:"カタログの付属品はヒートユニットS・ヒートシート2枚（バッテリーが付くかは記載なし）",run:"高 約3.5時間／低 約6時間",wash:"シートを外して洗える",p:8000,q:"桑和 17019"},
+ {id:"HV-17019",runH:6,mk:"桑和",nm:"G.G. ヒートベスト（シート脱着式）",md:"17019",z:2,zd:"取り外せるシート2枚",t:null,oos:true,bat:true,fan:false,usb:false,pw:"バッテリー（モバイルチャージャー）・充電器付き（販売店の記載）",run:"高 約3.5時間／低 約6時間",wash:"シートを外して洗える",p:8000,q:"桑和 17019"},
  {id:"HV-AZ8313",runH:null,mk:"アイトス",nm:"TULTEX Vネック ヒーターベスト",md:"AZ-8313",eol:"廃番",eolN:"アイトス公式サイトで廃番と表示（2026-11-21確認）",z:2,zd:"背中・腰",t:55,bat:true,fan:false,usb:false,pw:"専用10,000mAh付属（PSE）",run:"—",wash:"手洗い",p:5000,q:"タルテックス 8313 ヒーターベスト",tag:"インナー"},
  {id:"HV-AZ8312",runH:null,mk:"アイトス",nm:"TULTEX 衿付 ヒーターベスト",md:"AZ-8312",eol:"廃番",eolN:"アイトス公式サイトで廃番と表示（2026-11-21確認）",z:2,zd:"2か所",t:null,bat:true,fan:false,usb:false,pw:"専用10,000mAh付属",run:"—",wash:"手洗い",p:5000,q:"タルテックス 8312 ヒーターベスト"},
  {id:"HV-1077",runH:23,mk:"村上被服",nm:"鳳皇 インナーヒートベスト",md:"1077",z:null,zd:"背中一面",t:60,bat:false,fan:true,usb:false,pw:"スモールバッテリーV1333（別売）。快適ウェア用バッテリーでも起動",run:"弱 約16〜23時間（V1333）",wash:"—",p:3500,q:"鳳皇 1077 ヒートベスト",tag:"インナー"},
@@ -120,7 +120,7 @@ const jst=s=>{const t=new Date(new Date(s).getTime()+9*3600e3);return `${t.getUT
 const AMZ_NOTE="価格および発送可能時期は表示された日付/時刻の時点のものであり、変更される場合があります。本商品の購入においては、購入の時点でAmazon.co.jpに表示されている価格および発送可能時期の情報が適用されます。";
 const amzBtn=(d,q)=>{const a=live(d).amazon;return a&&a.price?`<a class="buy amazon" href="${esc(a.url)}" ${R} title="${AMZ_NOTE}">Amazon<span class="bp">${yen(a.price)}<small class="at">${jst(a.at)}時点</small></span></a>`:`<a class="buy amazon" href="${amz(q)}" ${R}>Amazon<span class="bp go">価格を見る</span></a>`;};
 const shopUrl=(d,site,fb)=>{const u=live(d)[site]&&live(d)[site].url;if(!u)return fb(d.q);if(site==="yahoo"&&/^https?:\/\/([a-z]+\.)?shopping\.yahoo\.co\.jp\//.test(u))return vcY(u);if(site==="rakuten"&&/^https?:\/\/item\.rakuten\.co\.jp\//.test(u))return msmR(u);return u;};
-function sitePrice(d,k){const x=live(d)[k];return x&&x.price?`<span class="bp">${yen(x.price)}${x.freeShipping?"":"<small>＋送料</small>"}</span>`:'<span class="bp go">価格を見る</span>';}
+function sitePrice(d,k){const x=live(d)[k];return x&&x.price?`<span class="bp">${yen(x.price)}${x.freeShipping?"":"<small>＋送料</small>"}</span>`:`<span class="bp go">${d.oos?"在庫切れ":"価格を見る"}</span>`;}
 const CTX=new URLSearchParams(location.search).get("ctx");
 const price=d=>d.official?d.official.price:((live(d).lowest||{}).price||d.p);
 const inner=d=>d.tag==="インナー";
@@ -173,8 +173,8 @@ function result(){
     if(bySty.length)pool=bySty;else note=`「${esc(PW[st.pw].l)}」の中に「${esc(STY[st.sty].l)}」タイプがないため、すべてのタイプから選びました。`;
     const k=PRI[st.pri].k;pool=[...pool].sort((a,b)=>k(a)-k(b)||price(a)-price(b));why=PRI[st.pri].why;
   }
-  // 廃番の製品は候補に出さない（ほかに1つもないときだけ残す）。一覧表には残る
-  {const cur=pool.filter(d=>!d.eol);if(cur.length)pool=cur;}
+  // 廃番と、新品が在庫切れ（oos で今日の価格もない）の製品は候補に出さない（ほかに1つもないときだけ残す）。一覧表には残る
+  {const cur=pool.filter(d=>!d.eol&&!(d.oos&&!live(d).lowest));if(cur.length)pool=cur;}
   pool=pool.slice(0,3);
   const cards=pool.map((d,i)=>`<article class="card">
       <span class="rank">候補 ${i+1}</span>
